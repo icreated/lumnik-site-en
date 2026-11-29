@@ -300,6 +300,29 @@
       "evidenceDigest": "sha256:7bf98381406254119d5347c729a14c2e3f007bc16fd74f07829a593d5ba55aea"
     },
     {
+      "slug": "customer-enters-complaints-class-a",
+      "title": "Legacy helpdesk: one decision for the customer who enters class A of complaints and none for those already there",
+      "goal": "Be told the month a customer enters class A of complaints, with the reason and what would end it, and nothing for those already there.",
+      "lede": "The helpdesk drops its complaints export every month: one file, overwritten, every ticket since January. Seven customers are already in class A. A monthly ABC table would say their names again every month.\n- a process watches each customer's ABC class and decides when a customer enters A\n- October: one decision, CL-217 enters A after 35 complaints in the month\n- the decision reads in full: why, since when, what would end it",
+      "tags": {
+        "domain": [
+          "Customer service",
+          "Helpdesk",
+          "Customer relations"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-11-29",
+      "evidenceDigest": "sha256:6ade095efd077f3eb79ea62b732d855d6d8709ea99fbce9f4748a884bfe11778"
+    },
+    {
       "slug": "customers-near-the-depot",
       "title": "The customers within 20 km of the depot measured from the legacy export",
       "goal": "Ask which customers are within 20 km of a depot and get the list measured from the ERP's coordinates, with its SQL, or a doubt when the centre cannot be found, never an invented figure.",
@@ -1396,6 +1419,29 @@
       "edition": "open",
       "replayedAt": "2026-11-03",
       "evidenceDigest": "sha256:4c91c7c4205d8d30a6e085f8302ec976e3b1f451e2d2ad6e8c6d3e94fd9774a2"
+    },
+    {
+      "slug": "request-type-enters-time-class-a",
+      "title": "Legacy request desk: one decision for the kind of request that enters class A of handling time and none for those already there",
+      "goal": "Be told the month a kind of request enters class A of handling time, with the reason and what would end it, and nothing for those already there.",
+      "lede": "The town hall's request desk drops its export every month: one file, overwritten, every request since January with the minutes the agent logged. Five kinds already take most of the time. A monthly report would say their names again every month.\n- a process watches each kind's ABC class of time and decides when a kind enters A\n- September: one decision, after-school enrolments (périscolaire) enter A with the school year\n- the decision reads in full: why, since when, what would end it",
+      "tags": {
+        "domain": [
+          "Local government",
+          "Town hall",
+          "Citizen services"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-11-29",
+      "evidenceDigest": "sha256:a79b640218e83c8abfc19807345623d7865979cf5fa0e65f395220bc6a8cd547"
     },
     {
       "slug": "rest-cursor-in-header",

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy helpdesk: one decision for the customer who enters class A of complaints and none for those already there — lumnik</title>
+<meta name="description" content="Be told the month a customer enters class A of complaints, with the reason and what would end it, and nothing for those already there. The helpdesk drops its complaints export every month: one file, overwritten, every ticket since January. Seven customers are already in class A. A monthly ABC table would say their names again every month. A process watches each customer&#x27;s ABC class and decides when a customer enters A. October: one decision, CL-217 enters A after 35 complaints in the month. The decision reads in full: why, since when, what would end it.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/customer-enters-complaints-class-a/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/customer-enters-complaints-class-a/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>Legacy helpdesk: one decision for the customer who enters class A of complaints and none for those already there</h1>
+    <p class="goal"><strong>Goal</strong> Be told the month a customer enters class A of complaints, with the reason and what would end it, and nothing for those already there.</p>
+    <p class="lede">The helpdesk drops its complaints export every month: one file, overwritten, every ticket since January. Seven customers are already in class A. A monthly ABC table would say their names again every month.</p><ul class="lede-list"><li>a process watches each customer&#x27;s ABC class and decides when a customer enters A</li><li>October: one decision, CL-217 enters A after 35 complaints in the month</li><li>the decision reads in full: why, since when, what would end it</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Customer service</li><li class="tag">Helpdesk</li><li class="tag">Customer relations</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Metric</li><li class="tag kind">Process</li><li class="tag kind">App</li></ul>
+  </section>
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-declare" data-step="declare" aria-current="step"><span class="num">1 · Declare</span><span class="sub">Materialised metric</span></a><a href="#step-watch" data-step="watch"><span class="num">2 · Watch</span><span class="sub">Process and app</span></a><a href="#step-october" data-step="october"><span class="num">3 · October</span><span class="sub">An entry</span></a><a href="#step-detail" data-step="detail"><span class="num">4 · Read</span><span class="sub">The detail</span></a><a href="#step-november" data-step="november"><span class="num">5 · November</span><span class="sub">Silence</span></a></nav>
+  <section class="step" id="step-declare" aria-labelledby="declare-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">The ABC class kept after every export</h2>
+      <p>Every month the helpdesk drops its export over SFTP: one file, overwritten, every ticket since January. The metric counts each customer&#x27;s complaints and classes them.</p><ul class="prose-list"><li>match: [ticket]: a ticket read again next month is the same ticket</li><li>count: rows: one complaint per ticket</li><li>preset: abc: A for the customers who carry the first 80 % of the complaints, B up to 95 %, C after</li><li>materialize: true: the hub keeps every result</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>End of September</strong><p>Seven customers in class A: CL-160 (81), CL-263 (72), CL-357 (63), CL-362 (54), CL-152 (45), CL-214 (45), CL-384 (36).</p></div></li><li><span class="n">2</span><div><strong>The classing is declared</strong><p>The export gives tickets. The count and the 80 % and 95 % bounds are written in the metric.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A declared ABC class becomes a watched state.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/10-helpdesk.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-reclam-a</span><span class="line">  <span class="key">connector_type</span>: csv-file</span><span class="line">  <span class="key">scopes</span>: [reclam-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">transport</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2237</span><span class="line">    <span class="key">user</span>: sav</span><span class="line hl">    <span class="key">path</span>: /exports/tickets.csv       <span class="comment"># one file, overwritten each month: every ticket since January</span></span><span class="line">    <span class="key">password_env</span>: SCENARIO_RECLAM_A_SFTP</span><span class="line">    <span class="comment"># The fingerprint the export server presents, read out of band (ssh-keyscan | ssh-keygen -lf -).</span></span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:FINGERPRINT_READ_AT_REPLAY&quot;</span></span><span class="line">  <span class="key">parser</span>:</span><span class="line">    <span class="key">has_header</span>: true</span><span class="line">    <span class="key">delimiter</span>: <span class="str">&quot;;&quot;</span></span><span class="line">    <span class="key">encoding</span>: UTF-8</span><span class="line">  <span class="key">after_process</span>: none</span></code></pre><div class="file"><span class="filename">manifests/20-ticket.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioReclamTicketA</span><span class="line hl"><span class="key">match</span>: [ticket]                      <span class="comment"># a ticket read again next month is the same ticket</span></span><span class="line"><span class="key">scopes</span>: [reclam-a]</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: t_scenario_reclam_a</span><span class="line">    <span class="key">map</span>:</span><span class="line">      <span class="key">ticket</span>: ticket</span><span class="line">      <span class="key">client</span>: client</span><span class="line">      <span class="key">date</span>: date</span><span class="line">      <span class="key">motif</span>: motif</span></code></pre><div class="file"><span class="filename">manifests/30-abc.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Metric</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario_reclam_abc_a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: reclam-a</span><span class="line">  <span class="key">title</span>: Réclamations par client (suivi)</span><span class="line">  <span class="key">description</span>: Les clients classés A, B, C par nombre de réclamations depuis janvier, après chaque export du helpdesk.</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">entity</span>: ScenarioReclamTicketA</span><span class="line hl">  <span class="key">materialize</span>: true                    <span class="comment"># the hub keeps each new result: the process compares one with the next</span></span><span class="line">  <span class="key">by</span>: [client]</span><span class="line">  <span class="key">measures</span>:</span><span class="line hl">    <span class="key">reclamations</span>: { count: rows }</span><span class="line">  <span class="key">across</span>:</span><span class="line hl">    <span class="key">reclamations_abc</span>: { preset: abc, of: reclamations }   <span class="comment"># A: the customers who carry the first 80 % of the complaints</span></span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-helpdesk.yaml</span>
+<span class="out">Applied connector &quot;scenario-reclam-c1129&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-reclam-c1129</span>
+<span class="out">run scheduled: 6b9d012c-7f26-4549-8a73-c70d352be80b</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get 6b9d012c-7f26-4549-8a73-c70d352be80b --wait-evaluated</span>
+<span class="out">ID        CONNECTOR              ENDPOINT  STATUS     IN   OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             EVALUATED
+6b9d012c  scenario-reclam-c1129  default   Completed  468  468  0        0             2026-11-29 21:33  2026-11-29 21:33  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 20-ticket.yaml</span>
+<span class="out">Applied entity &quot;ScenarioReclamTicketC1129&quot; → connector.&quot;v_scenarioreclamticketc1129&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric apply -f 30-abc.yaml</span>
+<span class="out">Applied metric &quot;scenario_reclam_abc_c1129&quot; (definition version 1)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_reclam_abc_c1129</span>
+<span class="out">Réclamations par client (suivi)
+
+CLIENT  RECLAMATIONS  RECLAMATIONS_ABC  RECLAMATIONS_ABC_BEFORE  RECLAMATIONS_ABC_COUNT  RECLAMATIONS_ABC_COUNT_SHARE  RECLAMATIONS_ABC_SHARE  RECLAMATIONS_ABC_POPULATION  RECLAMATIONS_ABC_UNCLASSIFIED  _DISPUTED
+CL-139  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-152  45            A                 57.6923076923076923      7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+CL-156  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-160  81            A                 0                        7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+CL-207  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-214  45            A                 57.6923076923076923      7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+CL-217  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-222  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-263  72            A                 17.3076923076923077      7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+CL-278  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-330  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-357  63            A                 32.6923076923076923      7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+CL-362  54            A                 46.1538461538461538      7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+CL-380  9             B                 84.6153846153846154      8                       53.3333333333333333           15.3846153846153846     15                           0                              0
+CL-384  36            A                 76.9230769230769231      7                       46.6666666666666667           84.6153846153846154     15                           0                              0
+
+  reclamations_abc_before: %
+  reclamations_abc_count_share: %
+  reclamations_abc_share: %
+  reclamations = count(rows), by client
+  reclamations_abc = pareto(reclamations, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  data as of: 2026-11-29T20:33:59.912790Z (last completed run)
+  computed 2026-11-29T20:34:05.025183Z</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>run (September)</dt><dd>IN 468 · OUT 468 · cell errors 0</dd><dt>class A</dt><dd>CL-152 · CL-160 · CL-214 · CL-263 · CL-357 · CL-362 · CL-384</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-watch" aria-labelledby="watch-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="watch-title">The customers already in A decide nothing</h2>
+      <p>The process listens to each new result of the metric. The Service client app shows its decisions.</p><ul class="prose-list"><li>on: metric.published: after each export is computed</li><li>when: reclamations_abc=A: decides when a customer enters A, never while it stays there</li><li>kind: App: a Décisions tab bound to the app&#x27;s scope</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Starting point</strong><p>Applied, the process takes the seven customers already in A as its starting point: observing, no decision.</p></div></li><li><span class="n">2</span><div><strong>A class, not a threshold</strong><p>The condition compares a class, A: no distance, no margin.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>An alert that does not repeat the known state.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Watch"><button type="button" role="tab" id="watch-manifest-tab" data-view="manifest" aria-controls="watch-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="watch-commands-tab" data-view="commands" aria-controls="watch-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="watch-result-tab" data-view="result" aria-controls="watch-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="watch-manifest" aria-labelledby="watch-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/40-entre-en-a.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: client-entre-en-a-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: reclam-a</span><span class="line">  <span class="key">on</span>:</span><span class="line hl">    <span class="key">event</span>: metric.published            <span class="comment"># each new result of the metric, after a month&#x27;s export lands</span></span><span class="line">    <span class="key">metric</span>: scenario_reclam_abc_a</span><span class="line hl">  <span class="key">when</span>:</span><span class="line">    - reclamations_abc=A               <span class="comment"># decides when a customer enters A, never while it stays there</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.client-entre-en-a-a</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{client} entre en classe A des réclamations: {reclamations} réclamations depuis janvier&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/50-app.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line hl"><span class="key">kind</span>: App</span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: reclam-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">title</span>: Service client</span><span class="line">  <span class="key">scope</span>: reclam-a</span><span class="line">  <span class="key">icon</span>: generic</span><span class="line">  <span class="key">tabs</span>: [inbox, metrics]</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="watch-commands" aria-labelledby="watch-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm process apply -f 40-entre-en-a.yaml</span>
+<span class="out">Applied process &quot;client-entre-en-a-c1129&quot; → metric scenario_reclam_abc_c1129, emits decision.client-entre-en-a-c1129</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process list</span>
+<span class="out">NAME                                   ON                                         EMIT                                       ENABLED  STATE
+client-entre-en-a-c1129                metric scenario_reclam_abc_c1129           decision.client-entre-en-a-c1129           true     observing</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process client-entre-en-a-c1129</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm app apply -f 50-app.yaml</span>
+<span class="out">Applied app &quot;reclam-c1129&quot; → scope reclam-c1129
+  tabs: inbox, metrics</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="watch-result" aria-labelledby="watch-result-tab" tabindex="0" hidden><dl class="facts"><dt>process</dt><dd>observing</dd><dt>decisions</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-october" aria-labelledby="october-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="october-title">CL-217 enters class A</h2>
+      <p>October&#x27;s export lands. The run reads the 554 tickets since January again.</p><ul class="prose-list"><li>CL-217: one complaint a month until September, 35 in October, 44 since January</li><li>the six customers ahead of it carry 72 % of the complaints: CL-217 moves into A</li><li>one decision, a few seconds after the run</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Silence</strong><p>The six customers still in A decide nothing. CL-384 (40) now has 80.1 % of the complaints ahead of it and drops to B, without a decision: this process watches entries.</p></div></li><li><span class="n">2</span><div><strong>Checked apart</strong><p>data/check_entries.py classes the customers with its own code: one entry, the same.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>One decision per change of class, not per export.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="October"><button type="button" role="tab" id="october-source-tab" data-view="source" aria-controls="october-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="october-commands-tab" data-view="commands" aria-controls="october-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="october-result-tab" data-view="result" aria-controls="october-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="october-source" aria-labelledby="october-source-tab" tabindex="0"><figure class="source"><figcaption>tickets-2026-10.csv</figcaption><pre class="code">ticket;client;date;motif
+T-00001;CL-214;2026-01-01;SAV
+T-00002;CL-152;2026-01-03;facturation
+T-00003;CL-160;2026-01-03;SAV
+T-00004;CL-362;2026-01-03;facturation
+T-00005;CL-384;2026-01-03;SAV
+T-00006;CL-139;2026-01-04;délai
+T-00007;CL-160;2026-01-08;qualité produit
+T-00008;CL-263;2026-01-08;qualité produit
+T-00009;CL-384;2026-01-08;facturation
+T-00010;CL-160;2026-01-10;facturation
+T-00011;CL-263;2026-01-10;facturation
+T-00012;CL-330;2026-01-10;livraison
+T-00013;CL-357;2026-01-10;livraison
+T-00014;CL-263;2026-01-11;SAV
+T-00015;CL-152;2026-01-12;qualité produit
+T-00016;CL-214;2026-01-13;délai
+T-00017;CL-160;2026-01-14;facturation
+T-00018;CL-357;2026-01-14;qualité produit
+T-00019;CL-357;2026-01-15;livraison</pre><p class="source-more">… 535 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="october-commands" aria-labelledby="october-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-reclam-c1129</span>
+<span class="out">run scheduled: 4f4001c1-c02f-460a-9902-9336f15ea7c9</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get 4f4001c1-c02f-460a-9902-9336f15ea7c9 --wait-evaluated</span>
+<span class="out">ID        CONNECTOR              ENDPOINT  STATUS     IN   OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             EVALUATED
+4f4001c1  scenario-reclam-c1129  default   Completed  554  554  0        0             2026-11-29 21:34  2026-11-29 21:34  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process client-entre-en-a-c1129</span>
+<span class="out">ID     WHEN      PROCESS                  MESSAGE                                                                    ENTITY_KEY
+34863  just now  client-entre-en-a-c1129  CL-217 entre en classe A des réclamations: 44 réclamations depuis janvier  {&quot;client&quot;:&quot;CL-217&quot;}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_reclam_abc_c1129</span>
+<span class="out">Réclamations par client (suivi)
+
+CLIENT  RECLAMATIONS  RECLAMATIONS_ABC  RECLAMATIONS_ABC_BEFORE  RECLAMATIONS_ABC_COUNT  RECLAMATIONS_ABC_COUNT_SHARE  RECLAMATIONS_ABC_SHARE  RECLAMATIONS_ABC_POPULATION  RECLAMATIONS_ABC_UNCLASSIFIED  _DISPUTED
+CL-139  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-152  50            A                 54.1516245487364621      7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-156  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-160  90            A                 0                        7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-207  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-214  50            A                 54.1516245487364621      7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-217  44            A                 72.2021660649819495      7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-222  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-263  80            A                 16.2454873646209386      7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-278  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-330  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-357  70            A                 30.6859205776173285      7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-362  60            A                 43.3212996389891697      7                       46.6666666666666667           80.1444043321299639     15                           0                              0
+CL-380  10            B                 87.3646209386281588      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+CL-384  40            B                 80.1444043321299639      8                       53.3333333333333333           19.8555956678700361     15                           0                              0
+
+  reclamations_abc_before: %
+  reclamations_abc_count_share: %
+  reclamations_abc_share: %
+  reclamations = count(rows), by client
+  reclamations_abc = pareto(reclamations, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  data as of: 2026-11-29T20:34:06.557424Z (last completed run)
+  computed 2026-11-29T20:34:10.002961Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process client-entre-en-a-c1129 -o json</span>
+<span class="out">[
+  {
+    &quot;id&quot;: 34863,
+    &quot;occurredAt&quot;: &quot;2026-11-29T20:34:10.017501Z&quot;,
+    &quot;type&quot;: &quot;decision.client-entre-en-a-c1129&quot;,
+    &quot;process&quot;: &quot;client-entre-en-a-c1129&quot;,
+    &quot;message&quot;: &quot;CL-217 entre en classe A des réclamations: 44 réclamations depuis janvier&quot;,
+    &quot;entity&quot;: &quot;connector.metric_scenario_reclam_abc_c1129&quot;,
+    &quot;entityKey&quot;: &quot;{\&quot;client\&quot;:\&quot;CL-217\&quot;}&quot;,
+    &quot;acked&quot;: false,
+    &quot;evidence&quot;: {
+      &quot;scope&quot;: &quot;reclam-c1129&quot;,
+      &quot;metric&quot;: {
+        &quot;by&quot;: [
+          &quot;client&quot;
+        ],
+        &quot;name&quot;: &quot;scenario_reclam_abc_c1129&quot;,
+        &quot;as_of&quot;: &quot;2026-11-29T20:34:06.557424Z&quot;,
+        &quot;title&quot;: &quot;Réclamations par client (suivi)&quot;,
+        &quot;generation&quot;: 15,
+        &quot;computed_at&quot;: &quot;2026-11-29T20:34:10.002961Z&quot;,
+        &quot;definition_version&quot;: 1
+      },
+      &quot;values&quot;: [
+        {
+          &quot;unit&quot;: null,
+          &quot;value&quot;: &quot;A&quot;,
+          &quot;column&quot;: &quot;reclamations_abc&quot;,
+          &quot;definition&quot;: &quot;pareto(reclamations, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group&#x27;s class; null when unclassified&quot;
+        }
+      ],
+      &quot;subject&quot;: {
+        &quot;client&quot;: &quot;CL-217&quot;
+      },
+      &quot;disputed&quot;: 0,
+      &quot;condition&quot;: [
+        &quot;reclamations_abc=A&quot;
+      ],
+      &quot;entered_since&quot;: {
+        &quot;last_outside_generation&quot;: 14
+      }
+    }
+  }
+]</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="october-result" aria-labelledby="october-result-tab" tabindex="0" hidden><dl class="facts"><dt>run (October)</dt><dd>IN 554 · OUT 554 · cell errors 0</dd><dt>decision</dt><dd>CL-217 entre en classe A des réclamations: 44 réclamations depuis janvier</dd><dt>CL-217</dt><dd>44 complaints since January, 35 in October</dd><dt>from A to B, no decision</dt><dd>CL-384 (B)</dd><dt>class A</dt><dd>CL-152 · CL-160 · CL-214 · CL-217 · CL-263 · CL-357 · CL-362</dd><dt>check_entries.py</dt><dd>enters CL-217</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-detail" aria-labelledby="detail-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="detail-title">Why, and what would end it</h2>
+      <p>lm inbox get reads the decision from its evidence. The app&#x27;s Décisions tab opens it on a tap.</p><ul class="prose-list"><li>why: reclamations_abc = A, with the class&#x27;s definition</li><li>the group: client CL-217</li><li>what would end it: reclamations_abc is no longer A</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>No margin invented</strong><p>A class has no distance: the evidence gives none.</p></div></li><li><span class="n">2</span><div><strong>Nothing recomputed</strong><p>Every word comes from the evidence stored with the decision: the result read, the group, the class.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A decision you read without opening JSON.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Read"><button type="button" role="tab" id="detail-commands-tab" data-view="commands" aria-controls="detail-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="detail-result-tab" data-view="result" aria-controls="detail-result" aria-selected="false" tabindex="-1">Result</button><button type="button" role="tab" id="detail-screenshots-tab" data-view="screenshots" aria-controls="detail-screenshots" aria-selected="false" tabindex="-1">Screenshots</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="detail-commands" aria-labelledby="detail-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm inbox get 34863</span>
+<span class="out">DECISION   34863 · client-entre-en-a-c1129 · 2026-11-29 21:34 · open
+MESSAGE    CL-217 entre en classe A des réclamations: 44 réclamations depuis janvier
+METRIC     Réclamations par client (suivi) · result 15 · as of 2026-11-29 21:34
+SUBJECT    client CL-217
+WHY        reclamations_abc = A: A  (pareto(reclamations, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group&#x27;s class; null when unclassified)
+SINCE      not met at result 14
+ENDS WHEN  reclamations_abc is no longer A
+DISPUTED   0</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="detail-result" aria-labelledby="detail-result-tab" tabindex="0" hidden><dl class="facts"><dt>SUBJECT</dt><dd>client CL-217</dd><dt>WHY</dt><dd>reclamations_abc = A: A  (pareto(reclamations, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group&#x27;s class; null when unclassified)</dd><dt>SINCE</dt><dd>not met at result 14</dd><dt>ENDS WHEN</dt><dd>reclamations_abc is no longer A</dd><dt>reading</dt><dd>endOperator not_equal · operand text A</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div><div role="tabpanel" class="view-panel view-panel-screenshots" id="detail-screenshots" aria-labelledby="detail-screenshots-tab" tabindex="0" hidden><figure class="shot"><img src="evidence/screenshots/decision-cl217.png" alt="The decision opened in the Service client app: why, the result read, the group, since when, what would end it" loading="lazy"><figcaption>The decision opened in the Service client app: why, the result read, the group, since when, what would end it</figcaption></figure></div>
+  </div>
+</section>
+<section class="step" id="step-november" aria-labelledby="november-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="november-title">CL-217 stays in A and decides no more</h2>
+      <p>November&#x27;s export lands.</p><ul class="prose-list"><li>CL-217: 53 complaints since January, still in A: no new decision</li><li>CL-384 stays in B</li><li>October&#x27;s decision still waits to be treated</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Once</strong><p>The process decides again for CL-217 only after it has left A.</p></div></li><li><span class="n">2</span><div><strong>Since January</strong><p>The classes are over the year so far: a customer who stops complaining leaves A slowly.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>An alert that does not repeat while nothing changes.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="November"><button type="button" role="tab" id="november-commands-tab" data-view="commands" aria-controls="november-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="november-result-tab" data-view="result" aria-controls="november-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="november-commands" aria-labelledby="november-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-reclam-c1129</span>
+<span class="out">run scheduled: 8d5f8d7b-707e-44c0-a22f-93ba94d78403</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get 8d5f8d7b-707e-44c0-a22f-93ba94d78403 --wait-evaluated</span>
+<span class="out">ID        CONNECTOR              ENDPOINT  STATUS     IN   OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             EVALUATED
+8d5f8d7b  scenario-reclam-c1129  default   Completed  614  614  0        0             2026-11-29 21:34  2026-11-29 21:34  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process client-entre-en-a-c1129</span>
+<span class="out">ID     WHEN      PROCESS                  MESSAGE                                                                    ENTITY_KEY
+34863  just now  client-entre-en-a-c1129  CL-217 entre en classe A des réclamations: 44 réclamations depuis janvier  {&quot;client&quot;:&quot;CL-217&quot;}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_reclam_abc_c1129</span>
+<span class="out">Réclamations par client (suivi)
+
+CLIENT  RECLAMATIONS  RECLAMATIONS_ABC  RECLAMATIONS_ABC_BEFORE  RECLAMATIONS_ABC_COUNT  RECLAMATIONS_ABC_COUNT_SHARE  RECLAMATIONS_ABC_SHARE  RECLAMATIONS_ABC_POPULATION  RECLAMATIONS_ABC_UNCLASSIFIED  _DISPUTED
+CL-139  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-152  55            A                 53.7459283387622150      7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-156  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-160  99            A                 0                        7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-207  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-214  55            A                 53.7459283387622150      7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-217  53            A                 71.6612377850162866      7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-222  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-263  88            A                 16.1237785016286645      7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-278  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-330  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-357  77            A                 30.4560260586319218      7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-362  66            A                 42.9967426710097720      7                       46.6666666666666667           80.2931596091205212     15                           0                              0
+CL-380  11            B                 87.4592833876221498      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+CL-384  44            B                 80.2931596091205212      8                       53.3333333333333333           19.7068403908794788     15                           0                              0
+
+  reclamations_abc_before: %
+  reclamations_abc_count_share: %
+  reclamations_abc_share: %
+  reclamations = count(rows), by client
+  reclamations_abc = pareto(reclamations, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  data as of: 2026-11-29T20:34:23.359004Z (last completed run)
+  computed 2026-11-29T20:34:25.002979Z</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="november-result" aria-labelledby="november-result-tab" tabindex="0" hidden><dl class="facts"><dt>run (November)</dt><dd>IN 614 · OUT 614 · cell errors 0</dd><dt>CL-217</dt><dd>53 complaints, still A</dd><dt>CL-384</dt><dd>44 complaints, B</dd><dt>decisions</dt><dd>1</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>A rank, not a judgement: class A says CL-217 is among the customers who carry the first 80 % of the complaints. It says neither why, nor whether they are founded.</li><li>No action taken: nothing is written to the helpdesk or the CRM. The decision waits in the Décisions tab and in lm inbox. A webhook receives it only if one is subscribed.</li><li>Counted, not weighed: every ticket counts one, whatever its motive.</li><li>Since January: a customer who stops complaining leaves A slowly.</li><li>Leaving A decides nothing: this process watches entries.</li><li>Fifteen customers who complain and eleven months, synthetic.</li></ul></section>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>
