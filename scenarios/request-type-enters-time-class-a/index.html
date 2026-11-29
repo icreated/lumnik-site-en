@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy request desk: one decision for the kind of request that enters class A of handling time and none for those already there — lumnik</title>
+<meta name="description" content="Be told the month a kind of request enters class A of handling time, with the reason and what would end it, and nothing for those already there. The town hall&#x27;s request desk drops its export every month: one file, overwritten, every request since January with the minutes the agent logged. Five kinds already take most of the time. A monthly report would say their names again every month. A process watches each kind&#x27;s ABC class of time and decides when a kind enters A. September: one decision, after-school enrolments (périscolaire) enter A with the school year. The decision reads in full: why, since when, what would end it.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/request-type-enters-time-class-a/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/request-type-enters-time-class-a/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>Legacy request desk: one decision for the kind of request that enters class A of handling time and none for those already there</h1>
+    <p class="goal"><strong>Goal</strong> Be told the month a kind of request enters class A of handling time, with the reason and what would end it, and nothing for those already there.</p>
+    <p class="lede">The town hall&#x27;s request desk drops its export every month: one file, overwritten, every request since January with the minutes the agent logged. Five kinds already take most of the time. A monthly report would say their names again every month.</p><ul class="lede-list"><li>a process watches each kind&#x27;s ABC class of time and decides when a kind enters A</li><li>September: one decision, after-school enrolments (périscolaire) enter A with the school year</li><li>the decision reads in full: why, since when, what would end it</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Local government</li><li class="tag">Town hall</li><li class="tag">Citizen services</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Metric</li><li class="tag kind">Process</li><li class="tag kind">App</li></ul>
+  </section>
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-declare" data-step="declare" aria-current="step"><span class="num">1 · Declare</span><span class="sub">Materialised metric</span></a><a href="#step-watch" data-step="watch"><span class="num">2 · Watch</span><span class="sub">Process and app</span></a><a href="#step-september" data-step="september"><span class="num">3 · September</span><span class="sub">An entry</span></a><a href="#step-detail" data-step="detail"><span class="num">4 · Read</span><span class="sub">The detail</span></a><a href="#step-october" data-step="october"><span class="num">5 · October</span><span class="sub">Silence</span></a></nav>
+  <section class="step" id="step-declare" aria-labelledby="declare-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">The ABC class of time kept after every export</h2>
+      <p>Every month the desk drops its export over SFTP: one file, overwritten, every request since January. The metric sums the minutes by kind of request and classes them.</p><ul class="prose-list"><li>parse-number: the logged minutes become a number as they are read</li><li>match: [demande]: a request read again next month is the same request</li><li>sum: minutes: the logged time by kind, in min</li><li>formula: round(minutes / 60, 1): the same time in hours, for the message</li><li>preset: abc: A for the kinds that take the first 80 % of the time, B up to 95 %, C after</li><li>materialize: true: the hub keeps every result</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>End of August</strong><p>Five kinds in class A: titres d&#x27;identité (14000 min), urbanisme (10560), état civil (9600), aides sociales (7040), logement (3360).</p></div></li><li><span class="n">2</span><div><strong>The classing is declared</strong><p>The export gives requests and minutes. The sum, the hours and the 80 % and 95 % bounds are written in the metric.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A declared ABC class becomes a watched state.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/10-demandes.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-guichet-a</span><span class="line">  <span class="key">connector_type</span>: csv-file</span><span class="line">  <span class="key">scopes</span>: [guichet-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">transport</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2238</span><span class="line">    <span class="key">user</span>: mairie</span><span class="line hl">    <span class="key">path</span>: /exports/demandes.csv      <span class="comment"># one file, overwritten each month: every request since January</span></span><span class="line">    <span class="key">password_env</span>: SCENARIO_GUICHET_A_SFTP</span><span class="line">    <span class="comment"># The fingerprint the export server presents, read out of band (ssh-keyscan | ssh-keygen -lf -).</span></span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:FINGERPRINT_READ_AT_REPLAY&quot;</span></span><span class="line">  <span class="key">parser</span>:</span><span class="line">    <span class="key">has_header</span>: true</span><span class="line">    <span class="key">delimiter</span>: <span class="str">&quot;;&quot;</span></span><span class="line">    <span class="key">encoding</span>: UTF-8</span><span class="line">  <span class="key">after_process</span>: none</span><span class="line">  <span class="key">mapping</span>:</span><span class="line">    <span class="key">cell</span>:</span><span class="line hl">      - parse-number: { column: minutes, decimal-separator: <span class="str">&quot;.&quot;</span> }   <span class="comment"># the minutes the agent logged, as a number</span></span></code></pre><div class="file"><span class="filename">manifests/20-demande.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioGuichetDemandeA</span><span class="line hl"><span class="key">match</span>: [demande]                     <span class="comment"># a request read again next month is the same request</span></span><span class="line"><span class="key">scopes</span>: [guichet-a]</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: t_scenario_guichet_a</span><span class="line">    <span class="key">map</span>:</span><span class="line">      <span class="key">demande</span>: demande</span><span class="line">      <span class="key">nature</span>: nature</span><span class="line">      <span class="key">date</span>: date</span><span class="line">      <span class="key">minutes</span>: minutes</span></code></pre><div class="file"><span class="filename">manifests/30-temps.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Metric</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario_guichet_temps_a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: guichet-a</span><span class="line">  <span class="key">title</span>: Temps de traitement par nature de demande (suivi)</span><span class="line">  <span class="key">description</span>: Les natures de demande classées A, B, C par temps de traitement saisi depuis janvier, après chaque export.</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">entity</span>: ScenarioGuichetDemandeA</span><span class="line hl">  <span class="key">materialize</span>: true                    <span class="comment"># the hub keeps each new result: the process compares one with the next</span></span><span class="line">  <span class="key">by</span>: [nature]</span><span class="line">  <span class="key">measures</span>:</span><span class="line hl">    <span class="key">minutes</span>: { sum: minutes, unit: min }</span><span class="line hl">    <span class="key">heures</span>:  { formula: <span class="str">&quot;round(minutes / 60, 1)&quot;</span>, unit: h }</span><span class="line">  <span class="key">across</span>:</span><span class="line hl">    <span class="key">temps_abc</span>: { preset: abc, of: minutes }   <span class="comment"># A: the kinds of request that take the first 80 % of the time</span></span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-demandes.yaml</span>
+<span class="out">Applied connector &quot;scenario-guichet-g1129&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-guichet-g1129</span>
+<span class="out">run scheduled: aa034c5b-5515-46ad-a5e4-7ed0d7a116b7</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get aa034c5b-5515-46ad-a5e4-7ed0d7a116b7 --wait-evaluated</span>
+<span class="out">ID        CONNECTOR               ENDPOINT  STATUS     IN    OUT   SKIPPED  DEAD-LETTERS  STARTED           ENDED             EVALUATED
+aa034c5b  scenario-guichet-g1129  default   Completed  2376  2376  0        0             2026-11-29 21:39  2026-11-29 21:39  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 20-demande.yaml</span>
+<span class="out">Applied entity &quot;ScenarioGuichetDemandeG1129&quot; → connector.&quot;v_scenarioguichetdemandeg1129&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric apply -f 30-temps.yaml</span>
+<span class="out">Applied metric &quot;scenario_guichet_temps_g1129&quot; (definition version 1)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_guichet_temps_g1129</span>
+<span class="out">Temps de traitement par nature de demande (suivi)
+
+NATURE               MINUTES  HEURES  TEMPS_ABC  TEMPS_ABC_BEFORE     TEMPS_ABC_COUNT  TEMPS_ABC_COUNT_SHARE  TEMPS_ABC_SHARE      TEMPS_ABC_POPULATION  TEMPS_ABC_UNCLASSIFIED  _DISPUTED
+aides sociales       7040     117.3   A          63.8647921029015854  5                41.6666666666666667    83.3084056236912952  12                    0                       0
+cimetière            1440     24.0    B          87.7953933592581514  4                33.3333333333333333    12.5037391564463057  12                    0                       0
+élections            320      5.3     C          99.4017349685910859  3                25.0000000000000000    4.1878552198623990   12                    0                       0
+encombrants          1408     23.5    B          93.1797786419383787  4                33.3333333333333333    12.5037391564463057  12                    0                       0
+état civil           9600     160.0   A          45.9168411606341609  5                41.6666666666666667    83.3084056236912952  12                    0                       0
+logement             3360     56.0    A          77.0266227938976967  5                41.6666666666666667    83.3084056236912952  12                    0                       0
+périscolaire         960      16.0    C          95.8121447801376010  3                25.0000000000000000    4.1878552198623990   12                    0                       0
+salles associatives  960      16.0    C          95.8121447801376010  3                25.0000000000000000    4.1878552198623990   12                    0                       0
+stationnement        1440     24.0    B          87.7953933592581514  4                33.3333333333333333    12.5037391564463057  12                    0                       0
+titres d&#x27;identité    14000    233.3   A          0                    5                41.6666666666666667    83.3084056236912952  12                    0                       0
+urbanisme            10560    176.0   A          26.1740951241399940  5                41.6666666666666667    83.3084056236912952  12                    0                       0
+voirie               2400     40.0    B          83.3084056236912952  4                33.3333333333333333    12.5037391564463057  12                    0                       0
+
+  minutes: min
+  heures: h
+  temps_abc_before: %
+  temps_abc_count_share: %
+  temps_abc_share: %
+  minutes = sum(minutes), by nature
+  heures = formula(round(minutes / 60, 1)), by nature
+  temps_abc = pareto(minutes, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  data as of: 2026-11-29T20:39:54.591767Z (last completed run)
+  computed 2026-11-29T20:40:00.989508Z</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>run (August)</dt><dd>IN 2376 · OUT 2376 · cell errors 0</dd><dt>class A</dt><dd>aides sociales · logement · titres d&#x27;identité · urbanisme · état civil</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-watch" aria-labelledby="watch-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="watch-title">The kinds already in A decide nothing</h2>
+      <p>The process listens to each new result of the metric. The Accueil des usagers app shows its decisions.</p><ul class="prose-list"><li>on: metric.published: after each export is computed</li><li>when: temps_abc=A: decides when a kind enters A, never while it stays there</li><li>kind: App: a Décisions tab bound to the app&#x27;s scope</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Starting point</strong><p>Applied, the process takes the five kinds already in A as its starting point: observing, no decision.</p></div></li><li><span class="n">2</span><div><strong>A class, not a threshold</strong><p>The condition compares a class, A: no distance, no margin.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>An alert that does not repeat the known state.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Watch"><button type="button" role="tab" id="watch-manifest-tab" data-view="manifest" aria-controls="watch-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="watch-commands-tab" data-view="commands" aria-controls="watch-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="watch-result-tab" data-view="result" aria-controls="watch-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="watch-manifest" aria-labelledby="watch-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/40-entre-en-a.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: nature-entre-en-a-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: guichet-a</span><span class="line">  <span class="key">on</span>:</span><span class="line hl">    <span class="key">event</span>: metric.published            <span class="comment"># each new result of the metric, after a month&#x27;s export lands</span></span><span class="line">    <span class="key">metric</span>: scenario_guichet_temps_a</span><span class="line hl">  <span class="key">when</span>:</span><span class="line">    - temps_abc=A                      <span class="comment"># decides when a kind of request enters A, never while it stays there</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.nature-entre-en-a-a</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{nature} entre en classe A du temps de traitement: {heures} h depuis janvier&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/50-app.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line hl"><span class="key">kind</span>: App</span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: guichet-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">title</span>: Accueil des usagers</span><span class="line">  <span class="key">scope</span>: guichet-a</span><span class="line">  <span class="key">icon</span>: generic</span><span class="line">  <span class="key">tabs</span>: [inbox, metrics]</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="watch-commands" aria-labelledby="watch-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm process apply -f 40-entre-en-a.yaml</span>
+<span class="out">Applied process &quot;nature-entre-en-a-g1129&quot; → metric scenario_guichet_temps_g1129, emits decision.nature-entre-en-a-g1129</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process list</span>
+<span class="out">NAME                                   ON                                         EMIT                                       ENABLED  STATE
+nature-entre-en-a-g1129                metric scenario_guichet_temps_g1129        decision.nature-entre-en-a-g1129           true     observing</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process nature-entre-en-a-g1129</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm app apply -f 50-app.yaml</span>
+<span class="out">Applied app &quot;guichet-g1129&quot; → scope guichet-g1129
+  tabs: inbox, metrics</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="watch-result" aria-labelledby="watch-result-tab" tabindex="0" hidden><dl class="facts"><dt>process</dt><dd>observing</dd><dt>decisions</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-september" aria-labelledby="september-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="september-title">Périscolaire enters class A</h2>
+      <p>September&#x27;s export lands. The run reads the 2877 requests since January again.</p><ul class="prose-list"><li>périscolaire: 6 enrolments a month until August, 210 in September with the school year</li><li>4200 minutes in the month, 5160 since January: the four kinds ahead of it take 72.1 % of the time</li><li>one decision, a few seconds after the run</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Silence</strong><p>The four kinds still in A decide nothing. Logement now has 80.2 % of the time ahead of it and drops to B, without a decision: this process watches entries.</p></div></li><li><span class="n">2</span><div><strong>Checked apart</strong><p>data/check_entries.py classes the kinds with its own code: one entry, the same.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>One decision per change of class, not per export.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="September"><button type="button" role="tab" id="september-source-tab" data-view="source" aria-controls="september-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="september-commands-tab" data-view="commands" aria-controls="september-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="september-result-tab" data-view="result" aria-controls="september-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="september-source" aria-labelledby="september-source-tab" tabindex="0"><figure class="source"><figcaption>demandes-2026-09.csv</figcaption><pre class="code">demande;nature;date;minutes
+D-00001;aides sociales;2026-01-01;40
+D-00002;encombrants;2026-01-01;8
+D-00003;stationnement;2026-01-01;10
+D-00004;titres d&#x27;identité;2026-01-01;25
+D-00005;titres d&#x27;identité;2026-01-01;25
+D-00006;titres d&#x27;identité;2026-01-01;25
+D-00007;titres d&#x27;identité;2026-01-01;25
+D-00008;urbanisme;2026-01-01;55
+D-00009;voirie;2026-01-01;12
+D-00010;voirie;2026-01-01;12
+D-00011;état civil;2026-01-01;15
+D-00012;état civil;2026-01-01;15
+D-00013;aides sociales;2026-01-02;40
+D-00014;stationnement;2026-01-02;10
+D-00015;titres d&#x27;identité;2026-01-02;25
+D-00016;titres d&#x27;identité;2026-01-02;25
+D-00017;titres d&#x27;identité;2026-01-02;25
+D-00018;état civil;2026-01-02;15
+D-00019;état civil;2026-01-02;15</pre><p class="source-more">… 2858 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="september-commands" aria-labelledby="september-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-guichet-g1129</span>
+<span class="out">run scheduled: d55fb148-fb69-42e0-996b-a97cacf0b9a8</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get d55fb148-fb69-42e0-996b-a97cacf0b9a8 --wait-evaluated</span>
+<span class="out">ID        CONNECTOR               ENDPOINT  STATUS     IN    OUT   SKIPPED  DEAD-LETTERS  STARTED           ENDED             EVALUATED
+d55fb148  scenario-guichet-g1129  default   Completed  2877  2877  0        0             2026-11-29 21:40  2026-11-29 21:40  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process nature-entre-en-a-g1129</span>
+<span class="out">ID     WHEN      PROCESS                  MESSAGE                                                                     ENTITY_KEY
+34878  just now  nature-entre-en-a-g1129  périscolaire entre en classe A du temps de traitement: 86 h depuis janvier  {&quot;nature&quot;:&quot;périscolaire&quot;}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_guichet_temps_g1129</span>
+<span class="out">Temps de traitement par nature de demande (suivi)
+
+NATURE               MINUTES  HEURES  TEMPS_ABC  TEMPS_ABC_BEFORE     TEMPS_ABC_COUNT  TEMPS_ABC_COUNT_SHARE  TEMPS_ABC_SHARE      TEMPS_ABC_POPULATION  TEMPS_ABC_UNCLASSIFIED  _DISPUTED
+aides sociales       7920     132.0   A          59.8095060229713325  5                41.6666666666666667    80.1662153328975628  12                    0                       0
+cimetière            1620     27.0    B          90.2511905873564292  4                33.3333333333333333    15.1274628816882996  12                    0                       0
+élections            360      6.0     C          99.4397235969745074  3                25.0000000000000000    4.7063217854141376   12                    0                       0
+encombrants          1584     26.4    C          95.2936782145858624  3                25.0000000000000000    4.7063217854141376   12                    0                       0
+état civil           10800    180.0   A          43.0012139322065552  5                41.6666666666666667    80.1662153328975628  12                    0                       0
+logement             3780     63.0    B          80.1662153328975628  4                33.3333333333333333    15.1274628816882996  12                    0                       0
+périscolaire         5160     86.0    A          72.1355868895321692  5                41.6666666666666667    80.1662153328975628  12                    0                       0
+salles associatives  1080     18.0    C          97.7588943878980297  3                25.0000000000000000    4.7063217854141376   12                    0                       0
+stationnement        1620     27.0    B          90.2511905873564292  4                33.3333333333333333    15.1274628816882996  12                    0                       0
+titres d&#x27;identité    15750    262.5   A          0                    5                41.6666666666666667    80.1662153328975628  12                    0                       0
+urbanisme            11880    198.0   A          24.5120926323653002  5                41.6666666666666667    80.1662153328975628  12                    0                       0
+voirie               2700     45.0    B          86.0491175646652348  4                33.3333333333333333    15.1274628816882996  12                    0                       0
+
+  minutes: min
+  heures: h
+  temps_abc_before: %
+  temps_abc_count_share: %
+  temps_abc_share: %
+  minutes = sum(minutes), by nature
+  heures = formula(round(minutes / 60, 1)), by nature
+  temps_abc = pareto(minutes, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  data as of: 2026-11-29T20:40:03.486432Z (last completed run)
+  computed 2026-11-29T20:40:05.971488Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process nature-entre-en-a-g1129 -o json</span>
+<span class="out">[
+  {
+    &quot;id&quot;: 34878,
+    &quot;occurredAt&quot;: &quot;2026-11-29T20:40:05.994693Z&quot;,
+    &quot;type&quot;: &quot;decision.nature-entre-en-a-g1129&quot;,
+    &quot;process&quot;: &quot;nature-entre-en-a-g1129&quot;,
+    &quot;message&quot;: &quot;périscolaire entre en classe A du temps de traitement: 86 h depuis janvier&quot;,
+    &quot;entity&quot;: &quot;connector.metric_scenario_guichet_temps_g1129&quot;,
+    &quot;entityKey&quot;: &quot;{\&quot;nature\&quot;:\&quot;périscolaire\&quot;}&quot;,
+    &quot;acked&quot;: false,
+    &quot;evidence&quot;: {
+      &quot;scope&quot;: &quot;guichet-g1129&quot;,
+      &quot;metric&quot;: {
+        &quot;by&quot;: [
+          &quot;nature&quot;
+        ],
+        &quot;name&quot;: &quot;scenario_guichet_temps_g1129&quot;,
+        &quot;as_of&quot;: &quot;2026-11-29T20:40:03.486432Z&quot;,
+        &quot;title&quot;: &quot;Temps de traitement par nature de demande (suivi)&quot;,
+        &quot;generation&quot;: 18,
+        &quot;computed_at&quot;: &quot;2026-11-29T20:40:05.971488Z&quot;,
+        &quot;definition_version&quot;: 1
+      },
+      &quot;values&quot;: [
+        {
+          &quot;unit&quot;: null,
+          &quot;value&quot;: &quot;A&quot;,
+          &quot;column&quot;: &quot;temps_abc&quot;,
+          &quot;definition&quot;: &quot;pareto(minutes, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group&#x27;s class; null when unclassified&quot;
+        }
+      ],
+      &quot;subject&quot;: {
+        &quot;nature&quot;: &quot;périscolaire&quot;
+      },
+      &quot;disputed&quot;: 0,
+      &quot;condition&quot;: [
+        &quot;temps_abc=A&quot;
+      ],
+      &quot;entered_since&quot;: {
+        &quot;last_outside_generation&quot;: 17
+      }
+    }
+  }
+]</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="september-result" aria-labelledby="september-result-tab" tabindex="0" hidden><dl class="facts"><dt>run (September)</dt><dd>IN 2877 · OUT 2877 · cell errors 0</dd><dt>decision</dt><dd>périscolaire entre en classe A du temps de traitement: 86 h depuis janvier</dd><dt>périscolaire</dt><dd>5160 min since January, 4200 in September</dd><dt>from A to B, no decision</dt><dd>logement (B)</dd><dt>class A</dt><dd>aides sociales · périscolaire · titres d&#x27;identité · urbanisme · état civil</dd><dt>check_entries.py</dt><dd>enters périscolaire</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-detail" aria-labelledby="detail-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="detail-title">Why, and what would end it</h2>
+      <p>lm inbox get reads the decision from its evidence. The app&#x27;s Décisions tab opens it on a tap.</p><ul class="prose-list"><li>why: temps_abc = A, with the class&#x27;s definition</li><li>the group: nature périscolaire</li><li>what would end it: temps_abc is no longer A</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>No margin invented</strong><p>A class has no distance: the evidence gives none.</p></div></li><li><span class="n">2</span><div><strong>Nothing recomputed</strong><p>Every word comes from the evidence stored with the decision: the result read, the group, the class.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A decision you read without opening JSON.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Read"><button type="button" role="tab" id="detail-commands-tab" data-view="commands" aria-controls="detail-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="detail-result-tab" data-view="result" aria-controls="detail-result" aria-selected="false" tabindex="-1">Result</button><button type="button" role="tab" id="detail-screenshots-tab" data-view="screenshots" aria-controls="detail-screenshots" aria-selected="false" tabindex="-1">Screenshots</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="detail-commands" aria-labelledby="detail-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm inbox get 34878</span>
+<span class="out">DECISION   34878 · nature-entre-en-a-g1129 · 2026-11-29 21:40 · open
+MESSAGE    périscolaire entre en classe A du temps de traitement: 86 h depuis janvier
+METRIC     Temps de traitement par nature de demande (suivi) · result 18 · as of 2026-11-29 21:40
+SUBJECT    nature périscolaire
+WHY        temps_abc = A: A  (pareto(minutes, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group&#x27;s class; null when unclassified)
+SINCE      not met at result 17
+ENDS WHEN  temps_abc is no longer A
+DISPUTED   0</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="detail-result" aria-labelledby="detail-result-tab" tabindex="0" hidden><dl class="facts"><dt>SUBJECT</dt><dd>nature périscolaire</dd><dt>WHY</dt><dd>temps_abc = A: A  (pareto(minutes, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified: this group&#x27;s class; null when unclassified)</dd><dt>SINCE</dt><dd>not met at result 17</dd><dt>ENDS WHEN</dt><dd>temps_abc is no longer A</dd><dt>reading</dt><dd>endOperator not_equal · operand text A</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div><div role="tabpanel" class="view-panel view-panel-screenshots" id="detail-screenshots" aria-labelledby="detail-screenshots-tab" tabindex="0" hidden><figure class="shot"><img src="evidence/screenshots/decision-periscolaire.png" alt="The decision opened in the Accueil des usagers app: why, the result read, the group, since when, what would end it" loading="lazy"><figcaption>The decision opened in the Accueil des usagers app: why, the result read, the group, since when, what would end it</figcaption></figure></div>
+  </div>
+</section>
+<section class="step" id="step-october" aria-labelledby="october-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="october-title">Périscolaire stays in A and decides no more</h2>
+      <p>October&#x27;s export lands.</p><ul class="prose-list"><li>périscolaire: 5760 minutes since January, still in A: no new decision</li><li>logement stays in B</li><li>September&#x27;s decision still waits to be treated</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Once</strong><p>The process decides again for périscolaire only after it has left A.</p></div></li><li><span class="n">2</span><div><strong>Since January</strong><p>The classes are over the year so far: a rush leaves A slowly.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>An alert that does not repeat while nothing changes.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="October"><button type="button" role="tab" id="october-commands-tab" data-view="commands" aria-controls="october-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="october-result-tab" data-view="result" aria-controls="october-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="october-commands" aria-labelledby="october-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-guichet-g1129</span>
+<span class="out">run scheduled: ee135f38-72c4-49ad-b0b4-33c887ff8cb8</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get ee135f38-72c4-49ad-b0b4-33c887ff8cb8 --wait-evaluated</span>
+<span class="out">ID        CONNECTOR               ENDPOINT  STATUS     IN    OUT   SKIPPED  DEAD-LETTERS  STARTED           ENDED             EVALUATED
+ee135f38  scenario-guichet-g1129  default   Completed  3198  3198  0        0             2026-11-29 21:40  2026-11-29 21:40  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process nature-entre-en-a-g1129</span>
+<span class="out">ID     WHEN      PROCESS                  MESSAGE                                                                     ENTITY_KEY
+34878  just now  nature-entre-en-a-g1129  périscolaire entre en classe A du temps de traitement: 86 h depuis janvier  {&quot;nature&quot;:&quot;périscolaire&quot;}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_guichet_temps_g1129</span>
+<span class="out">Temps de traitement par nature de demande (suivi)
+
+NATURE               MINUTES  HEURES  TEMPS_ABC  TEMPS_ABC_BEFORE     TEMPS_ABC_COUNT  TEMPS_ABC_COUNT_SHARE  TEMPS_ABC_SHARE      TEMPS_ABC_POPULATION  TEMPS_ABC_UNCLASSIFIED  _DISPUTED
+aides sociales       8800     146.7   A          59.7871744609353122  5                41.6666666666666667    80.1736208345001400  12                    0                       0
+cimetière            1800     30.0    B          90.2548305796695603  4                33.3333333333333333    15.1218146177541305  12                    0                       0
+élections            400      6.7     C          99.4399327919350322  3                25.0000000000000000    4.7045645477457295   12                    0                       0
+encombrants          1760     29.3    C          95.2954354522542705  3                25.0000000000000000    4.7045645477457295   12                    0                       0
+état civil           12000    200.0   A          42.9851582189862784  5                41.6666666666666667    80.1736208345001400  12                    0                       0
+logement             4200     70.0    B          80.1736208345001400  4                33.3333333333333333    15.1218146177541305  12                    0                       0
+périscolaire         5760     96.0    A          72.1086530383646038  5                41.6666666666666667    80.1736208345001400  12                    0                       0
+salles associatives  1200     20.0    C          97.7597311677401288  3                25.0000000000000000    4.7045645477457295   12                    0                       0
+stationnement        1800     30.0    B          90.2548305796695603  4                33.3333333333333333    15.1218146177541305  12                    0                       0
+titres d&#x27;identité    17500    291.7   A          0                    5                41.6666666666666667    80.1736208345001400  12                    0                       0
+urbanisme            13200    220.0   A          24.5029403528423411  5                41.6666666666666667    80.1736208345001400  12                    0                       0
+voirie               3000     50.0    B          86.0543265191823019  4                33.3333333333333333    15.1218146177541305  12                    0                       0
+
+  minutes: min
+  heures: h
+  temps_abc_before: %
+  temps_abc_count_share: %
+  temps_abc_share: %
+  minutes = sum(minutes), by nature
+  heures = formula(round(minutes / 60, 1)), by nature
+  temps_abc = pareto(minutes, bounds [80, 95], labels [A, B, C]) over every group, prior mass, null and ≤ 0 unclassified
+  data as of: 2026-11-29T20:40:18.173992Z (last completed run)
+  computed 2026-11-29T20:40:20.972253Z</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="october-result" aria-labelledby="october-result-tab" tabindex="0" hidden><dl class="facts"><dt>run (October)</dt><dd>IN 3198 · OUT 3198 · cell errors 0</dd><dt>périscolaire</dt><dd>5760 min, still A</dd><dt>logement</dt><dd>4200 min, B</dd><dt>decisions</dt><dd>1</dd></dl><p class="sources">evidence: replay.log, 00-check-entries.txt, 01-run.json, 04-metric.json, 05-inbox.txt, 06-run.json, 07-metric.json, 09-decision.json, 10-detail.txt, 10-detail.json, 11-run.json, 12-metric.json, 13-inbox.txt · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>Logged time, not elapsed time: the minutes are what agents log on a request, not the days between its filing and its answer.</li><li>A rank, not a verdict: class A says the kind takes part of the first 80 % of the logged time. It says neither that the service is slow, nor why.</li><li>No action taken: nothing is written to the desk&#x27;s tool. The decision waits in the Décisions tab and in lm inbox. A webhook receives it only if one is subscribed.</li><li>Since January: a rush leaves A slowly.</li><li>Leaving A decides nothing: this process watches entries.</li><li>Twelve kinds of request and ten months, synthetic.</li></ul></section>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>
