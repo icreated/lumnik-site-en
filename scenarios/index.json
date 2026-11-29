@@ -1959,6 +1959,29 @@
       "evidenceDigest": "sha256:e710f9511d13fa0b1195f95cd4cceb6254340f9072fe6d4a8715656130f0ebbd"
     },
     {
+      "slug": "stock-coverage-falls-below",
+      "title": "Legacy ERP: one decision for the item that falls below 15 days of stock and none for those already there",
+      "goal": "Be told the morning an item falls below 15 days of stock, with the reason and what would end it, and nothing for those already there.",
+      "lede": "Every morning the ERP drops its stock report: one file, overwritten every day. Three items are already under 15 days. An alert on \"below the threshold\" would repeat their names every morning.\n- a process watches the cover and decides when an item falls below 15 days\n- second morning: one decision, A-1002 in Lyon goes from 18 days to 8\n- the decision reads in full: why, 7 days under the threshold, what would end it",
+      "tags": {
+        "domain": [
+          "Industry",
+          "ERP",
+          "Purchasing"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-11-29",
+      "evidenceDigest": "sha256:04efbea58d855de2eb93c67f08b16a35f494508091912d11472e6c710ad8bfca"
+    },
+    {
       "slug": "struts-displaytag-export",
       "title": "Struts 1 without an API: the customer returns waiting for a part",
       "goal": "Read the customer returns through the screen's CSV export, the application's only output, and be told when a return has waited for a part for more than 30 days.",
