@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy ERP: each supplier receives the coverage of its articles each time it is computed again — lumnik</title>
+<meta name="description" content="Drop on each supplier&#x27;s SFTP server the coverage of its own articles at each new result, never the same bytes twice, and only the newest after an outage. A supplier manages the stores&#x27; stock itself. It wants the coverage of its articles, the days of stock at the average consumption, each time it is computed again, on its own SFTP server. Until now someone exported the stock report by hand, cut out each supplier&#x27;s lines and mailed them. The metric computes the coverage by supplier, warehouse and article. One Export per supplier subscribes to its publication: one file per result. The same bytes as the last file: nothing leaves. A server down: only the newest result leaves once it is back.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/supplier-receives-its-coverage/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/supplier-receives-its-coverage/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>Legacy ERP: each supplier receives the coverage of its articles each time it is computed again</h1>
+    <p class="goal"><strong>Goal</strong> Drop on each supplier&#x27;s SFTP server the coverage of its own articles at each new result, never the same bytes twice, and only the newest after an outage.</p>
+    <p class="lede">A supplier manages the stores&#x27; stock itself. It wants the coverage of its articles, the days of stock at the average consumption, each time it is computed again, on its own SFTP server. Until now someone exported the stock report by hand, cut out each supplier&#x27;s lines and mailed them.</p><ul class="lede-list"><li>the metric computes the coverage by supplier, warehouse and article</li><li>one Export per supplier subscribes to its publication: one file per result</li><li>the same bytes as the last file: nothing leaves</li><li>a server down: only the newest result leaves once it is back</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Replenishment</li><li class="tag">ERP</li><li class="tag">Suppliers</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Metric</li><li class="tag kind">Export</li></ul>
+  </section>
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-declare" data-step="declare" aria-current="step"><span class="num">1 · Declare</span><span class="sub">Connector, entity, metric, two Exports</span></a><a href="#step-first" data-step="first"><span class="num">2 · First file</span><span class="sub">By hand</span></a><a href="#step-moves" data-step="moves"><span class="num">3 · Stock moves</span><span class="sub">Supplier A</span></a><a href="#step-nothing" data-step="nothing"><span class="num">4 · Nothing new</span><span class="sub">Same answer</span></a><a href="#step-reapply" data-step="reapply"><span class="num">5 · Re-apply</span><span class="sub">Same numbers</span></a><a href="#step-outage" data-step="outage"><span class="num">6 · Outage</span><span class="sub">The newest only</span></a><a href="#step-other-supplier" data-step="other-supplier"><span class="num">7 · The other supplier</span><span class="sub">Supplier B</span></a><a href="#step-purge" data-step="purge"><span class="num">8 · Purge</span><span class="sub">The lines read</span></a></nav>
+  <section class="step" id="step-declare" aria-labelledby="declare-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">A result computed before the Exports is not sent</h2>
+      <p>The ERP answers its stock over REST: one line per supplier, warehouse and article. The metric computes its coverage and stores its newest result. Two Exports, one per supplier, subscribe to its publication.</p><ul class="prose-list"><li>target: hybrid: a table whose endpoint can be purged on its own</li><li>materialize: true: the result is stored, each new one is published</li><li>couverture: round(stock / conso, 1), in days</li><li>on: metric.published: each publication sends the newest result</li><li>equals: FOURN-A: this supplier&#x27;s lines only</li><li>path: couverture-${generation}.csv: one name per result</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Not news</strong><p>The first result exists before the Exports. Twenty seconds after their apply: no run, both servers empty.</p></div></li><li><span class="n">2</span><div><strong>Three columns</strong><p>A metric groups by three columns at most: supplier, warehouse, article. The label stays in the ERP.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A result published before the apply is not sent.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/10-erp.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 10-erp.yaml — the ERP&#x27;s stock, one line per supplier, warehouse and article, read over its REST endpoint.</span></span><span class="line"><span class="comment">#</span></span><span class="line"><span class="comment"># GET /stock answers the stock on hand and the average daily consumption, the two numbers typed at the door. The rows</span></span><span class="line"><span class="comment"># land in a hybrid table whose key is the line: a run that reads the same answer changes no row, and the endpoint</span></span><span class="line"><span class="comment"># can be purged on its own (lm endpoint purge), which withdraws the coverage computed from it.</span></span><span class="line hl"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-erp-stock-a</span><span class="line">  <span class="key">connector_type</span>: rest-generic</span><span class="line">  <span class="key">scopes</span>: [appro-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">base_url</span>: http://host.docker.internal:8244</span><span class="line">  <span class="key">endpoints</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: stock</span><span class="line hl">      <span class="key">path</span>: /stock</span><span class="line">      <span class="key">method</span>: GET</span><span class="line hl">      <span class="key">pagination</span>: { kind: none, response_path: $ }   <span class="comment"># one answer: the whole stock</span></span><span class="line hl">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_stock_a</span><span class="line">        <span class="key">unique_key</span>: $.ligne</span><span class="line">        <span class="key">promote</span>:</span><span class="line hl">          - { name: ligne, path: $.ligne, type: text }</span><span class="line hl">          - { name: fournisseur, path: $.fournisseur, type: text }</span><span class="line hl">          - { name: entrepot, path: $.entrepot, type: text }</span><span class="line hl">          - { name: article, path: $.article, type: text }</span><span class="line hl">          - { name: libelle, path: $.libelle, type: text }</span><span class="line hl">          - { name: stock, path: $.stock, type: decimal }</span><span class="line hl">          - { name: conso_jour, path: $.conso_jour, type: decimal }</span></code></pre><div class="file"><span class="filename">manifests/20-stock.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 20-stock.yaml — one line of stock per supplier, warehouse and article, as the ERP answers it.</span></span><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioStockFournA</span><span class="line"><span class="key">match</span>: [ligne]</span><span class="line"><span class="key">scopes</span>: [appro-a]</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_stock_a</span><span class="line">    <span class="key">map</span>:</span><span class="line">      <span class="key">ligne</span>: ligne</span><span class="line">      <span class="key">fournisseur</span>: fournisseur</span><span class="line">      <span class="key">entrepot</span>: entrepot</span><span class="line">      <span class="key">article</span>: article</span><span class="line">      <span class="key">libelle</span>: libelle</span><span class="line">      <span class="key">stock</span>: stock</span><span class="line">      <span class="key">conso_jour</span>: conso_jour</span></code></pre><div class="file"><span class="filename">manifests/30-couverture.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 30-couverture.yaml — the days of stock of each article, in each warehouse, by supplier.</span></span><span class="line"><span class="comment">#</span></span><span class="line hl"><span class="comment"># The formula of stock-coverage-falls-below, with the supplier as a dimension: each supplier&#x27;s Export keeps its own</span></span><span class="line hl"><span class="comment"># lines. materialize: true stores the newest result, and publishes each new one (metric.published).</span></span><span class="line hl"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Metric</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario_couverture_a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: appro-a</span><span class="line">  <span class="key">title</span>: Couverture de stock par fournisseur</span><span class="line hl">  <span class="key">description</span>: Les jours de stock de chaque article dans chaque entrepôt, au rythme de sa consommation moyenne.</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">entity</span>: ScenarioStockFournA</span><span class="line hl">  <span class="key">materialize</span>: true</span><span class="line">  <span class="key">by</span>: [fournisseur, entrepot, article]   <span class="comment"># a metric groups by three columns at most</span></span><span class="line">  <span class="key">measures</span>:</span><span class="line">    <span class="key">stock</span>:      { sum: stock, unit: u }</span><span class="line">    <span class="key">conso</span>:      { sum: conso_jour, unit: u }</span><span class="line hl">    <span class="key">couverture</span>: { formula: <span class="str">&quot;round(stock / conso, 1)&quot;</span>, unit: j }   <span class="comment"># days of stock at the average daily consumption</span></span></code></pre><div class="file"><span class="filename">manifests/40-fournisseur-a.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 40-fournisseur-a.yaml — supplier A receives the coverage of its articles each time it is computed again.</span></span><span class="line"><span class="comment">#</span></span><span class="line hl"><span class="comment"># spec.on: each publication of the metric sends its newest result; while a delivery waits, a new publication adds</span></span><span class="line"><span class="comment"># nothing. Each file is named by the result it holds (${generation}); a file with the same bytes as the last one</span></span><span class="line"><span class="comment"># delivered here is not sent again.</span></span><span class="line hl"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Export</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: fournisseur-a-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: appro-a</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">metric</span>: scenario_couverture_a</span><span class="line hl">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: metric.published</span><span class="line">    <span class="key">metric</span>: scenario_couverture_a</span><span class="line">  <span class="key">columns</span>: [entrepot, article, couverture]</span><span class="line">  <span class="key">filter</span>:</span><span class="line hl">    - { column: fournisseur, equals: FOURN-A }</span><span class="line">  <span class="key">order</span>: [entrepot, article]</span><span class="line">  <span class="key">format</span>: { kind: csv }</span><span class="line">  <span class="key">mode</span>: snapshot</span><span class="line hl">  <span class="key">destination</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2244</span><span class="line">    <span class="key">user</span>: fournisseur</span><span class="line hl">    <span class="key">path</span>: /inbound/couverture-${generation}.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_FOURN_A_A_SFTP</span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:FINGERPRINT_READ_AT_REPLAY&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/41-fournisseur-b.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 41-fournisseur-b.yaml — supplier B receives the coverage of its articles each time it is computed again.</span></span><span class="line"><span class="comment">#</span></span><span class="line hl"><span class="comment"># spec.on: each publication of the metric sends its newest result; while a delivery waits, a new publication adds</span></span><span class="line"><span class="comment"># nothing. Each file is named by the result it holds (${generation}); a file with the same bytes as the last one</span></span><span class="line"><span class="comment"># delivered here is not sent again.</span></span><span class="line hl"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Export</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: fournisseur-b-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: appro-a</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">metric</span>: scenario_couverture_a</span><span class="line hl">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: metric.published</span><span class="line">    <span class="key">metric</span>: scenario_couverture_a</span><span class="line">  <span class="key">columns</span>: [entrepot, article, couverture]</span><span class="line">  <span class="key">filter</span>:</span><span class="line hl">    - { column: fournisseur, equals: FOURN-B }</span><span class="line">  <span class="key">order</span>: [entrepot, article]</span><span class="line">  <span class="key">format</span>: { kind: csv }</span><span class="line">  <span class="key">mode</span>: snapshot</span><span class="line hl">  <span class="key">destination</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2245</span><span class="line">    <span class="key">user</span>: fournisseur</span><span class="line hl">    <span class="key">path</span>: /inbound/couverture-${generation}.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_FOURN_B_A_SFTP</span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:FINGERPRINT_READ_AT_REPLAY&quot;</span></span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-erp.yaml</span>
+<span class="out">Applied connector &quot;scenario-erp-stock-r1302&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-erp-stock-r1302</span>
+<span class="out">run scheduled: 98204354-2284-4370-b516-277f471b435c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 20-stock.yaml</span>
+<span class="out">Applied entity &quot;ScenarioStockFournR1302&quot; → connector.&quot;v_scenariostockfournr1302&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric apply -f 30-couverture.yaml</span>
+<span class="out">Applied metric &quot;scenario_couverture_r1302&quot; (definition version 1)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_couverture_r1302</span>
+<span class="out">Couverture de stock par fournisseur
+
+FOURNISSEUR  ENTREPOT  ARTICLE  STOCK  CONSO  COUVERTURE  _DISPUTED
+FOURN-A      Lille     A-1001   300    40     7.5         0
+FOURN-A      Lille     A-1002   510    30     17.0        0
+FOURN-A      Lyon      A-1001   455    70     6.5         0
+FOURN-A      Lyon      A-1002   240    30     8.0         0
+FOURN-B      Lille     B-2001   220    25     8.8         0
+FOURN-B      Lille     B-2002   64     8      8.0         0
+FOURN-B      Lyon      B-2001   100    6      16.7        0
+FOURN-B      Lyon      B-2002   90     12     7.5         0
+
+  stock: u
+  conso: u
+  couverture: j
+  stock = sum(stock), by fournisseur, entrepot, article
+  conso = sum(conso_jour), by fournisseur, entrepot, article
+  couverture = formula(round(stock / conso, 1)), by fournisseur, entrepot, article
+  data as of: 2026-12-01T19:31:38.362252Z (last completed run)
+  computed 2026-12-01T19:31:45.060171Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export apply -f 40-fournisseur-a.yaml</span>
+<span class="out">Applied export &quot;fournisseur-a-r1302&quot; → metric scenario_couverture_r1302, scope appro-r1302</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export apply -f 41-fournisseur-b.yaml</span>
+<span class="out">Applied export &quot;fournisseur-b-r1302&quot; → metric scenario_couverture_r1302, scope appro-r1302</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export list</span>
+<span class="out">NAME                 SOURCE                            SCOPE        DESTINATION  ON                                          STATE
+fournisseur-a-r1302  metric scenario_couverture_r1302  appro-r1302  sftp         newest result of scenario_couverture_r1302  
+fournisseur-b-r1302  metric scenario_couverture_r1302  appro-r1302  sftp         newest result of scenario_couverture_r1302  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>the ERP&#x27;s stock</dt><dd>IN 8 · OUT 8</dd><dt>the coverage</dt><dd>result #1</dd><dt>the Exports applied after it</dt><dd>no run · both servers empty</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-first" aria-labelledby="first-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="first-title">lm export run sends each supplier its first file</h2>
+      <p>lm export run reserves a delivery of the current result, for each supplier.</p><ul class="prose-list"><li>supplier A: its four lines</li><li>supplier B: its own, in its own file</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Its lines only</strong><p>Each Export filters on its supplier: the other one&#x27;s articles stay out of the file.</p></div></li><li><span class="n">2</span><div><strong>Checked apart</strong><p>data/check_coverage.py announces, before the replay, each file and its bytes, round by round. Both servers hold exactly those.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>One file per supplier, named by the result.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="First file"><button type="button" role="tab" id="first-commands-tab" data-view="commands" aria-controls="first-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="first-result-tab" data-view="result" aria-controls="first-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="first-commands" aria-labelledby="first-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm export run fournisseur-a-r1302</span>
+<span class="out">delivery 7d95fce8 of export fournisseur-a-r1302 waiting</span>
+<span class="note">• the hub sends the metric&#x27;s current result — follow it with: lm export runs fournisseur-a-r1302</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export run fournisseur-b-r1302</span>
+<span class="out">delivery a62b3bcc of export fournisseur-b-r1302 waiting</span>
+<span class="note">• the hub sends the metric&#x27;s current result — follow it with: lm export runs fournisseur-b-r1302</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="first-result" aria-labelledby="first-result-tab" tabindex="0" hidden><dl class="facts"><dt>lm export run fournisseur-a</dt><dd>couverture-1.csv · 4 lines · attempt 1</dd><dt>lm export run fournisseur-b</dt><dd>couverture-1.csv · 4 lines · attempt 1</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-moves" aria-labelledby="moves-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="moves-title">A&#x27;s stock moves and only A receives a file</h2>
+      <p>A&#x27;s roller bearings at Lyon go from 240 to 180 units. One reading, one new result.</p><ul class="prose-list"><li>supplier A: a new file</li><li>supplier B: Unchanged, the same bytes as its last file, nothing is written</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Compared on the bytes</strong><p>B&#x27;s file is rendered whole, then compared with the last one delivered to the same address: identical, it does not leave.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A supplier receives only what changes for it.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Stock moves"><button type="button" role="tab" id="moves-commands-tab" data-view="commands" aria-controls="moves-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="moves-result-tab" data-view="result" aria-controls="moves-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="moves-commands" aria-labelledby="moves-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-erp-stock-r1302</span>
+<span class="out">run scheduled: feca8a86-789c-4488-bd8e-1fa0d7caf8fb</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+874e5ed4  Completed  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+b2371a7a  Unchanged  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="moves-result" aria-labelledby="moves-result-tab" tabindex="0" hidden><dl class="facts"><dt>fournisseur-a</dt><dd>couverture-2.csv · 4 lines · attempt 1</dd><dt>fournisseur-b</dt><dd>Unchanged · same bytes as couverture-1.csv · nothing written</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-nothing" aria-labelledby="nothing-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="nothing-title">The same answer read again publishes nothing</h2>
+      <p>The ERP answers the same thing. One reading.</p><ul class="prose-list"><li>no line changes: no result is published</li><li>no run, no file</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Proved right after</strong><p>Twenty seconds after the reading, each Export still has exactly its two runs.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A reading with no change sends nothing.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Nothing new"><button type="button" role="tab" id="nothing-commands-tab" data-view="commands" aria-controls="nothing-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="nothing-result-tab" data-view="result" aria-controls="nothing-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="nothing-commands" aria-labelledby="nothing-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-erp-stock-r1302</span>
+<span class="out">run scheduled: 42ffcde3-e6e4-42a8-ba80-ce7937a9a7f4</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+874e5ed4  Completed  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+b2371a7a  Unchanged  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="nothing-result" aria-labelledby="nothing-result-tab" tabindex="0" hidden><dl class="facts"><dt>fournisseur-a</dt><dd>nothing published · no run</dd><dt>fournisseur-b</dt><dd>nothing published · no run</dd><dt>right after it</dt><dd>2 runs for A · 2 for B, as before it</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-reapply" aria-labelledby="reapply-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="reapply-title">The metric re-applied as it is sends nothing</h2>
+      <p>The metric is re-applied unchanged. It is computed again and publishes a new result, with the same numbers.</p><ul class="prose-list"><li>both runs end Unchanged</li><li>each names the file whose bytes it has</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>An operator&#x27;s gesture</strong><p>Re-applying a metric is not news for the supplier: the same file under a new name could be loaded twice.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Never the same bytes twice to one address.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Re-apply"><button type="button" role="tab" id="reapply-commands-tab" data-view="commands" aria-controls="reapply-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="reapply-result-tab" data-view="result" aria-controls="reapply-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="reapply-commands" aria-labelledby="reapply-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm metric apply -f 30-couverture.yaml</span>
+<span class="out">Applied metric &quot;scenario_couverture_r1302&quot; (definition version 2)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+b4617f82  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-2.csv
+874e5ed4  Completed  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+5e2a06b7  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+b2371a7a  Unchanged  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="reapply-result" aria-labelledby="reapply-result-tab" tabindex="0" hidden><dl class="facts"><dt>fournisseur-a</dt><dd>Unchanged · same bytes as couverture-2.csv · nothing written</dd><dt>fournisseur-b</dt><dd>Unchanged · same bytes as couverture-1.csv · nothing written</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-outage" aria-labelledby="outage-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="outage-title">A&#x27;s server goes down and only the newest result leaves once it is back</h2>
+      <p>A&#x27;s server is stopped. A&#x27;s stock moves twice: two results are published.</p><ul class="prose-list"><li>first result: the send fails, A&#x27;s queue is paused, one delivery waits</li><li>second result: nothing more, the waiting delivery will read the newest</li><li>the server back, lm export resume: only the second result leaves</li><li>supplier B: Unchanged each time</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Never a backlog</strong><p>The first result of the outage never leaves. The supplier&#x27;s file holds the hub&#x27;s newest result.</p></div></li><li><span class="n">2</span><div><strong>The oldest delivery</strong><p>lm export resume says the oldest waiting delivery goes now. There is only one, and it reads the newest result.</p></div></li><li><span class="n">3</span><div><strong>The same server</strong><p>The host key is the same after the restart. Another key would be a refusal: the queue would be suspended, not paused.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>After an outage, the newest, not a backlog.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Outage"><button type="button" role="tab" id="outage-commands-tab" data-view="commands" aria-controls="outage-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="outage-result-tab" data-view="result" aria-controls="outage-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="outage-commands" aria-labelledby="outage-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-erp-stock-r1302</span>
+<span class="out">run scheduled: cf071949-8b45-45cf-9d66-f071c7cb0a76</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-erp-stock-r1302</span>
+<span class="out">run scheduled: 0d5b10cf-5eec-4711-8067-db1c9cc2c045</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export list</span>
+<span class="out">NAME                 SOURCE                            SCOPE        DESTINATION  ON                                          STATE
+fournisseur-a-r1302  metric scenario_couverture_r1302  appro-r1302  sftp         newest result of scenario_couverture_r1302  paused: 1 waiting, next attempt 2026-12-01 20:33
+fournisseur-b-r1302  metric scenario_couverture_r1302  appro-r1302  sftp         newest result of scenario_couverture_r1302  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export resume fournisseur-a-r1302</span>
+<span class="out">export fournisseur-a-r1302 resumes: 1 delivery waiting, the oldest goes now.</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+0df821f1  Completed  metric   #5        2        4     130    2026-12-01 20:33  2026-12-01 20:33  
+3acffe43  Failed     metric             1                     2026-12-01 20:32  2026-12-01 20:32  publication
+b4617f82  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-2.csv
+874e5ed4  Completed  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+ab06e0ba  Unchanged  metric   #5        1        4     130    2026-12-01 20:33  2026-12-01 20:33  same bytes as /inbound/couverture-1.csv
+2bf82662  Unchanged  metric   #4        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+5e2a06b7  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+b2371a7a  Unchanged  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="outage-result" aria-labelledby="outage-result-tab" tabindex="0" hidden><dl class="facts"><dt>result 5a, A down</dt><dd>Failed · publication · nothing written</dd><dt>result 5b, A down</dt><dd>no run · the delivery that waits will read this result</dd><dt>A&#x27;s queue</dt><dd>paused · 1 waiting</dd><dt>after lm export resume</dt><dd>couverture-5.csv · 4 lines · attempt 2</dd><dt>fournisseur-b, result 5a</dt><dd>Unchanged · same bytes as couverture-1.csv · nothing written</dd><dt>fournisseur-b, result 5b</dt><dd>Unchanged · same bytes as couverture-1.csv · nothing written</dd><dt>A&#x27;s server</dt><dd>couverture-1.csv · couverture-2.csv · couverture-5.csv</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-other-supplier" aria-labelledby="other-supplier-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="other-supplier-title">B&#x27;s stock moves and only B receives a file</h2>
+      <p>B&#x27;s oil filters at Lyon go from 90 to 54 units.</p><ul class="prose-list"><li>supplier B: a new file</li><li>supplier A: Unchanged, the same bytes as the file it received after the outage</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>One Export per supplier</strong><p>Each Export compares with its own last file, at its own address.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The suppliers do not see each other.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="The other supplier"><button type="button" role="tab" id="other-supplier-commands-tab" data-view="commands" aria-controls="other-supplier-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="other-supplier-result-tab" data-view="result" aria-controls="other-supplier-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="other-supplier-commands" aria-labelledby="other-supplier-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-erp-stock-r1302</span>
+<span class="out">run scheduled: 4386398f-5f98-4fc6-8b16-8c5eb35bec6a</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+298e5fd1  Unchanged  metric   #6        1        4     130    2026-12-01 20:33  2026-12-01 20:33  same bytes as /inbound/couverture-5.csv
+0df821f1  Completed  metric   #5        2        4     130    2026-12-01 20:33  2026-12-01 20:33  
+3acffe43  Failed     metric             1                     2026-12-01 20:32  2026-12-01 20:32  publication
+b4617f82  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-2.csv
+874e5ed4  Completed  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+b6ba2101  Completed  metric   #6        1        4     130    2026-12-01 20:33  2026-12-01 20:33  
+ab06e0ba  Unchanged  metric   #5        1        4     130    2026-12-01 20:33  2026-12-01 20:33  same bytes as /inbound/couverture-1.csv
+2bf82662  Unchanged  metric   #4        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+5e2a06b7  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+b2371a7a  Unchanged  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="other-supplier-result" aria-labelledby="other-supplier-result-tab" tabindex="0" hidden><dl class="facts"><dt>fournisseur-b</dt><dd>couverture-6.csv · 4 lines · attempt 1</dd><dt>fournisseur-a</dt><dd>Unchanged · same bytes as couverture-5.csv · nothing written</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-purge" aria-labelledby="purge-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="purge-title">The purge sends each supplier its header only</h2>
+      <p>lm endpoint purge removes from the hub the lines read from the ERP. The ERP is not touched. The result is withdrawn, then computed again over what remains in the hub: nothing.</p><ul class="prose-list"><li>that empty result is published</li><li>each supplier receives its header only</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>The newest, even empty</strong><p>The supplier&#x27;s last file holds the hub&#x27;s last result. The next reading of the ERP brings the lines back, and the next file holds them.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The supplier&#x27;s file follows the hub, even when the hub has no line left.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Purge"><button type="button" role="tab" id="purge-commands-tab" data-view="commands" aria-controls="purge-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="purge-result-tab" data-view="result" aria-controls="purge-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="purge-commands" aria-labelledby="purge-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm endpoint purge scenario-erp-stock-r1302/stock --force</span>
+<span class="out">Purged 8 rows</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_couverture_r1302</span>
+<span class="out">Couverture de stock par fournisseur
+
+FOURNISSEUR  ENTREPOT  ARTICLE  STOCK  CONSO  COUVERTURE  _DISPUTED
+
+  stock: u
+  conso: u
+  couverture: j
+  stock = sum(stock), by fournisseur, entrepot, article
+  conso = sum(conso_jour), by fournisseur, entrepot, article
+  couverture = formula(round(stock / conso, 1)), by fournisseur, entrepot, article
+  data as of: 2026-12-01T19:33:09.458375Z (last completed run)
+  computed 2026-12-01T19:33:20.010038Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-a-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+b83f82a8  Completed  metric   #7        1        0     35     2026-12-01 20:33  2026-12-01 20:33  
+298e5fd1  Unchanged  metric   #6        1        4     130    2026-12-01 20:33  2026-12-01 20:33  same bytes as /inbound/couverture-5.csv
+0df821f1  Completed  metric   #5        2        4     130    2026-12-01 20:33  2026-12-01 20:33  
+3acffe43  Failed     metric             1                     2026-12-01 20:32  2026-12-01 20:32  publication
+b4617f82  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-2.csv
+874e5ed4  Completed  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  
+df3e1075  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs fournisseur-b-r1302</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+053e6d36  Completed  metric   #7        1        0     35     2026-12-01 20:33  2026-12-01 20:33  
+b6ba2101  Completed  metric   #6        1        4     130    2026-12-01 20:33  2026-12-01 20:33  
+ab06e0ba  Unchanged  metric   #5        1        4     130    2026-12-01 20:33  2026-12-01 20:33  same bytes as /inbound/couverture-1.csv
+2bf82662  Unchanged  metric   #4        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+5e2a06b7  Unchanged  metric   #3        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+b2371a7a  Unchanged  metric   #2        1        4     130    2026-12-01 20:32  2026-12-01 20:32  same bytes as /inbound/couverture-1.csv
+4cefddba  Completed  metric   #1        1        4     130    2026-12-01 20:32  2026-12-01 20:32  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="purge-result" aria-labelledby="purge-result-tab" tabindex="0" hidden><dl class="facts"><dt>fournisseur-a</dt><dd>couverture-7.csv · header only · attempt 1</dd><dt>fournisseur-b</dt><dd>couverture-7.csv · header only · attempt 1</dd><dt>A&#x27;s server</dt><dd>couverture-1.csv · couverture-2.csv · couverture-5.csv · couverture-7.csv</dd><dt>B&#x27;s server</dt><dd>couverture-1.csv · couverture-6.csv · couverture-7.csv</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 14-runs-a.json, 14-runs-b.json, 14-server-a.txt, 14-server-b.txt, 50-fingerprint-before.txt, 53-export-list.json, 54-fingerprint-after.txt, 56-server-a.txt, 73-server-a.txt, 73-server-b.txt, 90-runs-a.json, 90-runs-b.json, 91-files-a.json, 91-files-b.json, 92-silent.json · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>The hub keeps no history: a result replaced before it leaves never leaves. Receiving every result, in order, needs another promise.</li><li>The coverage divides the ERP&#x27;s average consumption. lumnik does not forecast when an article runs out.</li><li>A header-only file says the hub has no line left, not that the stock is zero.</li><li>A metric groups by three columns at most: the file carries the article&#x27;s code, not its label.</li><li>The delivery has its retries and its receipt. Whether the supplier read the file needs its acknowledgement.</li></ul></section>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>
