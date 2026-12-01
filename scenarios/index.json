@@ -2090,6 +2090,28 @@
       "evidenceDigest": "sha256:da72848c7a8284282d09de7dff01b18683d12ec376bf6ef77aa57f80a195948a"
     },
     {
+      "slug": "supplier-receives-its-coverage",
+      "title": "Legacy ERP: each supplier receives the coverage of its articles each time it is computed again",
+      "goal": "Drop on each supplier's SFTP server the coverage of its own articles at each new result, never the same bytes twice, and only the newest after an outage.",
+      "lede": "A supplier manages the stores' stock itself. It wants the coverage of its articles, the days of stock at the average consumption, each time it is computed again, on its own SFTP server. Until now someone exported the stock report by hand, cut out each supplier's lines and mailed them.\n- the metric computes the coverage by supplier, warehouse and article\n- one Export per supplier subscribes to its publication: one file per result\n- the same bytes as the last file: nothing leaves\n- a server down: only the newest result leaves once it is back",
+      "tags": {
+        "domain": [
+          "Replenishment",
+          "ERP",
+          "Suppliers"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-01",
+      "evidenceDigest": "sha256:b9cda6b204f1cc3f77ebe30092d9f79b251d0a1184e78327181bac5f608ea542"
+    },
+    {
       "slug": "town-hall-request-durations",
       "title": "Legacy request-tracking software: four types of request make 83 % of a town hall's processing time",
       "goal": "Know which types of request concentrate the processing time, from opening to closing.",
