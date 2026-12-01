@@ -1062,6 +1062,28 @@
       "evidenceDigest": "sha256:fc46f83260ffc482e80ae0b19ad93aac0d6fafd4b69a18994ea87b6a0e1da7d7"
     },
     {
+      "slug": "loading-ready-to-carrier",
+      "title": "Legacy WMS: each time a loading becomes READY its parcels go to its carrier",
+      "goal": "Drop one file on the carrier's SFTP each time a loading becomes READY, with its parcels only, never twice for the same move and never lost when the server is down.",
+      "lede": "The WMS sets a loading to READY when its parcels are packed. The carrier wants one file per loading on its SFTP, at that moment, and never twice for the same move. Until now someone exported the parcels by hand, named the file, and sent it again when unsure.\n- the Workflow declares the entry pret-a-partir: READY or SHIPPED\n- the Export subscribes to that entry: one file per entry, named after the loading\n- a loading with no parcel fails on its own, a key with / stays one name\n- the carrier's server goes down: the queue waits, then delivers in order, with no gesture",
+      "tags": {
+        "domain": [
+          "Logistics",
+          "WMS",
+          "Transport"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Workflow",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-01",
+      "evidenceDigest": "sha256:170dc5f4e43f7c3e8674ba5f051c302581f9df0b6559db2b4a96e8b6b147d834"
+    },
+    {
       "slug": "mail-relay-password-changed",
       "title": "Cold-room alerts blocked by a changed SMTP password",
       "goal": "Mail a cold room's temperature excursions, know the same day that a mail did not leave and why, then send it again without a duplicate.",
