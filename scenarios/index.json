@@ -2,6 +2,28 @@
   "locale": "en",
   "scenarios": [
     {
+      "slug": "abc-class-back-to-the-erp",
+      "title": "Legacy ERP: the ABC classification goes back to the ERP only when it changes",
+      "goal": "Update the articles' ABC class in the ERP from its own sales, with a file that leaves only when the exported classification changes.",
+      "lede": "The ERP has an \"ABC class\" field on each article, read by its replenishment settings. Nobody updates it: it was set years ago, by hand. The sales that should set it are in the ERP itself, exported every month.\n- the metric computes each article's sales value and its ABC class\n- the Export sends [article, classe] back to the ERP's import folder\n- with no value and no share in the file: it leaves only when the exported classification changes",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "ERP",
+          "Replenishment"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-01",
+      "evidenceDigest": "sha256:fcfb58739fa249a25a62b766e5205df58a2361942f8fa0d2b4b9a8654d073fda"
+    },
+    {
       "slug": "aged-balance-print",
       "title": "The aged balance available only as a print file",
       "goal": "Read each invoice of the printed aged balance with its client, even when a page break separates them, to follow late payments without retyping the report.",
