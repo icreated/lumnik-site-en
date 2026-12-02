@@ -24,6 +24,29 @@
       "evidenceDigest": "sha256:fcfb58739fa249a25a62b766e5205df58a2361942f8fa0d2b4b9a8654d073fda"
     },
     {
+      "slug": "abc-xyz-back-to-the-erp",
+      "title": "Legacy ERP: the ABC × XYZ classification goes back to the ERP only when it changes",
+      "goal": "Put each article's two letters back into the ERP, value (ABC) and regularity of demand (XYZ), and tell the buyer when a demand turns irregular.",
+      "lede": "The ERP sets each article's replenishment from two letters nobody keeps up to date any more: how much the article weighs (ABC) and how regular its demand is (XYZ). The sales that would set them are in the ERP itself, exported every Monday morning.\n- a metric computes both letters: one table, one row per article\n- the Export sends [article, abc_class, xyz] back to the ERP's import folder, only when the exported classification changes\n- the Process tells the buyer when an article enters Z\n- a stuck export holds both letters: a week the hub has not seen never counts as a week of no demand",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "ERP",
+          "Replenishment"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Export",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-02",
+      "evidenceDigest": "sha256:1f3988aefdf6c999a6ea55da5c2abf646b44d824a463df7a45fc86d762ee3f9b"
+    },
+    {
       "slug": "aged-balance-print",
       "title": "The aged balance available only as a print file",
       "goal": "Read each invoice of the printed aged balance with its client, even when a page break separates them, to follow late payments without retyping the report.",
