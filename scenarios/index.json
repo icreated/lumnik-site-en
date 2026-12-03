@@ -1329,6 +1329,29 @@
       "evidenceDigest": "sha256:b480783fa4804a91c2db3b7f6906db0d7983031d81a64149119cbce138306271"
     },
     {
+      "slug": "overdue-customer-enters-collection",
+      "title": "Legacy ERP: a customer becomes a cash risk when its small overdue invoices add up",
+      "goal": "Add up each customer's overdue every morning, decide once when a customer concentrates the overdue, and give the collection team the exact portfolio.",
+      "lede": "The cash is already earned, but it sleeps in the ERP's open items. Each overdue invoice looks ordinary. A customer's overdue weighs only once its invoices are added up, and it is concentrated only beside the rest of the book.\n- a metric adds up each customer's overdue every morning, and its share of the whole\n- the Process decides once, when a customer enters \"at least 20,000 EUR and at least 25 % of the overdue\"\n- the Export sends the collection team the overdue by customer at each new result\n- a calm morning says nothing; a stopped export is never a payment",
+      "tags": {
+        "domain": [
+          "Finance",
+          "ERP",
+          "Collection"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Export",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-03",
+      "evidenceDigest": "sha256:6d922898768932a024e69aa1b0fcce6f929d9dd8403a4b83f14a39a21830350a"
+    },
+    {
       "slug": "pool-filter-pressure",
       "title": "The filter pressure rises while the pump runs: lumnik says where to go and what to check",
       "goal": "Get a visit to make, with the customer, the last backwash and the filter model, when a pool filter's pressure passes that filter's own limit while filtration runs.",
