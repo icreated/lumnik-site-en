@@ -653,7 +653,7 @@
       "slug": "einvoice-issued-never-booked",
       "title": "Legacy accounting: an invoice issued on the platform and never booked becomes a decision",
       "goal": "Reconcile the invoicing platform with the customer ledger, tell an invoice never seen by the accounting from one seen but not taken in charge, and send the accounting what it does not have yet.",
-      "lede": "An invoice deposited on the approved platform must reach the accounting. One that never does is in no aged balance, no dunning run: a receivable nobody claims. The platform does not say so, nor does the accounting.\n- an Entity reconciles both exports, the accounting first\n- suivi says where the invoice was seen: PLATEFORME while only the platform has shown it\n- two lifecycles, two questions: in our books? taken in charge by the customer?\n- the accounting receives the file of what it has not booked yet",
+      "lede": "An invoice deposited on the approved platform must reach the accounting. One that never does is in no aged balance, no dunning run: a receivable nobody claims. The platform does not say so, nor does the accounting.\n- an Entity reconciles both exports, the accounting first\n- suivi says where the invoice was seen: PLATEFORME while only the platform has shown it\n- two lifecycles, two questions: in our books? taken in charge by the customer?\n- the accounting receives the file of what it has not booked yet\n- each decision also says the state of the record's sources: an accounting export that did not come reads on the decision",
       "tags": {
         "domain": [
           "Finance",
@@ -668,8 +668,8 @@
         ]
       },
       "edition": "open",
-      "replayedAt": "2026-12-03",
-      "evidenceDigest": "sha256:8bf2953fb102a487bd2e191738d803a3a0527b53ce0cd68f13005a73a2e0107c"
+      "replayedAt": "2026-12-04",
+      "evidenceDigest": "sha256:e526e5a222ef4b117686f541a28c5258e0f2b9644377e6208b46fc199d7f6977"
     },
     {
       "slug": "einvoice-not-taken-in-charge",
