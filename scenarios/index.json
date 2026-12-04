@@ -1433,6 +1433,28 @@
       "evidenceDigest": "sha256:48410205e01de80341d1f28218cc5e5da5c2d9e81e1dea4bd3d4eb13e99822a2"
     },
     {
+      "slug": "promise-to-pay-not-kept",
+      "title": "Legacy collection: a promise to pay not kept brings the dossier back, a second time",
+      "goal": "Declare a collection dossier's lifecycle, raise a decision when a promise passes unpaid, and send a dunning letter at each entry, the second distinct from the first.",
+      "lede": "A customer pays part, promises the rest, and the dossier leaves the chase. If the promise passes unpaid, the cash sleeps a second time: the balance alone does not see the promise.\n- the collection tool exports its dossiers: state, amount due, promise (amount, deadline)\n- a Workflow declares the lifecycle: to chase, promise, in dispute, paid\n- a promise still standing past its deadline: one decision\n- each entry into the chase sends its letter; the second is a distinct occurrence",
+      "tags": {
+        "domain": [
+          "Finance",
+          "Collection",
+          "Treasury"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Workflow",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-04",
+      "evidenceDigest": "sha256:8213d410d664b3d019540ea2c9f17dcf4d4b91413294da31b3ea417b6485a982"
+    },
+    {
       "slug": "purchasing-ask-abstains",
       "title": "A margin asked of orders with no cost price",
       "goal": "Let a purchasing director question a year of supplier orders, and get each figure with its SQL, or a refusal when no column holds the answer.",

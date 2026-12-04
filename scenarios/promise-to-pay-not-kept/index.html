@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy collection: a promise to pay not kept brings the dossier back, a second time — lumnik</title>
+<meta name="description" content="Declare a collection dossier&#x27;s lifecycle, raise a decision when a promise passes unpaid, and send a dunning letter at each entry, the second distinct from the first. A customer pays part, promises the rest, and the dossier leaves the chase. If the promise passes unpaid, the cash sleeps a second time: the balance alone does not see the promise. The collection tool exports its dossiers: state, amount due, promise (amount, deadline). A Workflow declares the lifecycle: to chase, promise, in dispute, paid. A promise still standing past its deadline: one decision. Each entry into the chase sends its letter; the second is a distinct occurrence.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/promise-to-pay-not-kept/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/promise-to-pay-not-kept/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>Legacy collection: a promise to pay not kept brings the dossier back, a second time</h1>
+    <p class="goal"><strong>Goal</strong> Declare a collection dossier&#x27;s lifecycle, raise a decision when a promise passes unpaid, and send a dunning letter at each entry, the second distinct from the first.</p>
+    <p class="lede">A customer pays part, promises the rest, and the dossier leaves the chase. If the promise passes unpaid, the cash sleeps a second time: the balance alone does not see the promise.</p><ul class="lede-list"><li>the collection tool exports its dossiers: state, amount due, promise (amount, deadline)</li><li>a Workflow declares the lifecycle: to chase, promise, in dispute, paid</li><li>a promise still standing past its deadline: one decision</li><li>each entry into the chase sends its letter; the second is a distinct occurrence</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Finance</li><li class="tag">Collection</li><li class="tag">Treasury</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Workflow</li><li class="tag kind">Export</li></ul>
+  </section>
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-declare" data-step="declare" aria-current="step"><span class="num">1 · Declare</span><span class="sub">A dossier&#x27;s lifecycle</span></a><a href="#step-enters" data-step="enters"><span class="num">2 · Chase</span><span class="sub">Day 2</span></a><a href="#step-promise" data-step="promise"><span class="num">3 · Promise</span><span class="sub">Day 3</span></a><a href="#step-broken" data-step="broken"><span class="num">4 · Not kept</span><span class="sub">The deadline passes</span></a><a href="#step-back" data-step="back"><span class="num">5 · Second entry</span><span class="sub">Day 4</span></a></nav>
+  <section class="step" id="step-declare" aria-labelledby="declare-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">The collection tool exports its dossiers; the Workflow declares their lifecycle</h2>
+      <p>Every morning the collection tool drops dossiers-relance.csv: one dossier per customer chased.</p><ul class="prose-list"><li>the Workflow declares the states: A_RELANCER, PROMESSE, LITIGE, PAYE</li><li>a deadline: a promise still standing past promesse_le</li><li>an entry: a-relancer, a dossier entering A_RELANCER</li><li>the Export sends one letter per entry: relance-&lt;dossier&gt;-&lt;n&gt;.csv</li><li>what is already being chased at the start is the starting point: no letter</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>A promise in a note is not one</strong><p>D-105&#x27;s note says « le client promet de payer vendredi »: free text, its state stays A_RELANCER.</p></div></li><li><span class="n">2</span><div><strong>A promise ahead says nothing</strong><p>D-107 promised in thirty days: no decision.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The collection lifecycle is declared: one connector, one Entity, one Workflow, one Export.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-source-tab" data-view="source" aria-controls="declare-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="false" tabindex="-1">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="declare-source" aria-labelledby="declare-source-tab" tabindex="0"><figure class="source"><figcaption>dossiers-relance-1.csv</figcaption><pre class="code">dossier;client;nom;etat;montant_du;promesse_montant;promesse_le;note;maj_le
+D-105;C-105;Bistrot du Quai;A_RELANCER;3 480,00;;;le client promet de payer vendredi;2026-11-28
+D-106;C-106;Fromagerie Laurent;A_RELANCER;1 960,00;;;;2026-11-30
+D-107;C-107;Imprimerie Duval;PROMESSE;5 200,00;5 200,00;2027-01-03 13:28;virement annoncé;2026-12-02</pre></figure></div><div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0" hidden><div class="file"><span class="filename">manifests/10-relance.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 10-relance.yaml — the collection tool&#x27;s dossiers, read every morning from its export server.</span></span><span class="line"><span class="comment">#</span></span><span class="line"><span class="comment"># Each morning the tool overwrites dossiers-relance.csv: one row per dossier, its state, what is due, and the promise the</span></span><span class="line"><span class="comment"># collector recorded (amount, and the instant it is due, Paris wall clock). refresh.snapshot declares the one file the</span></span><span class="line"><span class="comment"># whole state: a dossier that comes back to a state it already had is seen coming back (Workflow entries need it).</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-relance-a</span><span class="line">  <span class="key">connector_type</span>: csv-file</span><span class="line">  <span class="key">scopes</span>: [recouvrement-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">transport</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2268</span><span class="line">    <span class="key">user</span>: relance</span><span class="line">    <span class="key">path</span>: /exports/dossiers-relance.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_RELANCE_A_SFTP</span><span class="line">    <span class="comment"># The fingerprint the tool&#x27;s export server presents, read out of band (ssh-keyscan | ssh-keygen -lf -).</span></span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:RELANCE_FINGERPRINT_READ_AT_REPLAY&quot;</span></span><span class="line">  <span class="key">parser</span>:</span><span class="line">    <span class="key">has_header</span>: true</span><span class="line">    <span class="key">delimiter</span>: <span class="str">&quot;;&quot;</span></span><span class="line">    <span class="key">encoding</span>: UTF-8</span><span class="line">  <span class="key">after_process</span>: none</span><span class="line">  <span class="key">refresh</span>:</span><span class="line">    <span class="key">snapshot</span>: true</span><span class="line">  <span class="key">mapping</span>:</span><span class="line">    <span class="key">cell</span>:</span><span class="line">      - parse-number: { column: montant_du, decimal-separator: <span class="str">&quot;,&quot;</span> }</span><span class="line">      - parse-number: { column: promesse_montant, decimal-separator: <span class="str">&quot;,&quot;</span> }</span><span class="line">      - parse-date: { column: promesse_le, formats: [<span class="str">&quot;yyyy-MM-dd HH:mm&quot;</span>], zone: Europe/Paris }</span><span class="line">      - parse-date: { column: maj_le, formats: [<span class="str">&quot;yyyy-MM-dd&quot;</span>] }</span></code></pre><div class="file"><span class="filename">manifests/20-dossier.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 20-dossier.yaml — one collection dossier, what a letter is written from.</span></span><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioDossierA</span><span class="line"><span class="key">match</span>: [dossier]</span><span class="line"><span class="key">scopes</span>: [recouvrement-a]</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: t_scenario_relance_a</span><span class="line">    <span class="key">map</span>:</span><span class="line">      <span class="key">dossier</span>: dossier</span><span class="line">      <span class="key">client</span>: client</span><span class="line">      <span class="key">nom</span>: nom</span><span class="line">      <span class="key">etat</span>: etat</span><span class="line">      <span class="key">montant_du</span>: montant_du</span><span class="line">      <span class="key">promesse_montant</span>: promesse_montant</span><span class="line">      <span class="key">promesse_le</span>: promesse_le</span></code></pre><div class="file"><span class="filename">manifests/30-recouvrement.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 30-recouvrement.yaml — a collection dossier&#x27;s lifecycle, as the tool declares it.</span></span><span class="line"><span class="comment">#</span></span><span class="line"><span class="comment"># A_RELANCER: the collectors chase it. PROMESSE: the customer promised to pay what is due by promesse_le — the dossier</span></span><span class="line"><span class="comment"># leaves the chase until then. A promise still standing once its instant passed is one decision (due). Entering</span></span><span class="line"><span class="comment"># A_RELANCER is an entry: the first time, and again after a broken promise — a distinct occurrence, entry_seq 2.</span></span><span class="line"><span class="comment"># A promise written in a free-text note is not a state: it moves nothing.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Workflow</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: recouvrement-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: recouvrement-a</span><span class="line">  <span class="key">provenance</span>: declared</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">table</span>: connector.t_scenario_relance_a</span><span class="line">    <span class="key">column</span>: etat</span><span class="line">    <span class="key">key</span>: dossier</span><span class="line hl">  <span class="key">due</span>:</span><span class="line">    <span class="key">column</span>: promesse_le</span><span class="line">    <span class="key">states</span>: [PROMESSE]                <span class="comment"># a timestamp with its zone: due at its instant (no spec.due.zone)</span></span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{doc_key} — {nom} : promesse de {promesse_montant} € non tenue — à relancer&quot;</span></span><span class="line">  <span class="key">states</span>:</span><span class="line">    - { code: A_RELANCER, label: <span class="str">&quot;à relancer&quot;</span>, initial: true }</span><span class="line">    - { code: PROMESSE, label: <span class="str">&quot;promesse de paiement&quot;</span> }</span><span class="line">    - { code: LITIGE, label: <span class="str">&quot;en litige&quot;</span> }</span><span class="line">    - { code: PAYE, label: <span class="str">&quot;payé&quot;</span>, terminal: true }</span><span class="line">  <span class="key">transitions</span>:</span><span class="line">    - { from: [A_RELANCER], to: PROMESSE }</span><span class="line">    - { from: [PROMESSE], to: A_RELANCER }</span><span class="line">    - { from: [A_RELANCER, PROMESSE], to: LITIGE }</span><span class="line">    - { from: [A_RELANCER, PROMESSE, LITIGE], to: PAYE }</span><span class="line hl">  <span class="key">entries</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">name</span>: a-relancer</span><span class="line">      <span class="key">states</span>: [A_RELANCER]</span></code></pre><div class="file"><span class="filename">manifests/40-lettre.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 40-lettre.yaml — a dunning letter, each time a dossier enters A_RELANCER: one file per entry.</span></span><span class="line"><span class="comment">#</span></span><span class="line hl"><span class="comment"># ${entry_seq} counts the dossier&#x27;s entries: the letter after a broken promise is relance-&lt;dossier&gt;-2.csv, never the</span></span><span class="line"><span class="comment"># first one again. The filter keeps that dossier&#x27;s row only; the letter holds what the hub holds when it leaves.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Export</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: lettre-relance-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: recouvrement-a</span><span class="line">  <span class="key">on</span>:</span><span class="line hl">    <span class="key">event</span>: workflow.entered</span><span class="line">    <span class="key">workflow</span>: recouvrement-a</span><span class="line">    <span class="key">entry</span>: a-relancer</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">entity</span>: ScenarioDossierA</span><span class="line">  <span class="key">columns</span>:</span><span class="line">    - dossier</span><span class="line">    - client</span><span class="line">    - nom</span><span class="line">    <span class="dash">-</span> <span class="key">name</span>: montant_du</span><span class="line">      <span class="key">format</span>:</span><span class="line">        - format-number: { decimal-separator: <span class="str">&quot;,&quot;</span>, scale: 2 }</span><span class="line">    - etat</span><span class="line">  <span class="key">filter</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">column</span>: dossier</span><span class="line">      <span class="key">equals</span>: ${doc_key}</span><span class="line">  <span class="key">order</span>: [dossier]</span><span class="line">  <span class="key">format</span>: { kind: csv, delimiter: <span class="str">&quot;;&quot;</span> }</span><span class="line">  <span class="key">mode</span>: snapshot</span><span class="line">  <span class="key">destination</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2269</span><span class="line">    <span class="key">user</span>: lettres</span><span class="line hl">    <span class="key">path</span>: /lettres/relance-${doc_key}-${entry_seq}.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_LETTRES_A_SFTP</span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:LETTRES_FINGERPRINT_READ_AT_REPLAY&quot;</span></span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-relance.yaml</span>
+<span class="out">Applied connector &quot;scenario-relance-t1204&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-relance-t1204</span>
+<span class="out">run scheduled: 01613d5a-bc13-4208-b928-c9736f362502</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 20-dossier.yaml</span>
+<span class="out">Applied entity &quot;ScenarioDossierT1204&quot; → connector.&quot;v_scenariodossiert1204&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm workflow apply -f 30-recouvrement.yaml -o json</span>
+<span class="out">{
+  &quot;name&quot;: &quot;recouvrement-t1204&quot;,
+  &quot;scope&quot;: &quot;recouvrement-t1204&quot;,
+  &quot;table&quot;: &quot;connector.t_scenario_relance_t1204&quot;,
+  &quot;column&quot;: &quot;etat&quot;,
+  &quot;dataTruth&quot;: {
+    &quot;undeclared&quot;: [],
+    &quot;unobserved&quot;: [
+      &quot;LITIGE&quot;,
+      &quot;PAYE&quot;
+    ],
+    &quot;nullOrBlank&quot;: 0,
+    &quot;tableMissing&quot;: false,
+    &quot;keyColumnMissing&quot;: false,
+    &quot;keyNullOrBlank&quot;: 0,
+    &quot;checkUnavailable&quot;: false,
+    &quot;unavailableReason&quot;: null,
+    &quot;dueProblem&quot;: null,
+    &quot;invalidOrderValues&quot;: null,
+    &quot;keysWithSeveralRows&quot;: null,
+    &quot;columnsUnverified&quot;: []
+  },
+  &quot;warnings&quot;: [
+    &quot;entry a-relancer: new definition — documents already inside are its starting point, not news&quot;
+  ],
+  &quot;entries&quot;: [
+    {
+      &quot;name&quot;: &quot;a-relancer&quot;,
+      &quot;states&quot;: [
+        &quot;A_RELANCER&quot;
+      ],
+      &quot;state&quot;: &quot;UNKNOWN&quot;
+    }
+  ]
+}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm workflow list</span>
+<span class="out">NAME                                  TABLE                                    COLUMN        SCOPE               ENABLED  ENTRIES
+recouvrement-t1204                    connector.t_scenario_relance_t1204       etat          recouvrement-t1204  true     a-relancer (observing)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export apply -f 40-lettre.yaml</span>
+<span class="out">Applied export &quot;lettre-relance-t1204&quot; → entity ScenarioDossierT1204, scope recouvrement-t1204</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>the tool&#x27;s export, day 1</dt><dd>Completed · IN 3 · OUT 3</dd><dt>states undeclared</dt><dd>none</dd><dt>promise due</dt><dd>2026-12-04T12:28:00Z</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 13-workflow.json, 21-run.json, 31-run.json, 33-inbox-before.json, 61-run.json, 90-letters.json, 91-inbox.json, 92-export-runs.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-enters" aria-labelledby="enters-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="enters-title">D-104 opens in the chase: first entry, first letter</h2>
+      <p>The next day dossier D-104 (Transports Garnier, 22 430 €) appears in A_RELANCER; D-106 is paid.</p><ul class="prose-list"><li>entry a-relancer #1 sends relance-D-104-1.csv</li><li>D-105, chased from the start, sends nothing</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>One letter per entry</strong><p>The file name carries the dossier and the entry&#x27;s number: a second entry never rewrites the first.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>An entry into the chase becomes one letter, only one.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Chase"><button type="button" role="tab" id="enters-source-tab" data-view="source" aria-controls="enters-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="enters-commands-tab" data-view="commands" aria-controls="enters-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="enters-result-tab" data-view="result" aria-controls="enters-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="enters-source" aria-labelledby="enters-source-tab" tabindex="0"><figure class="source"><figcaption>dossiers-relance-2.csv</figcaption><pre class="code">dossier;client;nom;etat;montant_du;promesse_montant;promesse_le;note;maj_le
+D-104;C-104;Transports Garnier;A_RELANCER;22 430,00;;;;2026-12-03
+D-105;C-105;Bistrot du Quai;A_RELANCER;3 480,00;;;le client promet de payer vendredi;2026-11-28
+D-106;C-106;Fromagerie Laurent;PAYE;0,00;;;réglé par virement;2026-12-03
+D-107;C-107;Imprimerie Duval;PROMESSE;5 200,00;5 200,00;2027-01-03 13:28;virement annoncé;2026-12-02</pre></figure><figure class="source"><figcaption>relance-D-104-1.csv</figcaption><pre class="code">&quot;dossier&quot;;&quot;client&quot;;&quot;nom&quot;;&quot;montant_du&quot;;&quot;etat&quot;
+&quot;D-104&quot;;&quot;C-104&quot;;&quot;Transports Garnier&quot;;&quot;22430,00&quot;;&quot;A_RELANCER&quot;</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="enters-commands" aria-labelledby="enters-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-relance-t1204</span>
+<span class="out">run scheduled: 19df1095-f8c9-4c03-b28a-87aa86637720</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs lettre-relance-t1204</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+9d3069df  Completed  entry    D-104 #1  1        1     108    2026-12-04 13:17  2026-12-04 13:17  </span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="enters-result" aria-labelledby="enters-result-tab" tabindex="0" hidden><dl class="facts"><dt>the tool&#x27;s export, day 2</dt><dd>Completed · IN 4 · OUT 4</dd><dt>entry</dt><dd>D-104 #1 · 1 row · relance-D-104-1.csv</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 13-workflow.json, 21-run.json, 31-run.json, 33-inbox-before.json, 61-run.json, 90-letters.json, 91-inbox.json, 92-export-runs.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-promise" aria-labelledby="promise-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="promise-title">A down payment, the rest promised: D-104 leaves the chase</h2>
+      <p>The customer pays 10 000 € and promises the remaining 12 430 € by a deadline (set by the replay minutes ahead, Paris time).</p><ul class="prose-list"><li>D-104 turns PROMESSE: it leaves the chase, no letter</li><li>until the deadline passes, nothing is raised</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>The balance alone would see nothing</strong><p>The dossier still owes 12 430 €: the declared promise sets it aside, not an amount.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A declared promise takes the dossier out of the chase, quietly.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Promise"><button type="button" role="tab" id="promise-source-tab" data-view="source" aria-controls="promise-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="promise-commands-tab" data-view="commands" aria-controls="promise-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="promise-result-tab" data-view="result" aria-controls="promise-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="promise-source" aria-labelledby="promise-source-tab" tabindex="0"><figure class="source"><figcaption>dossiers-relance-3.csv</figcaption><pre class="code">dossier;client;nom;etat;montant_du;promesse_montant;promesse_le;note;maj_le
+D-104;C-104;Transports Garnier;PROMESSE;12 430,00;12 430,00;2026-12-04 13:28;acompte de 10 000,00 reçu, solde promis;2026-12-04
+D-105;C-105;Bistrot du Quai;A_RELANCER;3 480,00;;;le client promet de payer vendredi;2026-11-28
+D-106;C-106;Fromagerie Laurent;PAYE;0,00;;;réglé par virement;2026-12-03
+D-107;C-107;Imprimerie Duval;PROMESSE;5 200,00;5 200,00;2027-01-03 13:28;virement annoncé;2026-12-02</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="promise-commands" aria-labelledby="promise-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-relance-t1204</span>
+<span class="out">run scheduled: 18496b29-a107-4909-be69-01c3ecb82eef</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity get scenariodossiert1204</span>
+<span class="out">DOSSIER  CLIENT  NOM                 ETAT        MONTANT_DU  PROMESSE_MONTANT  PROMESSE_LE           _CONFLICTS
+D-104    C-104   Transports Garnier  PROMESSE    12430       12430             2026-12-04T12:28:00Z  {}
+D-105    C-105   Bistrot du Quai     A_RELANCER  3480                                                {}
+D-106    C-106   Fromagerie Laurent  PAYE        0                                                   {}
+D-107    C-107   Imprimerie Duval    PROMESSE    5200        5200              2027-01-03T12:28:00Z  {}</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="promise-result" aria-labelledby="promise-result-tab" tabindex="0" hidden><dl class="facts"><dt>the tool&#x27;s export, day 3</dt><dd>Completed · IN 4 · OUT 4</dd><dt>decisions before the deadline</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 13-workflow.json, 21-run.json, 31-run.json, 33-inbox-before.json, 61-run.json, 90-letters.json, 91-inbox.json, 92-export-runs.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-broken" aria-labelledby="broken-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="broken-title">The promise passes unpaid: one decision</h2>
+      <p>The promise&#x27;s deadline passes; the dossier is still PROMESSE.</p><ul class="prose-list"><li>the due check raises one decision: « promesse de 12430 € non tenue — à relancer »</li><li>lm inbox get shows the state, the deadline passed, the fields</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Once</strong><p>A deadline alerts once: the decision does not repeat while the promise stays.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A promise not kept becomes a named decision, at its deadline.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Not kept"><button type="button" role="tab" id="broken-commands-tab" data-view="commands" aria-controls="broken-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="broken-result-tab" data-view="result" aria-controls="broken-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="broken-commands" aria-labelledby="broken-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm inbox --process workflow:recouvrement-t1204</span>
+<span class="out">ID     WHEN      PROCESS                      MESSAGE                                                                  ENTITY_KEY
+36759  just now  workflow:recouvrement-t1204  D-104 — Transports Garnier : promesse de 12430 € non tenue — à relancer  D-104</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 36759</span>
+<span class="out">DECISION   36759 · workflow:recouvrement-t1204 · 2026-12-04 13:41 · open
+MESSAGE    D-104 — Transports Garnier : promesse de 12430 € non tenue — à relancer
+KEY        D-104
+STATE      PROMESSE · promesse de paiement
+DUE        2026-12-04 12:28 UTC
+FIELDS     nom: Transports Garnier
+           promesse_montant: 12430.00
+SOURCES    no delivery declared</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="broken-result" aria-labelledby="broken-result-tab" tabindex="0" hidden><dl class="facts"><dt>decision</dt><dd>36759 · D-104 · D-104 — Transports Garnier : promesse de 12430 € non tenue — à relancer</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 13-workflow.json, 21-run.json, 31-run.json, 33-inbox-before.json, 61-run.json, 90-letters.json, 91-inbox.json, 92-export-runs.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-back" aria-labelledby="back-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="back-title">The dossier back in the chase: second entry, second letter; the decision stays</h2>
+      <p>The collector puts D-104 back in A_RELANCER.</p><ul class="prose-list"><li>entry a-relancer #2 sends relance-D-104-2.csv: 12 430 € still due</li><li>the decision about the broken promise stays in the inbox, as the record</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>A distinct occurrence</strong><p>entry_seq 2: the second entry is its own, with its letter; the first stays what it was.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The exposure that returns is a second occurrence, the earlier decision still auditable.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Second entry"><button type="button" role="tab" id="back-source-tab" data-view="source" aria-controls="back-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="back-commands-tab" data-view="commands" aria-controls="back-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="back-result-tab" data-view="result" aria-controls="back-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="back-source" aria-labelledby="back-source-tab" tabindex="0"><figure class="source"><figcaption>dossiers-relance-4.csv</figcaption><pre class="code">dossier;client;nom;etat;montant_du;promesse_montant;promesse_le;note;maj_le
+D-104;C-104;Transports Garnier;A_RELANCER;12 430,00;;;promesse non tenue, relance;2026-12-04
+D-105;C-105;Bistrot du Quai;A_RELANCER;3 480,00;;;le client promet de payer vendredi;2026-11-28
+D-106;C-106;Fromagerie Laurent;PAYE;0,00;;;réglé par virement;2026-12-03
+D-107;C-107;Imprimerie Duval;PROMESSE;5 200,00;5 200,00;2027-01-03 13:28;virement annoncé;2026-12-02</pre></figure><figure class="source"><figcaption>relance-D-104-2.csv</figcaption><pre class="code">&quot;dossier&quot;;&quot;client&quot;;&quot;nom&quot;;&quot;montant_du&quot;;&quot;etat&quot;
+&quot;D-104&quot;;&quot;C-104&quot;;&quot;Transports Garnier&quot;;&quot;12430,00&quot;;&quot;A_RELANCER&quot;</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="back-commands" aria-labelledby="back-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-relance-t1204</span>
+<span class="out">run scheduled: 4444bc21-a0e1-486b-aa3a-287868727c39</span>
+
+<span class="cmd"><span class="prompt">$</span> lm export runs lettre-relance-t1204</span>
+<span class="out">ID        STATUS     TRIGGER  DOCUMENT  ATTEMPT  ROWS  BYTES  STARTED           ENDED             FAILURE
+272cf646  Completed  entry    D-104 #2  1        1     108    2026-12-04 13:41  2026-12-04 13:41  
+9d3069df  Completed  entry    D-104 #1  1        1     108    2026-12-04 13:17  2026-12-04 13:17  </span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process workflow:recouvrement-t1204</span>
+<span class="out">ID     WHEN      PROCESS                      MESSAGE                                                                  ENTITY_KEY
+36759  just now  workflow:recouvrement-t1204  D-104 — Transports Garnier : promesse de 12430 € non tenue — à relancer  D-104</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="back-result" aria-labelledby="back-result-tab" tabindex="0" hidden><dl class="facts"><dt>the tool&#x27;s export, day 4</dt><dd>Completed · IN 4 · OUT 4</dd><dt>entry</dt><dd>D-104 #2 · 1 row · relance-D-104-2.csv</dd><dt>letters</dt><dd>relance-D-104-1.csv, relance-D-104-2.csv</dd><dt>decisions</dt><dd>1</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 11-run.json, 13-workflow.json, 21-run.json, 31-run.json, 33-inbox-before.json, 61-run.json, 90-letters.json, 91-inbox.json, 92-export-runs.json · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>The promise is an instant, not a date: a date passes at midnight. The replay sets the deadline minutes ahead; a tool that writes a date works the same, a day later.</li><li>Each export is the dossier&#x27;s last state: what the tool did between two exports is not seen.</li><li>lumnik does not put the dossier back in the chase: the collector does, in the tool; lumnik says the promise was not kept, and sends the letter when the dossier enters again.</li><li>Synthetic dossiers, customers and amounts.</li></ul></section>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>
