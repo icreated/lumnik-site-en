@@ -307,9 +307,9 @@
     },
     {
       "slug": "credit-exposure-new-order",
-      "title": "Legacy credit: an order accepted from a customer already overdue, one decision and only one",
-      "goal": "Join each order to its customer's row of the aged balance, decide when an accepted order meets an overdue balance above the threshold, and measure what the decision cites and what it repeats.",
-      "lede": "Sales accept an order; the customer already owes 18 400 € overdue. The commercial fact and the credit fact live in two separate files.\n- the ERP exports its orders, its aged balance, its open invoices\n- an Entity joins each order to its customer's balance row\n- an accepted order and an overdue balance above 15 000 €: one decision; the order is never blocked\n- a new balance re-evaluates every order of the customer: only those that enter decide",
+      "title": "Legacy credit: an order accepted from a customer overdue by its invoices, not by its balance",
+      "goal": "Join each order to the overdue amount lumnik computes from the invoices, decide when an accepted order meets an overdue above the threshold there, and keep the ERP's balance beside it, cited, not believed.",
+      "lede": "Sales accept an order; the balance says the customer owes 18 400 € overdue, its invoices say 13 900 €: a payment the balance has not seen yet.\n- the ERP exports its orders, its aged balance, its open invoices\n- a stored metric adds up the overdue invoices per customer; each order joins it\n- an accepted order and an overdue by the invoices above 15 000 €: one decision; the order is never blocked\n- a new result of the metric re-evaluates the orders of the customers whose figure moves: only those that enter decide",
       "tags": {
         "domain": [
           "Finance",
@@ -325,7 +325,7 @@
       },
       "edition": "open",
       "replayedAt": "2026-12-05",
-      "evidenceDigest": "sha256:8ebff8866e8e5e620c6d0a89b72edae4ed062e47b5efc2f13a3dca82ddeb99de"
+      "evidenceDigest": "sha256:14e7289167f21e9ff0b7d04a659fd961a8c00b91d1aab5ecc517944e28d88544"
     },
     {
       "slug": "crm-contacts-reachable",
