@@ -307,9 +307,9 @@
     },
     {
       "slug": "credit-exposure-new-order",
-      "title": "Legacy credit: an order accepted from a customer already overdue, and the decision that repeats",
+      "title": "Legacy credit: an order accepted from a customer already overdue, one decision and only one",
       "goal": "Join each order to its customer's row of the aged balance, decide when an accepted order meets an overdue balance above the threshold, and measure what the decision cites and what it repeats.",
-      "lede": "Sales accept an order; the customer already owes 18 400 € overdue. The commercial fact and the credit fact live in two separate files.\n- the ERP exports its orders, its aged balance, its open invoices\n- an Entity joins each order to its customer's balance row\n- an accepted order and an overdue balance above 15 000 €: one decision; the order is never blocked\n- a new balance re-evaluates every order of the customer: an order already inside decides again",
+      "lede": "Sales accept an order; the customer already owes 18 400 € overdue. The commercial fact and the credit fact live in two separate files.\n- the ERP exports its orders, its aged balance, its open invoices\n- an Entity joins each order to its customer's balance row\n- an accepted order and an overdue balance above 15 000 €: one decision; the order is never blocked\n- a new balance re-evaluates every order of the customer: only those that enter decide",
       "tags": {
         "domain": [
           "Finance",
@@ -324,8 +324,8 @@
         ]
       },
       "edition": "open",
-      "replayedAt": "2026-12-04",
-      "evidenceDigest": "sha256:e602a544fabfb4cd373193fafa13cafb6579fc08dac1856ee01289df02c729ec"
+      "replayedAt": "2026-12-05",
+      "evidenceDigest": "sha256:8ebff8866e8e5e620c6d0a89b72edae4ed062e47b5efc2f13a3dca82ddeb99de"
     },
     {
       "slug": "crm-contacts-reachable",
