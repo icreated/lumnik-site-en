@@ -350,13 +350,47 @@ class HomepageTest(unittest.TestCase):
         self.assertIn('href="scenarios/"', ctas)
         self.assertIn('href="try.html"', ctas)
 
-    def test_the_hero_record_is_the_demo_desk_p1008(self):
-        record = between(self.hero(), "<!-- record:start -->", "<!-- record:end -->")
-        for value in P1008:
-            with self.subTest(value=value):
-                self.assertIn(value, record)
-        self.assertIn("Fictional", record)
-        self.assertIn(DOCS + "entities/", record)
+    def test_homepage_hero_has_the_three_slide_accessible_carousel(self):
+        carousel = between(self.hero(), '<div class="heros-carrousel" data-carousel', '<!-- carousel:end -->')
+        figures = re.findall(r'<figure\b([^>]*)data-carousel-slide([^>]*)>(.*?)</figure>', carousel, re.S)
+        self.assertEqual(3, len(figures))
+
+        images = re.findall(r'<img\b[^>]*>', carousel)
+        self.assertEqual([
+            "images/en/slide-01-business-domain.png",
+            "images/en/slide-02-declarative-plumbing.png",
+            "images/en/slide-03-many-ways-out.png",
+        ], [re.search(r'src="([^"]+)"', image).group(1) for image in images])
+        self.assertNotIn('loading="lazy"', images[0])
+        self.assertIn('fetchpriority="high"', images[0])
+        self.assertEqual(2, sum('loading="lazy"' in image for image in images))
+        self.assertEqual(["1672", "1671", "1672"], [re.search(r'width="(\d+)"', image).group(1) for image in images])
+        self.assertTrue(all('height="941"' in image for image in images))
+        self.assertTrue(all(re.search(r'alt="[^"]{40,}"', image) for image in images))
+        self.assertEqual(3, carousel.count("<figcaption>"))
+
+        self.assertEqual(1, len(re.findall(r'<button\b[^>]*data-carousel-prev', carousel)))
+        self.assertEqual(1, len(re.findall(r'<button\b[^>]*data-carousel-next', carousel)))
+        self.assertEqual(3, len(re.findall(r'<button\b[^>]*data-carousel-dot', carousel)))
+        self.assertRegex(carousel, r'<p\b[^>]*aria-live="polite"[^>]*data-carousel-status')
+
+    def test_carousel_first_slide_is_the_no_javascript_fallback(self):
+        carousel = between(self.hero(), '<div class="heros-carrousel" data-carousel', '<!-- carousel:end -->')
+        figures = re.findall(r'<figure\b([^>]*)data-carousel-slide([^>]*)>', carousel)
+        self.assertEqual(3, len(figures))
+        attributes = [before + after for before, after in figures]
+        self.assertNotRegex(attributes[0], r'\bhidden\b')
+        self.assertTrue(all(re.search(r'\bhidden\b', attrs) for attrs in attributes[1:]))
+        opening = self.hero().split('<div class="heros-carrousel" data-carousel', 1)[1].split(">", 1)[0]
+        self.assertIn(' role="region"', opening)
+        self.assertIn(' aria-roledescription="carousel"', opening)
+
+        styles = text_of("styles.css")
+        controls = between(styles, ".heros-carrousel-commandes {", "}")
+        ready_controls = between(styles,
+                                 ".heros-carrousel[data-carousel-ready] .heros-carrousel-commandes {", "}")
+        self.assertIn("display: none", controls)
+        self.assertIn("display: flex", ready_controls)
 
     def test_the_featured_scenarios_are_published_and_titled_as_served(self):
         cards = dict(re.findall(r'<a class="porte scenario" href="scenarios/([a-z0-9-]+)/">(.*?)</a>',

@@ -1172,7 +1172,7 @@ footer a:hover { color: var(--lumiere); }
    ========================================================================== */
 header.heros {
   position: relative;
-  padding: 72px 0 88px;
+  padding: 32px 0 72px;
   overflow: hidden;
 }
 /* une lueur discrète derrière la fiche, pas un halo de décor */
@@ -1186,16 +1186,16 @@ header.heros::before {
 }
 .heros-grille {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "surtitre fiche"
-    "titre    fiche"
-    "sous     fiche"
-    "preuves  fiche"
-    "ctas     fiche";
-  grid-template-rows: auto auto auto auto 1fr;
-  column-gap: 56px;
-  align-items: start;
+    "surtitre"
+    "titre"
+    "sous"
+    "ctas"
+    "carrousel"
+    "preuves";
+  justify-items: center;
+  text-align: center;
 }
 .heros .surtitre {
   grid-area: surtitre;
@@ -1209,7 +1209,7 @@ header.heros::before {
 .heros h1 {
   grid-area: titre;
   font-size: clamp(2.2rem, 4.4vw, 3.5rem);
-  max-width: 16ch;
+  max-width: 24ch;
   opacity: 1;
   animation: heros-entre 0.4s ease both;
 }
@@ -1221,13 +1221,14 @@ header.heros::before {
   margin-top: 22px;
   font-size: 1.12rem;
   color: var(--brume);
-  max-width: 44ch;
+  max-width: 62ch;
 }
 .heros-preuves {
   grid-area: preuves;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-top: 22px;
 }
@@ -1243,9 +1244,102 @@ header.heros::before {
   grid-area: ctas;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 26px;
 }
+
+/* Three views of the same missing layer, kept large enough to read. */
+.heros-carrousel {
+  grid-area: carrousel;
+  position: relative;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 960px;
+  text-align: left;
+}
+.heros-carrousel-piste {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(143, 168, 189, 0.18);
+  border-radius: calc(var(--radius) + 4px);
+  background: #130b21;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.32);
+}
+.heros-carrousel-slide { margin: 0; touch-action: pan-y; }
+.heros-carrousel-slide[hidden] { display: none; }
+.heros-carrousel-slide:not([hidden]) { animation: carrousel-apparition 0.28s ease-out both; }
+@keyframes carrousel-apparition { from { opacity: 0.25; } to { opacity: 1; } }
+.heros-carrousel-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
+}
+.heros-carrousel-slide figcaption {
+  padding: 13px 18px 15px;
+  color: var(--brume);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-top: 1px solid rgba(143, 168, 189, 0.14);
+}
+.heros-carrousel-commandes {
+  display: none;
+  position: absolute;
+  top: 1px; left: 1px; right: 1px;
+  aspect-ratio: 1672 / 941;
+  justify-content: space-between;
+  align-items: stretch;
+  pointer-events: none;
+}
+.heros-carrousel[data-carousel-ready] .heros-carrousel-commandes { display: flex; }
+.heros-carrousel-fleche {
+  width: 12%;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 0;
+  opacity: 0.7;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.15s ease;
+}
+.heros-carrousel-fleche::before {
+  content: "";
+  display: inline-block;
+  width: 22px; height: 22px;
+  border-top: 3px solid #fff;
+  border-left: 3px solid #fff;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.9));
+  transform: rotate(-45deg);
+}
+[data-carousel-next]::before { transform: rotate(135deg); }
+.heros-carrousel-fleche:hover,
+.heros-carrousel-fleche:focus-visible { opacity: 1; outline: none; }
+.heros-carrousel-points {
+  position: absolute;
+  left: 50%; bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+.heros-carrousel-points button {
+  width: 30px; height: 3px;
+  padding: 0;
+  border: 0;
+  border-block: 8px solid transparent;
+  box-sizing: content-box;
+  background: #fff;
+  background-clip: padding-box;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9));
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.heros-carrousel-points button[aria-current="true"] { opacity: 1; background-color: var(--lumiere); }
+.heros-carrousel-points button:focus-visible { outline: 2px solid var(--neige); outline-offset: 2px; }
 
 /* --- la fiche : plusieurs systèmes sombres, une fiche claire, le désaccord gardé --- */
 .heros-fiche {
@@ -1326,20 +1420,27 @@ header.heros::before {
 
 /* téléphone : l'ordre du document — titre, fiche, phrase, preuves, boutons */
 @media (max-width: 880px) {
-  header.heros { padding: 36px 0 64px; }
-  .heros-grille {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "surtitre" "titre" "fiche" "sous" "preuves" "ctas";
-    grid-template-rows: none;
-  }
-  .heros-fiche { margin-top: 22px; max-width: 560px; }
-  .heros-sources { display: none; }
+  header.heros { padding: 32px 0 56px; }
+  .heros-carrousel { margin-top: 28px; }
+  .heros-carrousel-slide figcaption { padding-inline: 14px; }
 }
 @media (max-width: 600px) {
   .heros .surtitre { font-size: 0.72rem; margin-bottom: 12px; }
   .heros h1 { font-size: 2rem; }
   .fiche { padding: 14px 16px 4px; }
   .fiche dl > div { padding: 8px 0; grid-template-columns: 4.6em minmax(0, 1fr); }
+  .heros-carrousel-fleche::before { width: 14px; height: 14px; }
+  .heros-carrousel-points { bottom: 6px; }
+  .heros-carrousel-points button { width: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heros-carrousel,
+  .heros-carrousel * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 .note { margin-top: 18px; font-size: 0.82rem; color: var(--brume); max-width: 72ch; }
