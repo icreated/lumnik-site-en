@@ -390,6 +390,28 @@
       "evidenceDigest": "sha256:6ade095efd077f3eb79ea62b732d855d6d8709ea99fbce9f4748a884bfe11778"
     },
     {
+      "slug": "customer-enters-vip-terms",
+      "title": "Legacy sales: revenue says who buys most, not who earns VIP terms",
+      "goal": "Receive a decision the day a customer meets the six declared VIP conditions (sales, margin, credit notes, payments on time), and none while it still meets them.",
+      "lede": "Every Monday the ERP drops three exports: customers, payments, the sales journal of the last twelve months. Revenue says who buys most; an average delay hides the invoices paid late.\n- two stored metrics: sales, margin and credit notes per customer; payments, share paid within 10 days, longest delay\n- the customer Entity joins both to its row\n- the Process holds the VIP policy, six conditions: one decision when a customer enters it\n- over four weeks: C-102 enters, leaves on a credit note, enters again; C-105 enters on its sixth payment",
+      "tags": {
+        "domain": [
+          "Sales management",
+          "Sales",
+          "Customer relations"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-07",
+      "evidenceDigest": "sha256:52b911d7f285468d60da095104f558f30d0ce6298027734d0ea143d282deb91f"
+    },
+    {
       "slug": "customers-near-the-depot",
       "title": "The customers within 20 km of the depot measured from the legacy export",
       "goal": "Ask which customers are within 20 km of a depot and get the list measured from the ERP's coordinates, with its SQL, or a doubt when the centre cannot be found, never an invented figure.",
@@ -885,6 +907,28 @@
       "edition": "open",
       "replayedAt": "2026-11-03",
       "evidenceDigest": "sha256:81638f79c0711724f257732f97137d1f82ac49f579adc0b3e542755e2ce3593c"
+    },
+    {
+      "slug": "growth-destroys-margin",
+      "title": "Legacy sales: a family sells more than the previous quarter, with less margin in euros",
+      "goal": "One decision the week a family's current quarter already sells more than the previous one with less margin in euros, both quarters cited.",
+      "lede": "The dashboard shows revenue going up. It does not say the rise is paid for in margin, through discounts or returns.\n- every Monday the ERP exports its sales journal: family, cost, discount, credit notes\n- one metric, stored twice: the previous quarter, closed, and the current one, to date\n- each family joins both, each measure under its quarter's name\n- revenue up and margin in euros down: one decision; no price changes",
+      "tags": {
+        "domain": [
+          "Sales",
+          "Margin",
+          "Management control"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-07",
+      "evidenceDigest": "sha256:7ce714e51f9e2f18d3e41cfa8cd23ebc329d81b42f429c12d4d9dc4ac30e88af"
     },
     {
       "slug": "gtfs-school-bus-stop",
@@ -1433,6 +1477,28 @@
       "edition": "open",
       "replayedAt": "2026-11-20",
       "evidenceDigest": "sha256:1c6db9c7e305e1e745954e2b67b60cebf581624c94bc3352e26b01fab0a0a9c0"
+    },
+    {
+      "slug": "portfolio-becomes-concentrated",
+      "title": "Legacy sales: one customer carries 44% of a salesperson's revenue, and the total does not say so",
+      "goal": "Be told the week a customer reaches 40% or more of its salesperson's revenue, in a portfolio of at least 100 000 €, with its figures, and nothing while it stays there.",
+      "lede": "Every Monday the ERP drops the sales journal of the last twelve months. A salesperson's total says how much was sold, not on whom it rests.\n- a stored metric computes each customer's share of its salesperson's revenue\n- a Process decides when a customer enters at 40% or more of a portfolio of at least 100 000 €\n- week 2: C-11 enters at 44% of V-01's portfolio; week 4, it comes back at 40% without buying anything",
+      "tags": {
+        "domain": [
+          "Sales",
+          "Sales management",
+          "Variable pay"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-07",
+      "evidenceDigest": "sha256:8e8aa0a50b919c7fa1e055651327ee806f76e1e7a8efdaabed23ef1e44384c8c"
     },
     {
       "slug": "progress-openedge-customers",
@@ -1985,6 +2051,28 @@
       "evidenceDigest": "sha256:8570a70708a8f37907e6e5cf2b8299aa47489fd81a72df96928f1708fb46ed5b"
     },
     {
+      "slug": "salesperson-enters-bonus-band",
+      "title": "Legacy bonuses: a bonus band settled in a spreadsheet, impossible to reproduce after a late credit note or a redefined margin",
+      "goal": "A decision on the day a salesperson enters a band of the bonus, and a closed period that keeps, for each salesperson, its band and its figures of the closing day.",
+      "lede": "The quarter's bonus is settled in a spreadsheet at the close; three months later, which invoices, which credit notes, which margin?\n- the ERP exports its team, its sales journal and its cash collected every Monday\n- two stored metrics add them up per salesperson over the declared period; one Process per band decides when a salesperson enters it\n- at the end of the period, lm period close keeps each one's band and figures; the bands are then disabled\n- a late invoice and credit note, a redefined margin: no decision, the closed period stays as it was closed",
+      "tags": {
+        "domain": [
+          "Sales",
+          "Sales compensation",
+          "Management control"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-07",
+      "evidenceDigest": "sha256:d2f2c716d309454bc2d82bea89d3d90f208aea28ff6cd26226a541cb79c54ba4"
+    },
+    {
       "slug": "sap-idoc-orders",
       "title": "SAP ORDERS05: an IDoc where the article does not carry its order",
       "goal": "Read each order line of a SAP IDoc with its article, its quantity and its order number, without taking the previous IDoc's.",
@@ -2342,6 +2430,28 @@
       "edition": "pro",
       "replayedAt": "2026-11-21",
       "evidenceDigest": "sha256:8281a8f7264ed149f8d55e8d0fdd4097da13aa84af280bb05d4b5e40e4d92d5f"
+    },
+    {
+      "slug": "valuable-customer-goes-dormant",
+      "title": "Legacy sales: a good customer stops ordering, and no report lists the orders that do not come",
+      "goal": "One decision on the Monday a valuable, regular customer reaches six complete weeks without an order, and none for the customers too small, too thin in margin or ordering rarely.",
+      "lede": "The ERP exports its order book of the last twelve months every Monday. An absence leaves no row: revenue says who buys, not who stopped.\n- a stored metric gives each customer its value, its margin and its rhythm: orders a week over 25 weeks and over the last 6, a week with no order counting 0\n- the file's time says which weeks are over\n- week 3: one decision, C-1 has ordered nothing since 2026-10-16 after 0.4 orders a week\n- week 4: C-1 orders again and leaves, without a decision",
+      "tags": {
+        "domain": [
+          "Sales",
+          "Customer relations",
+          "Sales management"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-07",
+      "evidenceDigest": "sha256:5179e10f781e79779311c68c4be85e4411f3adb4ec09b0548e13b69d66414258"
     },
     {
       "slug": "wcf-soap-orders",
