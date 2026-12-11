@@ -870,6 +870,28 @@
       "evidenceDigest": "sha256:cb21f3ce44c2c0edc7405e65d1eb3eb9fede9e703e365adaf6d08de6ee7a7279"
     },
     {
+      "slug": "first-cold-morning",
+      "title": "Legacy orders: the winter wave started this week; lumnik does not say when it will come",
+      "goal": "Get a decision on the Monday after the first cold week, when the garages order all at once: one per wave, and none for a single big order.",
+      "lede": "A battery distributor serves garages. Batteries fail on the first cold mornings; the date moves every year with the weather. Every Monday the ERP drops every order line.\n- one stored metric: per family, the last complete week against the one before, in lines and in batteries\n- one Process: a decision when a family enters « +80 % lines, at least 40 lines »\n- the same one with roll: rearm, played beside it to show the trap\n- two winters: the wave starts in week 44 in 2025, in week 47 in 2026",
+      "tags": {
+        "domain": [
+          "B2B distribution",
+          "Purchasing",
+          "Seasonality"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:91f12ea7ed9426ba38a804f0d11b4f5f44842bcefe9e8db8f7b366206ba974c6"
+    },
+    {
       "slug": "gmao-candy-line-incident",
       "title": "A critical incident is left without a technician",
       "goal": "Warn the maintenance manager as soon as a critical incident has no technician.",
@@ -949,6 +971,28 @@
       "edition": "pro",
       "replayedAt": "2026-11-21",
       "evidenceDigest": "sha256:70cd09bc78196a1a5ec203aa17a5f90ea52552f31abb99ab4d96d24e958d461b"
+    },
+    {
+      "slug": "harvest-cannot-wait",
+      "title": "Legacy farm-machinery parts: the supplier's average lead time hides the harvest's",
+      "goal": "Receive a decision in June, before the harvest, when a critical part covers fewer weeks than its supplier took to deliver during last harvest.",
+      "lede": "An agricultural-machinery dealer. In July, a combine down cannot wait two weeks. The ERP knows the stock, last year's sales and purchases, but never side by side; and the lead time everybody quotes is the year's average.\n- one metric: what each part sold during last harvest, and its ABC class on that value\n- one metric: each supplier's lead time, from order to receipt, in harvest and over the year\n- the part Entity joins both to its stock and computes weeks\n- a Process with bands: red under the harvest lead time, orange under twice it; one decision when a class-A part enters a worse band",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Parts store",
+          "Farm machinery"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:a755a8d67ee85e12d9ae8b20805acd019d99c67386732fe96405d70cac48172f"
     },
     {
       "slug": "hl7-analyser-results",
@@ -1236,6 +1280,28 @@
       "evidenceDigest": "sha256:da6b2a3b56746ce7a8f6944908abc8bcd7c86105ac2d2107e3ff3b456f8eb187"
     },
     {
+      "slug": "made-to-order-supplier-slows-down",
+      "title": "Legacy purchasing: a part ordered on demand works while the supplier delivers in a few days",
+      "goal": "A decision on the day a supplier of the « on order » references passes 10 days of average lead time, before the waiting customer says so.",
+      "lede": "A pool-parts distributor does not stock everything. Purchasing keeps a short list of references it orders only when a customer asks: an electrolyser cell, its electrode holder, a dosing pump. The choice holds while the supplier delivers in a few days.\n- purchasing's list, a file written by hand: lumnik reads it, it does not compute it\n- every Monday, the ERP's export of the purchase lines: ordered on, received on\n- a stored metric: the days from order to receipt, per supplier, over the last 4 complete weeks; a line still open counts to the day the sources attest\n- a Process decides when a supplier enters « more than 10 days on average »\n- 19 Mondays: Ondelys slows down on 6 April, one decision on 27 April; Corvane slows down as much, on parts kept in stock: nothing",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Supply",
+          "Suppliers"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:71cf599de35a3dafb891acb27a211dde46a4d95dc4d37d58f02b09e59e4f77c0"
+    },
+    {
       "slug": "mail-relay-password-changed",
       "title": "Cold-room alerts blocked by a changed SMTP password",
       "goal": "Mail a cold room's temperature excursions, know the same day that a mail did not leave and why, then send it again without a duplicate.",
@@ -1254,6 +1320,52 @@
       "edition": "open",
       "replayedAt": "2026-11-08",
       "evidenceDigest": "sha256:b2a7b1957e5154ba20f0c57d83199c45c5113241b54008421ed33974ec7b9a3a"
+    },
+    {
+      "slug": "maintenance-store-four-quadrants",
+      "title": "Legacy store issues: each spare part in its quadrant, with the two numbers that put it there",
+      "goal": "Show a maintenance store how each of its parts goes out, in four quadrants read over 26 weeks, with the policy it declared for each, and a decision the day a part changes quadrant.",
+      "lede": "A small factory's maintenance store issues gloves every week, oil by campaign, a bearing now and then, gaskets by the dozen before an overhaul. Every Monday the maintenance software drops all its issues.\n- one metric per part, two readings of the same weekly series: XYZ and Syntetos–Boylan\n- adi: how often the part goes out; cv2: how much the quantity varies when it does\n- four quadrants: smooth, erratic, intermittent, lumpy; XYZ puts every rare part in Z\n- one Export: the store's policy, one line per part, sent only when a part changes quadrant\n- one Process: a decision when a part enters lumpy",
+      "tags": {
+        "domain": [
+          "Maintenance",
+          "Stock",
+          "Spare parts"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Export",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:920056ade4075fd75c199d0b8a12e63b932cfb2d5f966ded86a67e8003d6ed71"
+    },
+    {
+      "slug": "manager-portfolio-of-open-decisions",
+      "title": "Legacy sales: four commercial policies pile up their proposals; one file says every Monday what is still to be treated",
+      "goal": "One file, for the sales manager, of every decision not yet treated, oldest first, with what it was based on; an ack takes exactly its line out.",
+      "lede": "Four policies each decide on their own day: a customer eligible for VIP terms, a family whose growth destroys margin, a portfolio resting on one customer, a good customer gone silent. On Monday morning the sales manager wants the list of what is still to be treated.\n- the four scenarios of the revenue series, replayed in one scope, week by week, each with its own data\n- an Export whose source is decisions: one line per decision not acked, oldest first, with what it read\n- lm inbox ack: the manager says « treated »; the next file no longer has the line\n- the same bytes are not sent twice; a line keeps the figures of its decision's day",
+      "tags": {
+        "domain": [
+          "Sales management",
+          "Sales",
+          "Steering"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:8879535f1d4d8d2d3359c6343b37874fe5151a1aeafea4e4ab8b89c9afb67ac4"
     },
     {
       "slug": "marketplace-order-items",
@@ -1501,6 +1613,27 @@
       "evidenceDigest": "sha256:8e8aa0a50b919c7fa1e055651327ee806f76e1e7a8efdaabed23ef1e44384c8c"
     },
     {
+      "slug": "pre-season-price-after-the-deadline",
+      "title": "Legacy orders: the pre-season price granted after the deadline, without a decision",
+      "goal": "Receive a decision when an order line carries the pre-season price after its campaign's deadline, and none for the lines ordered in time.",
+      "lede": "A pool-parts wholesaler grants its pre-season price list to the orders placed by the deadline. After it, the price sometimes stays on the line: margin given away without anyone deciding it.\n- two SFTP exports: the season's order lines, and the campaigns, one row per season\n- the Entity joins each line to its season's campaign\n- a Process compares two columns of the line: the price list, and the order date with the deadline\n- over five Mondays: the last week stays silent, two lines after the deadline decide, a corrected line leaves silently and comes back",
+      "tags": {
+        "domain": [
+          "Sales administration",
+          "Seasonal B2B wholesale",
+          "Pool parts"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:acba0da70b5d9ba4b3729d174adf5bc66849d6d92e7885a0a7b1ad6d795ba63b"
+    },
+    {
       "slug": "progress-openedge-customers",
       "title": "OpenEdge: the 1999 order that must not become 2099",
       "goal": "Read an OpenEdge ERP's customer export with every year in its century, and be told when a dormant customer is reactivated, to check its credit before the first delivery.",
@@ -1660,6 +1793,51 @@
       "edition": "open",
       "replayedAt": "2026-11-03",
       "evidenceDigest": "sha256:4c91c7c4205d8d30a6e085f8302ec976e3b1f451e2d2ad6e8c6d3e94fd9774a2"
+    },
+    {
+      "slug": "rare-and-expensive-on-the-shelf",
+      "title": "Legacy stock: a rare, expensive part lands on the shelf, on purpose or not",
+      "goal": "Receive a decision the day a rare, expensive reference enters the stock, with its two classes and their definitions, and none while it stays there.",
+      "lede": "A pool-parts distributor cannot stock everything. For the rare references, purchasing decides « from experience »: keep one, or order when the customer asks. The history already says which; the morning a purchase lands, nobody reads it again.\n- one stored metric, two classes per reference: the price rank (H, M, L) and the shape of the demand over 26 weeks (Syntetos–Boylan)\n- the stock Entity joins both to its row\n- a Process with two bands: one decision when a reference enters « in stock, H, rare »\n- over three rounds: two purchases decide, then a class that moves on its own",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Stock",
+          "Distribution"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:850aafa8a57321ee7650fede25568dfb28b60f57bf6930c0f66649f0c19b6bd6"
+    },
+    {
+      "slug": "rare-references-stock-or-order",
+      "title": "Legacy sales: the rare parts to keep one of, and the ones to order on demand",
+      "goal": "Give purchasing, for each rare part, its demand class over the season with its proofs, the list to keep and the list to order on demand, and a decision the day a part moves from one to the other.",
+      "lede": "A pool-parts distributor cannot stock everything. For the rare parts, purchasing decides « from experience ». Every Monday the ERP drops all its sales lines.\n- one metric by reference: its Syntetos–Boylan class over the last 26 weeks of the season (March to August)\n- intermittent: rare, always about the same quantity, keep one or two; lumpy: rare and unpredictable, order on demand\n- two Exports: the « garder-un-ou-deux » list and the « commander-a-la-demande » list, sent only when they change\n- one Process, a table of two bands: a decision when a reference goes from intermittent to lumpy (from: [intermittent])\n- played Monday after Monday, March to August 2026: two references change class, two decisions; the others stay silent",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Inventory",
+          "Spare parts"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Export",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:5cab750c69cb060dcd56b8a2d542201654aee655ff9146676e14be710a3dcf21"
     },
     {
       "slug": "request-type-enters-time-class-a",
@@ -2053,8 +2231,8 @@
     {
       "slug": "salesperson-enters-bonus-band",
       "title": "Legacy bonuses: a bonus band settled in a spreadsheet, impossible to reproduce after a late credit note or a redefined margin",
-      "goal": "A decision on the day a salesperson enters a band of the bonus, and a closed period that keeps, for each salesperson, its band and its figures of the closing day.",
-      "lede": "The quarter's bonus is settled in a spreadsheet at the close; three months later, which invoices, which credit notes, which margin?\n- the ERP exports its team, its sales journal and its cash collected every Monday\n- two stored metrics add them up per salesperson over the declared period; one Process per band decides when a salesperson enters it\n- at the end of the period, lm period close keeps each one's band and figures; the bands are then disabled\n- a late invoice and credit note, a redefined margin: no decision, the closed period stays as it was closed",
+      "goal": "A decision on the day a salesperson rises into a band of the bonus, and a closed period that keeps, for each salesperson, its band and its figures of the closing day.",
+      "lede": "The quarter's bonus is settled in a spreadsheet at the close; three months later, which invoices, which credit notes, which margin?\n- the ERP exports its team, its sales journal and its cash collected every Monday\n- two stored metrics add them up per salesperson over the declared period\n- one Process holds the whole table, highest band first: a decision when a salesperson rises into a band\n- at the end of the period, lm period close keeps each one's band and figures; the table is then switched off\n- a late invoice and credit note, a redefined margin: no decision, the closed period stays as it was closed",
       "tags": {
         "domain": [
           "Sales",
@@ -2069,8 +2247,8 @@
         ]
       },
       "edition": "open",
-      "replayedAt": "2026-12-07",
-      "evidenceDigest": "sha256:d2f2c716d309454bc2d82bea89d3d90f208aea28ff6cd26226a541cb79c54ba4"
+      "replayedAt": "2026-12-09",
+      "evidenceDigest": "sha256:b016a5c80560b505056ef2c43ed4f881db75236e5beb7789cdb8effe607f7b04"
     },
     {
       "slug": "sap-idoc-orders",
@@ -2152,6 +2330,28 @@
       "edition": "open",
       "replayedAt": "2026-11-21",
       "evidenceDigest": "sha256:a348d2d7c7c4436525e5454b10af9e22de820f7afd75116da56e38f758acb213"
+    },
+    {
+      "slug": "season-runs-ahead-of-last-year",
+      "title": "Legacy order lines: is this spring ahead of last year's, family by family, without the pre-season",
+      "goal": "Receive a decision the day a product family runs 20% ahead of last year to date, counted on the season's orders only, and once a year.",
+      "lede": "A garden-machinery parts wholesaler: in spring, the mowers that do not restart. The ERP gives a month or a year, never « since 1 January against the same days of last year », and it mixes in the early-order campaign.\n- the ERP exports every order line each Monday evening\n- a stored metric counts, per family, the season's lines since 1 January against the same days of last year, and the gap in %\n- a Process decides when a family enters « 20% ahead, at least 50 lines last year »; each new year starts again\n- two springs: the kits decide in 2025 and again in 2026; the blades go ahead, then fall back; the spark plugs stay level",
+      "tags": {
+        "domain": [
+          "Distribution",
+          "Purchasing",
+          "Sales"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:cec11b35dfec1b92205313cfea8b95e3c1db6ec45e5e93ab18a58139b16a27e3"
     },
     {
       "slug": "senaite-culture-plates",
@@ -2291,6 +2491,28 @@
       "evidenceDigest": "sha256:0c6f66cb004ffaaee93350ee13734b278b8226d69a2b288280de8f547d9ff67b"
     },
     {
+      "slug": "stock-sleeps-through-the-off-season",
+      "title": "Legacy stock: the clearance buy that lands on stock that sold nothing at the start of the season",
+      "goal": "One decision the Monday a delivery takes an article past 500 € on the shelf when it sold nothing in the first six weeks of either of the last two heating seasons; silence for the articles that sold.",
+      "lede": "In spring the suppliers sell off at cut prices and the buyer fills the shelf for next winter. Part of it will sell in October; part of it will sleep.\n- the ERP exports three seasons of sales once, and its stock every other Monday\n- one metric: what each article sold from 1 October to 11 November 2024, and the same in 2025\n- the stock joins it; its value is computed on the row, quantity × unit cost\n- a delivery that takes a dead article past 500 €: one decision; lumnik orders nothing",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Stock",
+          "Seasonality"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:badea8d9678aad468816fb1144a7df9de2791d68344c2e78ce663ca34883363a"
+    },
+    {
       "slug": "struts-displaytag-export",
       "title": "Struts 1 without an API: the customer returns waiting for a part",
       "goal": "Read the customer returns through the screen's CSV export, the application's only output, and be told when a return has waited for a part for more than 30 days.",
@@ -2310,6 +2532,29 @@
       "edition": "open",
       "replayedAt": "2026-11-07",
       "evidenceDigest": "sha256:d274ec6ef1eb0a7fe16a3c55f8fc1a5a1829d604c4fc11b08dc08a3378011eb0"
+    },
+    {
+      "slug": "supplier-breaks-promises-in-the-rush",
+      "title": "Legacy purchasing: a supplier stops keeping its promises when the season starts, and the ERP shows it only at receipt",
+      "goal": "A decision in the week a supplier goes above 30% of its lines more than 7 days late over four weeks, lines still on the way included, and none while it stays there.",
+      "lede": "A pool-parts distributor buys from three wholesalers. Every Monday the ERP exports all its purchase lines: ordered on, promised on, received on. The receipt comes late, which is the problem: waiting for it hides the season.\n- one stored metric: per supplier, over the last four complete weeks of promises, the lines due, those more than 7 days late, their share\n- a line past its promise and not received yet counts, up to the day the source attests\n- a Process decides when a supplier enters above 30%, at least 10 lines due\n- an Export sends the suppliers' table to the buyer on each result\n- 23 Mondays, 2 March to 3 August: Quintessa Aqua enters on 23 March and leaves on 25 May; Brasilis Pièces enters on 20 July; Tamarel Négoce never",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Supply",
+          "Pool parts distribution"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:db683f17805edc061957b278dd08263d214b0c7c2802f4efd545ca1d19f13dc5"
     },
     {
       "slug": "supplier-master-edi",
@@ -2351,6 +2596,49 @@
       "edition": "open",
       "replayedAt": "2026-12-02",
       "evidenceDigest": "sha256:139e8626cde443795d57c2fbf09eac448cd45ddde8341b28da9fbd19b5081c65"
+    },
+    {
+      "slug": "the-average-that-hides-the-rush",
+      "title": "Legacy ERP: a supplier's average lead time is right, and says nothing of March",
+      "goal": "Ask the chat the question every buyer asks first, a supplier's average lead time, and see whether the true answer says what matters in March.",
+      "lede": "Monday 2 March, before the season, the buyer of a pool-parts distributor questions three seasons of purchase lines. Quintessa Aqua breaks its promises from mid-March to May, every year. The entity declares the lead time, delai_livraison.\n- the question as typed, in French: 12.46 days, read from that column, right, and nothing about March; in English, abstention\n- in the words of the data: the same column, the same 12.46 days\n- by supplier, the longest mean points at the wrong supplier\n- the declared metric answers right: 58.3% late in March 2025\n- asked to count the days again from the two dates: refused, and the column named",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Seasonal",
+          "AI"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric"
+        ]
+      },
+      "edition": "pro",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:d0d3bfb5578f68ae2f2962b883efe2f707ca413b95817a9b2b8b9c5ec9e8fff3"
+    },
+    {
+      "slug": "the-class-that-follows-the-calendar",
+      "title": "Legacy sales: in December, a reference changes class without one more sale",
+      "goal": "Read a pool part's demand class over its season, March to August: the same in August and in December, as long as the sales do not change.",
+      "lede": "Purchasing classes each reference by how regular its demand is: X, Y, Z. In December, the last 26 weeks run from June to November; half of them are off-season. A skimmer basket sold every week of the summer reads Z there, « order on demand ».\n- one ERP export: 281 sales lines of eight references, March to August 2026\n- one stored metric, four entries: XYZ and Syntetos–Boylan, over 26 weeks and over the season\n- two Processes: a decision when a reference enters Z, one on each XYZ class\n- the same file exported on 31 August, then on 7 December",
+      "tags": {
+        "domain": [
+          "Purchasing",
+          "Stock",
+          "Distribution"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-11",
+      "evidenceDigest": "sha256:079fc31a1f527b84a402cd73750e4543ca2a937c35866cde106a62dc3b8f4242"
     },
     {
       "slug": "town-hall-request-durations",
