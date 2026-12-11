@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy purchasing: a part ordered on demand works while the supplier delivers in a few days — lumnik</title>
+<meta name="description" content="A decision on the day a supplier of the « on order » references passes 10 days of average lead time, before the waiting customer says so. A pool-parts distributor does not stock everything. Purchasing keeps a short list of references it orders only when a customer asks: an electrolyser cell, its electrode holder, a dosing pump. The choice holds while the supplier delivers in a few days. Purchasing&#x27;s list, a file written by hand: lumnik reads it, it does not compute it. Every Monday, the ERP&#x27;s export of the purchase lines: ordered on, received on. A stored metric: the days from order to receipt, per supplier, over the last 4 complete weeks; a line still open counts to the day the sources attest. A Process decides when a supplier enters « more than 10 days on average ». 19 Mondays: Ondelys slows down on 6 April, one decision on 27 April; Corvane slows down as much, on parts kept in stock: nothing.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/made-to-order-supplier-slows-down/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/made-to-order-supplier-slows-down/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>Legacy purchasing: a part ordered on demand works while the supplier delivers in a few days</h1>
+    <p class="goal"><strong>Goal</strong> A decision on the day a supplier of the « on order » references passes 10 days of average lead time, before the waiting customer says so.</p>
+    <p class="lede">A pool-parts distributor does not stock everything. Purchasing keeps a short list of references it orders only when a customer asks: an electrolyser cell, its electrode holder, a dosing pump. The choice holds while the supplier delivers in a few days.</p><ul class="lede-list"><li>purchasing&#x27;s list, a file written by hand: lumnik reads it, it does not compute it</li><li>every Monday, the ERP&#x27;s export of the purchase lines: ordered on, received on</li><li>a stored metric: the days from order to receipt, per supplier, over the last 4 complete weeks; a line still open counts to the day the sources attest</li><li>a Process decides when a supplier enters « more than 10 days on average »</li><li>19 Mondays: Ondelys slows down on 6 April, one decision on 27 April; Corvane slows down as much, on parts kept in stock: nothing</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Purchasing</li><li class="tag">Supply</li><li class="tag">Suppliers</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Metric</li><li class="tag kind">Process</li></ul>
+  </section>
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-declare" data-step="declare" aria-current="step"><span class="num">1 · Declare</span><span class="sub">Purchasing&#x27;s list, the lines since January</span></a><a href="#step-slows" data-step="slows"><span class="num">2 · Slow down</span><span class="sub">Weeks 2 to 8</span></a><a href="#step-enters" data-step="enters"><span class="num">3 · Enter</span><span class="sub">Week 9, 27 April</span></a><a href="#step-stays" data-step="stays"><span class="num">4 · Stay</span><span class="sub">Weeks 10 to 16</span></a><a href="#step-leaves" data-step="leaves"><span class="num">5 · Leave</span><span class="sub">Weeks 17 to 19</span></a></nav>
+  <section class="step" id="step-declare" aria-labelledby="declare-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">The « on order » list becomes a column of each purchase line; the metric counts the days from order to receipt</h2>
+      <p>The Data tab shows purchasing&#x27;s whole list and the whole first export: every line ordered since 5 January; an empty recu_le is a line still on the way.</p><p>Two files on the ERP&#x27;s SFTP server: purchasing&#x27;s list, exported once; the purchase lines, overwritten every Monday.</p><ul class="prose-list"><li>joins: each line reads its reference&#x27;s policy in the list; a reference not on the list keeps an empty policy, the line stays</li><li>durations: delai = from commande_le to recu_le; open: coverage, a line still open counts to the attested day</li><li>periods: the last 4 complete weeks of orders</li><li>where: [politique=sur commande]: the average reads the listed references; delai_moyen_tout reads every line of the supplier</li><li>when: more than 10 days on average, at least 8 lines</li><li>on the first Monday: 3.6 days for Ondelys and for Valmeric; no decision</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>A judgement, not a computation</strong><p>The list says who decided (« achats, 2024 »). A reference sold then bought within the week looks made-to-order; lumnik does not conclude it.</p></div></li><li><span class="n">2</span><div><strong>An average in days</strong><p>A period adds up and counts: delai_moyen = round(jours_current / lignes_current, 1), in days.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A purchasing policy written by hand becomes a column the metric filters on, never recomputed.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-source-tab" data-view="source" aria-controls="declare-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="false" tabindex="-1">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="declare-source" aria-labelledby="declare-source-tab" tabindex="0"><figure class="source"><figcaption>sur-commande.csv</figcaption><pre class="code">reference;politique;decide_par
+TRAIAST006;sur commande;achats, 2024
+TRAUAST302;sur commande;achats, 2024
+ASTRAL1274;sur commande;achats, 2025</pre></figure><figure class="source"><figcaption>achats-1.csv</figcaption><pre class="code">ligne;fournisseur;marque;reference;quantite;commande_le;recu_le
+A-00001;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-01-05;2026-01-09 11:00
+B-00001;Valmeric Distribution;PENTAIR;G-15-4687;1;2026-01-05;2026-01-10 08:00
+B-00002;Valmeric Distribution;HAYWARD;PRDX240;1;2026-01-05;2026-01-09 09:00
+B-00003;Valmeric Distribution;PENTAIR;G-15-4689;1;2026-01-05;2026-01-10 08:00
+C-00001;Corvane Hydro;POLARIS;C-10;1;2026-01-05;2026-01-09 14:00
+C-00002;Corvane Hydro;POLARIS;G-52;1;2026-01-05;2026-01-08 15:00
+C-00003;Corvane Hydro;POLARIS;C-10;1;2026-01-05;2026-01-10 13:00
+A-00002;Ondelys Traitement;ASTRAL;TRAUAST302;1;2026-01-06;2026-01-12 15:00
+A-00003;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-01-06;2026-01-08 11:00
+B-00004;Valmeric Distribution;PENTAIR;R152501W;1;2026-01-06;2026-01-10 11:00
+B-00005;Valmeric Distribution;PENTAIR;G-15-4493;2;2026-01-06;2026-01-11 14:00
+C-00004;Corvane Hydro;POLARIS;9-100-3105;1;2026-01-06;2026-01-11 16:00
+C-00005;Corvane Hydro;POLARIS;C-10;1;2026-01-06;2026-01-12 14:00
+C-00006;Corvane Hydro;POLARIS;C-6;1;2026-01-06;2026-01-08 15:00
+A-00004;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-01-07;2026-01-11 10:00
+A-00005;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-01-07;2026-01-11 09:00
+B-00006;Valmeric Distribution;PENTAIR;R354545SP;1;2026-01-07;2026-01-13 13:00
+B-00007;Valmeric Distribution;HAYWARD;PRX9513;2;2026-01-07;2026-01-11 11:00
+B-00008;Valmeric Distribution;PENTAIR;G-15-4687;1;2026-01-07;2026-01-10 09:00</pre><p class="source-more">… 265 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0" hidden><div class="file"><span class="filename">manifests/10-achats.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 10-achats.yaml — the purchase lines the ERP exports every Monday: one row per line ordered, `recu_le` empty while the</span></span><span class="line"><span class="comment"># line is still on the way. Each export is the whole state (a snapshot); its file time is the coverage the run attests.</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-surcommande-achats-a</span><span class="line">  <span class="key">connector_type</span>: csv-file</span><span class="line">  <span class="key">scopes</span>: [surcommande-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">transport</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2362</span><span class="line">    <span class="key">user</span>: erp</span><span class="line">    <span class="key">path</span>: /exports/achats.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_SURCOMMANDE_A_SFTP</span><span class="line">    <span class="comment"># The fingerprint the ERP&#x27;s export server presents, read out of band (ssh-keyscan | ssh-keygen -lf -).</span></span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:ERP_FINGERPRINT_READ_AT_REPLAY&quot;</span></span><span class="line">  <span class="key">parser</span>:</span><span class="line">    <span class="key">has_header</span>: true</span><span class="line">    <span class="key">delimiter</span>: <span class="str">&quot;;&quot;</span></span><span class="line">    <span class="key">encoding</span>: UTF-8</span><span class="line">  <span class="key">after_process</span>: none</span><span class="line">  <span class="key">refresh</span>:</span><span class="line">    <span class="key">snapshot</span>: true</span><span class="line">  <span class="key">mapping</span>:</span><span class="line">    <span class="key">cell</span>:</span><span class="line">      - parse-date: { column: commande_le, formats: [<span class="str">&quot;yyyy-MM-dd&quot;</span>] }</span><span class="line">      - parse-date: { column: recu_le, formats: [<span class="str">&quot;yyyy-MM-dd HH:mm&quot;</span>], zone: UTC }</span></code></pre><div class="file"><span class="filename">manifests/11-liste.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 11-liste.yaml — purchasing&#x27;s own list: the references it orders only when a customer asks. A judgement written by</span></span><span class="line"><span class="comment"># hand (who decided it, and when), never computed from the history. Read once; read again whenever purchasing changes it.</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-surcommande-liste-a</span><span class="line">  <span class="key">connector_type</span>: csv-file</span><span class="line">  <span class="key">scopes</span>: [surcommande-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">transport</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2362</span><span class="line">    <span class="key">user</span>: erp</span><span class="line">    <span class="key">path</span>: /exports/sur-commande.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_SURCOMMANDE_A_SFTP</span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:ERP_FINGERPRINT_READ_AT_REPLAY&quot;</span></span><span class="line">  <span class="key">parser</span>:</span><span class="line">    <span class="key">has_header</span>: true</span><span class="line">    <span class="key">delimiter</span>: <span class="str">&quot;;&quot;</span></span><span class="line">    <span class="key">encoding</span>: UTF-8</span><span class="line">  <span class="key">after_process</span>: none</span><span class="line">  <span class="key">refresh</span>:</span><span class="line">    <span class="key">snapshot</span>: true</span></code></pre><div class="file"><span class="filename">manifests/20-ligne.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 20-ligne.yaml — one purchase line, matched on its number, with purchasing&#x27;s policy for its reference. The list is a</span></span><span class="line"><span class="comment"># lookup (`joins`): a reference purchasing did not list has an empty `politique`, and the line is kept.</span></span><span class="line"><span class="comment"># `zone: Europe/Paris`: a reception time is read as its day in Paris, the business&#x27;s day.</span></span><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioSurCommandeLigneA</span><span class="line"><span class="key">match</span>: [ligne]</span><span class="line"><span class="key">scopes</span>: [surcommande-a]</span><span class="line"><span class="key">zone</span>: Europe/Paris</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: t_scenario_surcommande_achats_a</span><span class="line">    <span class="key">map</span>: { ligne: ligne, fournisseur: fournisseur, marque: marque, reference: reference, quantite: quantite, commande_le: commande_le, recu_le: recu_le }</span><span class="line hl"><span class="key">joins</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: t_scenario_surcommande_liste_a</span><span class="line">    <span class="key">from</span>: reference</span><span class="line">    <span class="key">to</span>: reference</span><span class="line">    <span class="key">map</span>: { politique: politique, decide_par: decide_par }</span></code></pre><div class="file"><span class="filename">manifests/30-delais.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 30-delais.yaml — per supplier, over the last four complete weeks of order dates, how many days its lines take from the</span></span><span class="line"><span class="comment"># order to the receipt.</span></span><span class="line"><span class="comment">#</span></span><span class="line hl"><span class="comment"># `delai` counts a line still open to the day the sources attest (`open: coverage`, which needs `materialize: true`):</span></span><span class="line"><span class="comment"># a line ordered 12 days ago and not received has waited 12 days, at least. The average is a sum of days over a count</span></span><span class="line"><span class="comment"># of lines: the periods read sums and counts. Two averages side by side: over the references purchasing orders on</span></span><span class="line"><span class="comment"># demand (`politique` from its list), and over every line of the supplier.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Metric</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario_surcommande_4s_a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: surcommande-a</span><span class="line">  <span class="key">title</span>: Délais fournisseurs des références sur commande, 4 dernières semaines complètes</span><span class="line">  <span class="key">materialize</span>: true</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">entity</span>: ScenarioSurCommandeLigneA</span><span class="line">  <span class="key">by</span>: [fournisseur]</span><span class="line">  <span class="key">durations</span>:</span><span class="line hl">    <span class="key">delai</span>: { from: commande_le, to: recu_le, open: coverage }</span><span class="line">  <span class="key">measures</span>:</span><span class="line hl">    <span class="key">lignes</span>: { count: delai, where: [politique=sur commande] }</span><span class="line hl">    <span class="key">jours</span>: { sum: delai, unit: days, where: [politique=sur commande] }</span><span class="line hl">    <span class="key">au_dela</span>: { count: rows, where: [politique=sur commande, delai&gt;10] }</span><span class="line">    <span class="key">toutes</span>: { count: delai }</span><span class="line">    <span class="key">jours_toutes</span>: { sum: delai, unit: days }</span><span class="line">  <span class="key">periods</span>:</span><span class="line">    <span class="key">sem4</span>:</span><span class="line">      <span class="key">on</span>: commande_le</span><span class="line">      <span class="key">period</span>: week</span><span class="line">      <span class="key">compare</span>: complete</span><span class="line hl">      <span class="key">span</span>: 4</span><span class="line">      <span class="key">measures</span>: [lignes, jours, au_dela, toutes, jours_toutes]</span><span class="line">      <span class="key">formulas</span>:</span><span class="line">        <span class="key">delai_moyen</span>: { formula: <span class="str">&quot;round(jours_current / lignes_current, 1)&quot;</span>, unit: days }</span><span class="line">        <span class="key">delai_moyen_tout</span>: { formula: <span class="str">&quot;round(jours_toutes_current / toutes_current, 1)&quot;</span>, unit: days }</span></code></pre><div class="file"><span class="filename">manifests/40-sur-commande-lent.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 40-sur-commande-lent.yaml — tell purchasing when a supplier&#x27;s references on order ENTER « more than 10 days on</span></span><span class="line"><span class="comment"># average, at least 8 lines », over the last four complete weeks of orders. A customer who waits for one of them now</span></span><span class="line"><span class="comment"># waits that long: hold one in stock until the rush passes?</span></span><span class="line"><span class="comment">#</span></span><span class="line hl"><span class="comment"># `roll: continue`: a new week is a new period every Monday, and a supplier already inside stays inside without deciding</span></span><span class="line"><span class="comment"># again; it decides once when it enters, and leaves silently.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: surcommande-delai-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: surcommande-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: metric.published</span><span class="line">    <span class="key">metric</span>: scenario_surcommande_4s_a</span><span class="line">  <span class="key">when</span>:</span><span class="line hl">    - sem4_delai_moyen&gt;10</span><span class="line">    - sem4_lignes_current&gt;=8</span><span class="line hl">  <span class="key">roll</span>: continue</span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.surcommande-delai</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{fournisseur} : {sem4_delai_moyen} jours en moyenne de la commande à la réception sur les références sur commande, 4 semaines ({sem4_au_dela_current} lignes sur {sem4_lignes_current} à plus de 10 jours). En garder une en stock jusqu&#x27;à la fin du rush ?&quot;</span></span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-achats.yaml</span>
+<span class="out">Applied connector &quot;scenario-surcommande-achats-m1211b&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm apply -f 11-liste.yaml</span>
+<span class="out">Applied connector &quot;scenario-surcommande-liste-m1211b&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-liste-m1211b</span>
+<span class="out">run scheduled: 23867af9-fd2d-40c8-be56-37731657b113</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: b8d6012e-e2e4-4931-84b7-9bc9013c7b69</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 20-ligne.yaml</span>
+<span class="out">Applied entity &quot;ScenarioSurCommandeLigneM1211b&quot; → connector.&quot;v_scenariosurcommandelignem1211b&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric apply -f 30-delais.yaml</span>
+<span class="out">Applied metric &quot;scenario_surcommande_4s_m1211b&quot; (definition version 1)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_surcommande_4s_m1211b</span>
+<span class="out">Délais fournisseurs des références sur commande, 4 dernières semaines complètes
+
+FOURNISSEUR            LIGNES  JOURS  AU_DELA  TOUTES  JOURS_TOUTES  SEM4_LIGNES_CURRENT  SEM4_LIGNES_PREVIOUS  SEM4_JOURS_CURRENT  SEM4_JOURS_PREVIOUS  SEM4_AU_DELA_CURRENT  SEM4_AU_DELA_PREVIOUS  SEM4_TOUTES_CURRENT  SEM4_TOUTES_PREVIOUS  SEM4_JOURS_TOUTES_CURRENT  SEM4_JOURS_TOUTES_PREVIOUS  SEM4_DELAI_MOYEN  SEM4_DELAI_MOYEN_TOUT  SEM4_CURRENT_START  SEM4_CURRENT_END  SEM4_PREVIOUS_START  SEM4_PREVIOUS_END  SEM4_DAYS  SEM4_COVERAGE_AS_OF            _DISPUTED
+Corvane Hydro          0       0      0        99      363           0                    0                     0                   0                    0                     0                      50                   49                    176                        187                                           3.5                    2026-02-02          2026-03-02        2026-01-05           2026-02-02         28         2026-03-02T07:00:00.000+00:00  0
+Ondelys Traitement     44      167    0        67      248           22                   22                    79                  88                   0                     0                      31                   36                    112                        136                         3.6               3.6                    2026-02-02          2026-03-02        2026-01-05           2026-02-02         28         2026-03-02T07:00:00.000+00:00  0
+Valmeric Distribution  12      48     0        118     466           8                    4                     29                  19                   0                     0                      61                   57                    232                        234                         3.6               3.8                    2026-02-02          2026-03-02        2026-01-05           2026-02-02         28         2026-03-02T07:00:00.000+00:00  0
+
+  jours: days
+  jours_toutes: days
+  sem4_jours_current: days
+  sem4_jours_previous: days
+  sem4_jours_toutes_current: days
+  sem4_jours_toutes_previous: days
+  sem4_delai_moyen: days
+  sem4_delai_moyen_tout: days
+  sem4_days: days
+  lignes = count(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours = sum(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  au_dela = count(rows) filter (politique=sur commande and delai&gt;10), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  toutes = count(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours_toutes = sum(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  sem4 = over commande_le, the last 4 complete weeks against the 4 complete weeks before (Europe/Paris)
+  sem4: current [2026-02-02, 2026-03-02), previous [2026-01-05, 2026-02-02), 28 complete days
+  data as of: 2026-02-27T07:00:00Z (oldest source)
+  computed 2026-12-10T23:53:35.093944Z
+  coverage 2026-03-02T07:00:00Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 40-sur-commande-lent.yaml</span>
+<span class="out">Applied process &quot;surcommande-delai-m1211b&quot; → metric scenario_surcommande_4s_m1211b, emits decision.surcommande-delai</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>purchasing&#x27;s list</dt><dd>Completed · IN 3 · OUT 3</dd><dt>references on order</dt><dd>TRAIAST006 · TRAUAST302 · ASTRAL1274</dd><dt>purchase lines, week 1</dt><dd>Completed · IN 284 · OUT 284</dd><dt>Ondelys Traitement</dt><dd>3.6 days on average · 22 lines on order · 0 past 10 days · every line: 3.6 days · 31 lines</dd><dt>Valmeric Distribution</dt><dd>3.6 days on average · 8 lines on order · 0 past 10 days · every line: 3.8 days · 61 lines</dd><dt>Corvane Hydro</dt><dd>no line on order · every line: 3.5 days · 50 lines</dd><dt>data as of</dt><dd>2026-02-27T07:00:00Z</dd><dt>decisions at the starting point</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 07-inbox.json, 10-list-run.json, 10-run.json, 91-inbox.json, decision-w9-A.json, w1-metric.json, w2-run.json, w3-run.json, w4-run.json, w5-run.json, w6-run.json, w7-run.json, w8-run.json, w9-run.json, w10-run.json, w11-run.json, w12-run.json, w13-run.json, w14-run.json, w15-run.json, w16-run.json, w17-run.json, w18-run.json, w19-run.json, w2-metric.json, w3-metric.json, w4-metric.json, w5-metric.json, w6-metric.json, w7-metric.json, w8-metric.json, w9-metric.json, w10-metric.json, w11-metric.json, w12-metric.json, w13-metric.json, w14-metric.json, w15-metric.json, w16-metric.json, w17-metric.json, w18-metric.json, w19-metric.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-slows" aria-labelledby="slows-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="slows-title">Ondelys delivers in 13 to 21 days from 6 April: the average climbs from 4.0 to 6.8 days, under the threshold</h2>
+      <p>The Data tab shows what the exports of 9 March to 20 April bring against the one of 2 March: 250 lines ordered since, and 12 lines open on 2 March, received since.</p><p>A new export every Monday. Ondelys&#x27;s orders placed since 6 April no longer arrive in a few days.</p><ul class="prose-list"><li>Ondelys&#x27;s average: 3.5 days on 9 March, 4.0 on 6 April, 4.4 on 13 April, 6.8 on 20 April</li><li>the window still reads March orders, delivered fast</li><li>Valmeric delivers its pump in 3 to 4 days</li><li>no decision</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>An open line already counts</strong><p>On 20 April, 16 of Ondelys&#x27;s 27 lines are not received. Each counts the days since its order.</p></div></li><li><span class="n">2</span><div><strong>Nothing before the threshold</strong><p>6.8 days: a slower week decides nothing.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A rising average decides nothing until the declared condition holds.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Slow down"><button type="button" role="tab" id="slows-source-tab" data-view="source" aria-controls="slows-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="slows-commands-tab" data-view="commands" aria-controls="slows-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="slows-result-tab" data-view="result" aria-controls="slows-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="slows-source" aria-labelledby="slows-source-tab" tabindex="0"><figure class="source"><figcaption>achats-semaines-2-a-8.csv</figcaption><pre class="code">ligne;fournisseur;marque;reference;quantite;commande_le;recu_le
+A-00062;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-02-25;2026-03-02 11:00
+B-00110;Valmeric Distribution;PENTAIR;R39006000;2;2026-02-25;2026-03-03 15:00
+A-00064;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-02-26;2026-03-02 16:00
+B-00111;Valmeric Distribution;ASTRAL;ASTRAL1274;1;2026-02-26;2026-03-02 08:00
+C-00095;Corvane Hydro;POLARIS;9-100-3105;1;2026-02-26;2026-03-02 09:00
+A-00067;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-02-27;2026-03-02 16:00
+B-00115;Valmeric Distribution;ASTRAL;ASTRAL1274;1;2026-02-27;2026-03-03 16:00
+B-00116;Valmeric Distribution;HAYWARD;PRX20008;1;2026-02-27;2026-03-03 15:00
+B-00117;Valmeric Distribution;PENTAIR;R39006000;1;2026-02-27;2026-03-02 12:00
+B-00118;Valmeric Distribution;HAYWARD;PRDX240;1;2026-02-27;2026-03-02 14:00
+C-00097;Corvane Hydro;POLARIS;C-60;1;2026-02-27;2026-03-03 12:00
+C-00098;Corvane Hydro;POLARIS;C-10;1;2026-02-27;2026-03-05 10:00
+A-00068;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-03-02;2026-03-04 12:00
+A-00069;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-03-02;2026-03-06 12:00
+B-00119;Valmeric Distribution;ASTRAL;ASTRAL1274;2;2026-03-02;2026-03-08 11:00
+B-00120;Valmeric Distribution;PENTAIR;R152501W;1;2026-03-02;2026-03-08 12:00
+B-00121;Valmeric Distribution;PENTAIR;G-15-4689;1;2026-03-02;2026-03-04 10:00
+C-00100;Corvane Hydro;POLARIS;K-13;1;2026-03-02;2026-03-04 12:00
+C-00101;Corvane Hydro;POLARIS;9-100-9001;1;2026-03-02;2026-03-04 09:00</pre><p class="source-more">… 243 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="slows-commands" aria-labelledby="slows-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: a2781254-781d-4649-a2ec-dd77b687c3eb</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 2e8d8106-020c-4476-a345-9c5f8008ce01</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 270922e5-5a98-44e5-9468-3a7df2fc0631</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 24181fe2-37b7-4e1f-a6cf-5eabee97eb80</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 8aa1ab4d-2477-45e3-9295-4af44d3b9c0c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 1e905ef1-880e-49cb-bd13-325e5e50aa42</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 1415e7bd-040a-4c15-9d2f-e7e9d8a5b43e</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_surcommande_4s_m1211b</span>
+<span class="out">Délais fournisseurs des références sur commande, 4 dernières semaines complètes
+
+FOURNISSEUR            LIGNES  JOURS  AU_DELA  TOUTES  JOURS_TOUTES  SEM4_LIGNES_CURRENT  SEM4_LIGNES_PREVIOUS  SEM4_JOURS_CURRENT  SEM4_JOURS_PREVIOUS  SEM4_AU_DELA_CURRENT  SEM4_AU_DELA_PREVIOUS  SEM4_TOUTES_CURRENT  SEM4_TOUTES_PREVIOUS  SEM4_JOURS_TOUTES_CURRENT  SEM4_JOURS_TOUTES_PREVIOUS  SEM4_DELAI_MOYEN  SEM4_DELAI_MOYEN_TOUT  SEM4_CURRENT_START  SEM4_CURRENT_END  SEM4_PREVIOUS_START  SEM4_PREVIOUS_END  SEM4_DAYS  SEM4_COVERAGE_AS_OF            _DISPUTED
+Corvane Hydro          0       0      0        182     775           0                    0                     0                   0                    0                     0                      48                   48                    284                        170                                           5.9                    2026-03-23          2026-04-20        2026-02-23           2026-03-23         28         2026-04-20T07:00:00.000+00:00  0
+Ondelys Traitement     85      403    7        131     590           27                   20                    183                 72                   7                     0                      36                   37                    237                        135                         6.8               6.6                    2026-03-23          2026-04-20        2026-02-23           2026-03-23         28         2026-04-20T07:00:00.000+00:00  0
+Valmeric Distribution  24      92     0        221     867           5                    11                    15                  43                   0                     0                      56                   64                    216                        244                         3.0               3.9                    2026-03-23          2026-04-20        2026-02-23           2026-03-23         28         2026-04-20T07:00:00.000+00:00  0
+
+  jours: days
+  jours_toutes: days
+  sem4_jours_current: days
+  sem4_jours_previous: days
+  sem4_jours_toutes_current: days
+  sem4_jours_toutes_previous: days
+  sem4_delai_moyen: days
+  sem4_delai_moyen_tout: days
+  sem4_days: days
+  lignes = count(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours = sum(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  au_dela = count(rows) filter (politique=sur commande and delai&gt;10), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  toutes = count(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours_toutes = sum(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  sem4 = over commande_le, the last 4 complete weeks against the 4 complete weeks before (Europe/Paris)
+  sem4: current [2026-03-23, 2026-04-20), previous [2026-02-23, 2026-03-23), 28 complete days
+  data as of: 2026-02-27T07:00:00Z (oldest source)
+  computed 2026-12-10T23:55:35.029254Z
+  coverage 2026-04-20T07:00:00Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process surcommande-delai-m1211b</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="slows-result" aria-labelledby="slows-result-tab" tabindex="0" hidden><dl class="facts"><dt>purchase lines, week 2</dt><dd>Completed · IN 319 · OUT 319</dd><dt>purchase lines, week 8</dt><dd>Completed · IN 534 · OUT 534</dd><dt>Ondelys Traitement, on order</dt><dd>3.5 (03-09) → 3.6 (03-16) → 3.6 (03-23) → 3.6 (03-30) → 4.0 (04-06) → 4.4 (04-13) → 6.8 (04-20)</dd><dt>Valmeric Distribution</dt><dd>3.0 days on average · 5 lines on order · 0 past 10 days</dd><dt>decisions</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 07-inbox.json, 10-list-run.json, 10-run.json, 91-inbox.json, decision-w9-A.json, w1-metric.json, w2-run.json, w3-run.json, w4-run.json, w5-run.json, w6-run.json, w7-run.json, w8-run.json, w9-run.json, w10-run.json, w11-run.json, w12-run.json, w13-run.json, w14-run.json, w15-run.json, w16-run.json, w17-run.json, w18-run.json, w19-run.json, w2-metric.json, w3-metric.json, w4-metric.json, w5-metric.json, w6-metric.json, w7-metric.json, w8-metric.json, w9-metric.json, w10-metric.json, w11-metric.json, w12-metric.json, w13-metric.json, w14-metric.json, w15-metric.json, w16-metric.json, w17-metric.json, w18-metric.json, w19-metric.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-enters" aria-labelledby="enters-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="enters-title">Ondelys enters: 10.7 days on average, 17 of 27 lines still open; one decision</h2>
+      <p>The Data tab shows what the export of 27 April brings against the one of 20 April: 30 lines ordered in the week, and 18 lines open on 20 April, received since.</p><p>The export of 27 April. 15 of Ondelys&#x27;s 27 lines are past 10 days.</p><ul class="prose-list"><li>the decision: hold one in stock until the rush passes?</li><li>it cites the coverage: 27 April, 07:00 UTC; the open lines are counted to it</li><li>Corvane: 9.3 days on all its lines, none on order</li><li>Valmeric: 3.2 days</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>The open lines make the decision</strong><p>Read on the 10 received lines alone, Ondelys would be at 8.7 days, with no decision.</p></div></li><li><span class="n">2</span><div><strong>A floor</strong><p>Once all received, those 27 lines will have averaged 14.0 days. The decision reads 10.7: what is already certain.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The decision comes when the lines still on the way make the wait certain, before the customer reports it.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Enter"><button type="button" role="tab" id="enters-source-tab" data-view="source" aria-controls="enters-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="enters-commands-tab" data-view="commands" aria-controls="enters-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="enters-result-tab" data-view="result" aria-controls="enters-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="enters-source" aria-labelledby="enters-source-tab" tabindex="0"><figure class="source"><figcaption>achats-semaine-9.csv</figcaption><pre class="code">ligne;fournisseur;marque;reference;quantite;commande_le;recu_le
+A-00115;Ondelys Traitement;ASTRAL;TRAUAST302;1;2026-04-07;2026-04-25 08:00
+C-00161;Corvane Hydro;POLARIS;9-100-9001;1;2026-04-07;2026-04-21 08:00
+C-00162;Corvane Hydro;POLARIS;C-60;1;2026-04-07;2026-04-20 15:00
+A-00116;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-04-08;2026-04-24 08:00
+A-00117;Ondelys Traitement;ASTRAL;TRAIAST006;2;2026-04-08;2026-04-23 16:00
+A-00118;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-04-08;2026-04-25 11:00
+C-00163;Corvane Hydro;POLARIS;9-100-3105;1;2026-04-08;2026-04-24 14:00
+C-00164;Corvane Hydro;POLARIS;6-500-00;1;2026-04-08;2026-04-26 13:00
+A-00120;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-04-09;2026-04-24 15:00
+A-00121;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-04-09;2026-04-23 14:00
+C-00168;Corvane Hydro;POLARIS;9-100-3105;1;2026-04-10;2026-04-26 10:00
+C-00169;Corvane Hydro;POLARIS;C-6;1;2026-04-10;2026-04-25 09:00
+B-00216;Valmeric Distribution;HAYWARD;PRX9513;1;2026-04-16;2026-04-22 15:00
+B-00217;Valmeric Distribution;PENTAIR;R39303500;1;2026-04-16;2026-04-20 15:00
+B-00218;Valmeric Distribution;HAYWARD;SKX9411HD;1;2026-04-16;2026-04-20 11:00
+B-00219;Valmeric Distribution;PENTAIR;R354545SP;1;2026-04-17;2026-04-23 08:00
+B-00220;Valmeric Distribution;PENTAIR;R39300600;1;2026-04-17;2026-04-20 14:00
+B-00221;Valmeric Distribution;HAYWARD;SKX16000C;1;2026-04-17;2026-04-23 13:00
+A-00132;Ondelys Traitement;ASTRAL;TRAIAST006;2;2026-04-20;</pre><p class="source-more">… 29 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="enters-commands" aria-labelledby="enters-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: c475beb6-eb90-4363-862b-8998cc99794a</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 41310</span>
+<span class="out">DECISION   41310 · surcommande-delai-m1211b · 2026-12-11 00:56 · open
+MESSAGE    Ondelys Traitement : 10.7 jours en moyenne de la commande à la réception sur les références sur commande, 4 semaines (15 lignes sur 27 à plus de 10 jours). En garder une en stock jusqu&#x27;à la fin du rush ?
+METRIC     Délais fournisseurs des références sur commande, 4 dernières semaines complètes · result 521 · as of 2026-02-27 08:00, covered to 2026-04-27 09:00
+SUBJECT    fournisseur Ondelys Traitement
+WHY        sem4_delai_moyen &gt; 10: 10.7 days  (formula(round(sem4_jours_current / sem4_lignes_current, 1)); sem4_jours_current = jours over the current window; sem4_lignes_current = lignes over the current window; jours = sum(delai) filter (politique=sur commande); lignes = count(delai) filter (politique=sur commande); over: by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage; over commande_le, the last 4 complete weeks against the 4 complete weeks before (Europe/Paris); current [2026-03-30, 2026-04-27), previous [2026-03-02, 2026-03-30), 28 complete days, coverage 2026-04-27T07:00:00Z)
+           sem4_lignes_current &gt;= 8: 27  (count(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage; over commande_le, the last 4 complete weeks (Europe/Paris): lignes over the current window; current [2026-03-30, 2026-04-27), previous [2026-03-02, 2026-03-30), 28 complete days, coverage 2026-04-27T07:00:00Z)
+CITED      sem4_au_dela_current: 15  (count(rows) filter (politique=sur commande and delai&gt;10), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage; over commande_le, the last 4 complete weeks (Europe/Paris): au_dela over the current window; current [2026-03-30, 2026-04-27), previous [2026-03-02, 2026-03-30), 28 complete days, coverage 2026-04-27T07:00:00Z)
+SINCE      not met at result 520
+ENDS WHEN  sem4_delai_moyen &lt;= 10 or sem4_lignes_current &lt; 8
+DISPUTED   0</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_surcommande_4s_m1211b</span>
+<span class="out">Délais fournisseurs des références sur commande, 4 dernières semaines complètes
+
+FOURNISSEUR            LIGNES  JOURS  AU_DELA  TOUTES  JOURS_TOUTES  SEM4_LIGNES_CURRENT  SEM4_LIGNES_PREVIOUS  SEM4_JOURS_CURRENT  SEM4_JOURS_PREVIOUS  SEM4_AU_DELA_CURRENT  SEM4_AU_DELA_PREVIOUS  SEM4_TOUTES_CURRENT  SEM4_TOUTES_PREVIOUS  SEM4_JOURS_TOUTES_CURRENT  SEM4_JOURS_TOUTES_PREVIOUS  SEM4_DELAI_MOYEN  SEM4_DELAI_MOYEN_TOUT  SEM4_CURRENT_START  SEM4_CURRENT_END  SEM4_PREVIOUS_START  SEM4_PREVIOUS_END  SEM4_DAYS  SEM4_COVERAGE_AS_OF            _DISPUTED
+Corvane Hydro          0       0      0        193     971           0                    0                     0                   0                    0                     0                      46                   48                    427                        177                                           9.3                    2026-03-30          2026-04-27        2026-03-02           2026-03-30         28         2026-04-27T07:00:00.000+00:00  0
+Ondelys Traitement     90      532    15       139     747           27                   19                    290                 75                   15                    0                      37                   35                    365                        134                         10.7              9.9                    2026-03-30          2026-04-27        2026-03-02           2026-03-30         28         2026-04-27T07:00:00.000+00:00  0
+Valmeric Distribution  25      96     0        232     914           5                    8                     16                  31                   0                     0                      53                   61                    203                        242                         3.2               3.8                    2026-03-30          2026-04-27        2026-03-02           2026-03-30         28         2026-04-27T07:00:00.000+00:00  0
+
+  jours: days
+  jours_toutes: days
+  sem4_jours_current: days
+  sem4_jours_previous: days
+  sem4_jours_toutes_current: days
+  sem4_jours_toutes_previous: days
+  sem4_delai_moyen: days
+  sem4_delai_moyen_tout: days
+  sem4_days: days
+  lignes = count(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours = sum(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  au_dela = count(rows) filter (politique=sur commande and delai&gt;10), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  toutes = count(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours_toutes = sum(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  sem4 = over commande_le, the last 4 complete weeks against the 4 complete weeks before (Europe/Paris)
+  sem4: current [2026-03-30, 2026-04-27), previous [2026-03-02, 2026-03-30), 28 complete days
+  data as of: 2026-02-27T07:00:00Z (oldest source)
+  computed 2026-12-10T23:55:55.027323Z
+  coverage 2026-04-27T07:00:00Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process surcommande-delai-m1211b</span>
+<span class="out">ID     WHEN      PROCESS                   MESSAGE                                                                                                                                                                                                      ENTITY_KEY
+41310  just now  surcommande-delai-m1211b  Ondelys Traitement : 10.7 jours en moyenne de la commande à la réception sur les références sur commande, 4 semaines (15 lignes sur 27 à plus de 10 jours). En garder une en stock jusqu&#x27;à la fin du rush ?  {&quot;fournisseur&quot;:&quot;Ondelys Traitement&quot;}</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="enters-result" aria-labelledby="enters-result-tab" tabindex="0" hidden><dl class="facts"><dt>purchase lines, week 9</dt><dd>Completed · IN 564 · OUT 564</dd><dt>decision</dt><dd>41310 · Ondelys Traitement : 10.7 jours en moyenne de la commande à la réception sur les références sur commande, 4 semaines (15 lignes sur 27 à plus de 10 jours). En garder une en stock jusqu&#x27;à la fin du rush ?</dd><dt>covered to</dt><dd>2026-04-27T07:00:00Z</dd><dt>Ondelys Traitement</dt><dd>10.7 days on average · 27 lines on order · 15 past 10 days · 17 still open, counted to the coverage</dd><dt>read on the received lines only (oracle)</dt><dd>8.7 days: silent</dd><dt>once every line is received (oracle)</dt><dd>14.0 days</dd><dt>Valmeric Distribution</dt><dd>3.2 days on average · 5 lines on order · 0 past 10 days</dd><dt>Corvane Hydro</dt><dd>no line on order · every line: 9.3 days · 46 lines</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 07-inbox.json, 10-list-run.json, 10-run.json, 91-inbox.json, decision-w9-A.json, w1-metric.json, w2-run.json, w3-run.json, w4-run.json, w5-run.json, w6-run.json, w7-run.json, w8-run.json, w9-run.json, w10-run.json, w11-run.json, w12-run.json, w13-run.json, w14-run.json, w15-run.json, w16-run.json, w17-run.json, w18-run.json, w19-run.json, w2-metric.json, w3-metric.json, w4-metric.json, w5-metric.json, w6-metric.json, w7-metric.json, w8-metric.json, w9-metric.json, w10-metric.json, w11-metric.json, w12-metric.json, w13-metric.json, w14-metric.json, w15-metric.json, w16-metric.json, w17-metric.json, w18-metric.json, w19-metric.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-stays" aria-labelledby="stays-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="stays-title">Ondelys stays above 10 days: no other decision; Corvane slows down as much, on parts in stock: nothing</h2>
+      <p>The Data tab shows what the exports of 4 May to 15 June bring against the one of 27 April: 242 lines ordered since, and 53 lines open on 27 April, received since.</p><ul class="prose-list"><li>Ondelys: between 10.2 and 13.7 days; already above the threshold, it decides no more</li><li>Corvane: up to 12.8 days on all its lines, but no reference on order: delai_moyen stays empty</li><li>one decision in all</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>An entry, not a state</strong><p>roll: continue: each Monday opens a period, and a supplier already inside stays inside without deciding again.</p></div></li><li><span class="n">2</span><div><strong>The stock absorbs the wait</strong><p>Corvane&#x27;s Polaris parts are on the shelf: a slow supplier keeps no customer waiting. Empty is not zero: a division by zero stays empty.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Purchasing&#x27;s list bounds the decision: the same slowdown, on a part in stock, asks nothing.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Stay"><button type="button" role="tab" id="stays-source-tab" data-view="source" aria-controls="stays-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="stays-commands-tab" data-view="commands" aria-controls="stays-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="stays-result-tab" data-view="result" aria-controls="stays-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="stays-source" aria-labelledby="stays-source-tab" tabindex="0"><figure class="source"><figcaption>achats-semaines-10-a-16.csv</figcaption><pre class="code">ligne;fournisseur;marque;reference;quantite;commande_le;recu_le
+A-00113;Ondelys Traitement;ASTRAL;TRAIAST006;2;2026-04-06;2026-04-27 10:00
+C-00160;Corvane Hydro;POLARIS;C-10;1;2026-04-06;2026-04-27 11:00
+A-00114;Ondelys Traitement;ASTRAL;TRAUAST302;1;2026-04-07;2026-04-27 10:00
+A-00119;Ondelys Traitement;ASTRAL;TRAUAST302;1;2026-04-09;2026-04-29 10:00
+C-00165;Corvane Hydro;POLARIS;G-52;1;2026-04-09;2026-04-28 08:00
+C-00166;Corvane Hydro;POLARIS;C-55;1;2026-04-09;2026-04-28 08:00
+A-00122;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-04-10;2026-04-27 14:00
+C-00167;Corvane Hydro;POLARIS;C-10;1;2026-04-10;2026-04-27 09:00
+A-00123;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-04-13;2026-05-02 15:00
+A-00124;Ondelys Traitement;ASTRAL;TRAUAST302;1;2026-04-13;2026-05-03 13:00
+C-00170;Corvane Hydro;POLARIS;9-100-3105;1;2026-04-13;2026-04-27 11:00
+C-00171;Corvane Hydro;POLARIS;C-6;1;2026-04-13;2026-05-04 11:00
+A-00125;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-04-14;2026-05-04 11:00
+A-00126;Ondelys Traitement;ASTRAL;TRAIAST006;2;2026-04-14;2026-05-03 10:00
+A-00127;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-04-14;2026-05-02 10:00
+C-00172;Corvane Hydro;POLARIS;C-60;2;2026-04-14;2026-05-04 13:00
+C-00173;Corvane Hydro;POLARIS;6-500-00;2;2026-04-14;2026-04-30 09:00
+C-00174;Corvane Hydro;POLARIS;K-13;1;2026-04-14;2026-04-30 09:00
+A-00128;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-04-15;2026-04-29 09:00</pre><p class="source-more">… 276 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="stays-commands" aria-labelledby="stays-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 16aa9c67-68a4-4905-ac4e-3848c563e909</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: bae284e3-e79d-4357-93d3-4c88fe976ee2</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 689f3d0f-18af-41eb-bec9-f7fa78f137e7</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 3b166813-8fa9-43cf-b7a6-8e7ec587dda1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: a9d650e0-2ea6-4e48-a1c9-5e0dcff60c19</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 287773b4-0d93-498e-96a5-2fdb22fe5f4c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: ed787065-e74b-41ee-92f8-dd602d3914be</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="stays-result" aria-labelledby="stays-result-tab" tabindex="0" hidden><dl class="facts"><dt>Ondelys Traitement, weeks 10 to 16</dt><dd>13.7 · 13.3 · 13.1 · 12.8 · 12.2 · 11.7 · 10.2</dd><dt>Corvane Hydro, every line</dt><dd>up to 12.8 days (2026-05-04) · no line on order</dd><dt>decisions</dt><dd>1, the one of week 9</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 07-inbox.json, 10-list-run.json, 10-run.json, 91-inbox.json, decision-w9-A.json, w1-metric.json, w2-run.json, w3-run.json, w4-run.json, w5-run.json, w6-run.json, w7-run.json, w8-run.json, w9-run.json, w10-run.json, w11-run.json, w12-run.json, w13-run.json, w14-run.json, w15-run.json, w16-run.json, w17-run.json, w18-run.json, w19-run.json, w2-metric.json, w3-metric.json, w4-metric.json, w5-metric.json, w6-metric.json, w7-metric.json, w8-metric.json, w9-metric.json, w10-metric.json, w11-metric.json, w12-metric.json, w13-metric.json, w14-metric.json, w15-metric.json, w16-metric.json, w17-metric.json, w18-metric.json, w19-metric.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-leaves" aria-labelledby="leaves-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="leaves-title">The slow orders leave the window: Ondelys leaves on 22 June, with no decision</h2>
+      <p>The Data tab shows what the exports of 22 June to 6 July bring against the one of 15 June: 110 lines ordered since, and 23 lines open on 15 June, received since.</p><p>Ondelys delivers in a few days again since 1 June.</p><ul class="prose-list"><li>22 June: 6.7 days, 5 of 23 lines past 10 days; it leaves, no decision</li><li>6 July: Ondelys 3.9 days, Valmeric 4.3, Corvane 3.8 on all its lines</li><li>in 19 Mondays: one decision</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>No decision on a descent</strong><p>Leaving rearms: if Ondelys passes 10 days again, it decides again.</p></div></li><li><span class="n">2</span><div><strong>Three weeks behind</strong><p>The window reads four weeks of orders: it shows the return to normal three weeks after it happened.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A seasonal slowdown gives one decision at its entry, and nothing else.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Leave"><button type="button" role="tab" id="leaves-source-tab" data-view="source" aria-controls="leaves-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="leaves-commands-tab" data-view="commands" aria-controls="leaves-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="leaves-result-tab" data-view="result" aria-controls="leaves-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="leaves-source" aria-labelledby="leaves-source-tab" tabindex="0"><figure class="source"><figcaption>achats-semaines-17-a-19.csv</figcaption><pre class="code">ligne;fournisseur;marque;reference;quantite;commande_le;recu_le
+A-00170;Ondelys Traitement;ASTRAL;TRAUAST302;2;2026-05-25;2026-06-15 12:00
+A-00171;Ondelys Traitement;ASTRAL;TRAIAST006;2;2026-05-25;2026-06-15 12:00
+C-00249;Corvane Hydro;POLARIS;6-500-00;1;2026-05-27;2026-06-15 15:00
+A-00174;Ondelys Traitement;ASTRAL;ASTRAL5200;2;2026-05-28;2026-06-15 15:00
+C-00251;Corvane Hydro;POLARIS;C-55;1;2026-05-28;2026-06-18 12:00
+A-00175;Ondelys Traitement;ASTRAL;TRAUAST302;1;2026-05-29;2026-06-15 08:00
+C-00253;Corvane Hydro;POLARIS;C-55;1;2026-05-29;2026-06-18 13:00
+C-00254;Corvane Hydro;POLARIS;C-55;1;2026-05-29;2026-06-19 10:00
+C-00255;Corvane Hydro;POLARIS;6-500-00;1;2026-05-29;2026-06-17 09:00
+B-00325;Valmeric Distribution;HAYWARD;PRX20008;1;2026-06-09;2026-06-15 13:00
+A-00189;Ondelys Traitement;ASTRAL;TRAIAST006;1;2026-06-10;2026-06-15 13:00
+B-00327;Valmeric Distribution;PENTAIR;302310;1;2026-06-10;2026-06-15 15:00
+C-00274;Corvane Hydro;POLARIS;G-52;1;2026-06-10;2026-06-15 15:00
+A-00192;Ondelys Traitement;ASTRAL;ASTRAL5200;1;2026-06-11;2026-06-16 09:00
+C-00276;Corvane Hydro;POLARIS;C-55;1;2026-06-11;2026-06-15 11:00
+A-00193;Ondelys Traitement;ASTRAL;TRAIAST006;2;2026-06-12;2026-06-16 13:00
+A-00194;Ondelys Traitement;ASTRAL;ASTRAL5200;2;2026-06-12;2026-06-15 09:00
+B-00330;Valmeric Distribution;ASTRAL;ASTRAL1274;1;2026-06-12;2026-06-15 13:00
+B-00331;Valmeric Distribution;PENTAIR;R39303500;1;2026-06-12;2026-06-16 11:00</pre><p class="source-more">… 114 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="leaves-commands" aria-labelledby="leaves-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: 527ba0db-ecfe-4d38-b02e-77cd4fcc84a4</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_surcommande_4s_m1211b</span>
+<span class="out">Délais fournisseurs des références sur commande, 4 dernières semaines complètes
+
+FOURNISSEUR            LIGNES  JOURS  AU_DELA  TOUTES  JOURS_TOUTES  SEM4_LIGNES_CURRENT  SEM4_LIGNES_PREVIOUS  SEM4_JOURS_CURRENT  SEM4_JOURS_PREVIOUS  SEM4_AU_DELA_CURRENT  SEM4_AU_DELA_PREVIOUS  SEM4_TOUTES_CURRENT  SEM4_TOUTES_PREVIOUS  SEM4_JOURS_TOUTES_CURRENT  SEM4_JOURS_TOUTES_PREVIOUS  SEM4_DELAI_MOYEN  SEM4_DELAI_MOYEN_TOUT  SEM4_CURRENT_START  SEM4_CURRENT_END  SEM4_PREVIOUS_START  SEM4_PREVIOUS_END  SEM4_DAYS  SEM4_COVERAGE_AS_OF            _DISPUTED
+Corvane Hydro          0       0      0        293     2335          0                    0                     0                   0                    0                     0                      51                   49                    375                        777                                           7.4                    2026-05-25          2026-06-22        2026-04-27           2026-05-25         28         2026-06-22T07:00:00.000+00:00  0
+Ondelys Traitement     132     1104   45       202     1622          23                   19                    153                 332                  5                     19                     33                   30                    218                        529                         6.7               6.6                    2026-05-25          2026-06-22        2026-04-27           2026-05-25         28         2026-06-22T07:00:00.000+00:00  0
+Valmeric Distribution  40      146    0        349     1368          8                    7                     28                  22                   0                     0                      57                   60                    217                        236                         3.5               3.8                    2026-05-25          2026-06-22        2026-04-27           2026-05-25         28         2026-06-22T07:00:00.000+00:00  0
+
+  jours: days
+  jours_toutes: days
+  sem4_jours_current: days
+  sem4_jours_previous: days
+  sem4_jours_toutes_current: days
+  sem4_jours_toutes_previous: days
+  sem4_delai_moyen: days
+  sem4_delai_moyen_tout: days
+  sem4_days: days
+  lignes = count(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours = sum(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  au_dela = count(rows) filter (politique=sur commande and delai&gt;10), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  toutes = count(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours_toutes = sum(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  sem4 = over commande_le, the last 4 complete weeks against the 4 complete weeks before (Europe/Paris)
+  sem4: current [2026-05-25, 2026-06-22), previous [2026-04-27, 2026-05-25), 28 complete days
+  data as of: 2026-02-27T07:00:00Z (oldest source)
+  computed 2026-12-10T23:58:20.028490Z
+  coverage 2026-06-22T07:00:00Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process surcommande-delai-m1211b</span>
+<span class="out">ID     WHEN  PROCESS                   MESSAGE                                                                                                                                                                                                      ENTITY_KEY
+41310  2min  surcommande-delai-m1211b  Ondelys Traitement : 10.7 jours en moyenne de la commande à la réception sur les références sur commande, 4 semaines (15 lignes sur 27 à plus de 10 jours). En garder une en stock jusqu&#x27;à la fin du rush ?  {&quot;fournisseur&quot;:&quot;Ondelys Traitement&quot;}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: c885c90f-dd69-4618-9ab5-30608cb00f03</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-surcommande-achats-m1211b</span>
+<span class="out">run scheduled: d6e849dd-6e3c-49a2-9cdc-e9649e243401</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_surcommande_4s_m1211b</span>
+<span class="out">Délais fournisseurs des références sur commande, 4 dernières semaines complètes
+
+FOURNISSEUR            LIGNES  JOURS  AU_DELA  TOUTES  JOURS_TOUTES  SEM4_LIGNES_CURRENT  SEM4_LIGNES_PREVIOUS  SEM4_JOURS_CURRENT  SEM4_JOURS_PREVIOUS  SEM4_AU_DELA_CURRENT  SEM4_AU_DELA_PREVIOUS  SEM4_TOUTES_CURRENT  SEM4_TOUTES_PREVIOUS  SEM4_JOURS_TOUTES_CURRENT  SEM4_JOURS_TOUTES_PREVIOUS  SEM4_DELAI_MOYEN  SEM4_DELAI_MOYEN_TOUT  SEM4_CURRENT_START  SEM4_CURRENT_END  SEM4_PREVIOUS_START  SEM4_PREVIOUS_END  SEM4_DAYS  SEM4_COVERAGE_AS_OF            _DISPUTED
+Corvane Hydro          0       0      0        319     2437          0                    0                     0                   0                    0                     0                      52                   49                    200                        650                                           3.8                    2026-06-08          2026-07-06        2026-05-11           2026-06-08         28         2026-07-06T07:00:00.000+00:00  0
+Ondelys Traitement     142     1145   45       218     1684          22                   20                    85                  268                  0                     14                     33                   31                    125                        428                         3.9               3.8                    2026-06-08          2026-07-06        2026-05-11           2026-06-08         28         2026-07-06T07:00:00.000+00:00  0
+Valmeric Distribution  46      174    0        379     1478          10                   8                     43                  26                   0                     0                      60                   55                    220                        219                         4.3               3.7                    2026-06-08          2026-07-06        2026-05-11           2026-06-08         28         2026-07-06T07:00:00.000+00:00  0
+
+  jours: days
+  jours_toutes: days
+  sem4_jours_current: days
+  sem4_jours_previous: days
+  sem4_jours_toutes_current: days
+  sem4_jours_toutes_previous: days
+  sem4_delai_moyen: days
+  sem4_delai_moyen_tout: days
+  sem4_days: days
+  lignes = count(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours = sum(delai) filter (politique=sur commande), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  au_dela = count(rows) filter (politique=sur commande and delai&gt;10), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  toutes = count(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  jours_toutes = sum(delai), by fournisseur; delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  delai = days from commande_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  sem4 = over commande_le, the last 4 complete weeks against the 4 complete weeks before (Europe/Paris)
+  sem4: current [2026-06-08, 2026-07-06), previous [2026-05-11, 2026-06-08), 28 complete days
+  data as of: 2026-02-27T07:00:00Z (oldest source)
+  computed 2026-12-10T23:58:55.027850Z
+  coverage 2026-07-06T07:00:00Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process surcommande-delai-m1211b</span>
+<span class="out">ID     WHEN  PROCESS                   MESSAGE                                                                                                                                                                                                      ENTITY_KEY
+41310  3min  surcommande-delai-m1211b  Ondelys Traitement : 10.7 jours en moyenne de la commande à la réception sur les références sur commande, 4 semaines (15 lignes sur 27 à plus de 10 jours). En garder une en stock jusqu&#x27;à la fin du rush ?  {&quot;fournisseur&quot;:&quot;Ondelys Traitement&quot;}</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="leaves-result" aria-labelledby="leaves-result-tab" tabindex="0" hidden><dl class="facts"><dt>purchase lines, week 17</dt><dd>Completed · IN 844 · OUT 844</dd><dt>Ondelys Traitement, week 17</dt><dd>6.7 days on average · 23 lines on order · 5 past 10 days · no decision</dd><dt>Ondelys Traitement, week 19</dt><dd>3.9 days on average · 22 lines on order · 0 past 10 days</dd><dt>Valmeric Distribution, week 19</dt><dd>4.3 days on average · 10 lines on order · 0 past 10 days</dd><dt>Corvane Hydro, week 19</dt><dd>every line: 3.8 days · 52 lines</dd><dt>decisions over 19 weeks</dt><dd>1</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 07-inbox.json, 10-list-run.json, 10-run.json, 91-inbox.json, decision-w9-A.json, w1-metric.json, w2-run.json, w3-run.json, w4-run.json, w5-run.json, w6-run.json, w7-run.json, w8-run.json, w9-run.json, w10-run.json, w11-run.json, w12-run.json, w13-run.json, w14-run.json, w15-run.json, w16-run.json, w17-run.json, w18-run.json, w19-run.json, w2-metric.json, w3-metric.json, w4-metric.json, w5-metric.json, w6-metric.json, w7-metric.json, w8-metric.json, w9-metric.json, w10-metric.json, w11-metric.json, w12-metric.json, w13-metric.json, w14-metric.json, w15-metric.json, w16-metric.json, w17-metric.json, w18-metric.json, w19-metric.json · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>lumnik does not decide the policy. The list is purchasing&#x27;s; lumnik never infers « on order » from the history. Holding a cell in stock stays a person&#x27;s call: the decision asks, it changes nothing.</li><li>lumnik does not know the customer&#x27;s patience. « More than 10 days » is a declared threshold, not a measure of what a customer accepts.</li><li>The average is a floor while lines are open. An open line counts its age, never more: on 27 April the decision reads 10.7 days; once all received, those 27 lines will have averaged 14.0. The decision can come late, never too early.</li><li>The window remembers: four weeks of orders. The decision comes three weeks after the slowdown starts; Ondelys stays above the threshold until 22 June, three weeks after it is fast again.</li><li>lumnik predicts nothing: the page shows the weeks observed; it does not say Ondelys will be slow next April.</li><li>data as of reads the oldest source, purchasing&#x27;s list: 27 February, all season. The coverage the open lines count to is the purchase lines&#x27;: a lookup list holds no series back.</li><li>Replayed on the self-host stack, lumnik main (48cefa1f0), lm built from main. Synthetic suppliers, lines and lead times; real part brands and references.</li></ul></section>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>

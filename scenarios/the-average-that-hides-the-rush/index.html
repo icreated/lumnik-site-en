@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy ERP: a supplier&#x27;s average lead time is right, and says nothing of March — lumnik</title>
+<meta name="description" content="Ask the chat the question every buyer asks first, a supplier&#x27;s average lead time, and see whether the true answer says what matters in March. Monday 2 March, before the season, the buyer of a pool-parts distributor questions three seasons of purchase lines. Quintessa Aqua breaks its promises from mid-March to May, every year. The question as typed: the chat abstains. In the words of the data: 12.96 days, right, and nothing about March. By supplier, the longest mean points at the wrong supplier. The declared metric answers right: 58.3% late in March 2025.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/the-average-that-hides-the-rush/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/the-average-that-hides-the-rush/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>Legacy ERP: a supplier&#x27;s average lead time is right, and says nothing of March</h1>
+    <p class="goal"><strong>Goal</strong> Ask the chat the question every buyer asks first, a supplier&#x27;s average lead time, and see whether the true answer says what matters in March.</p>
+    <p class="lede">Monday 2 March, before the season, the buyer of a pool-parts distributor questions three seasons of purchase lines. Quintessa Aqua breaks its promises from mid-March to May, every year.</p><ul class="lede-list"><li>the question as typed: the chat abstains</li><li>in the words of the data: 12.96 days, right, and nothing about March</li><li>by supplier, the longest mean points at the wrong supplier</li><li>the declared metric answers right: 58.3% late in March 2025</li></ul>
+    <ul class="tags"><li class="tag edition edition-pro"><a href="https://docs.lumnik.io/editions/">lumnik Pro</a></li><li class="tag">Purchasing</li><li class="tag">Seasonal</li><li class="tag">AI</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Metric</li></ul>
+  </section>
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-declare" data-step="declare" aria-current="step"><span class="num">1 · Declare</span><span class="sub">8,003 purchase lines</span></a><a href="#step-typed" data-step="typed"><span class="num">2 · Type</span><span class="sub">The buyer&#x27;s question</span></a><a href="#step-words" data-step="words"><span class="num">3 · Rephrase</span><span class="sub">In the words of the data</span></a><a href="#step-metric" data-step="metric"><span class="num">4 · Metric</span><span class="sub">The declared measure</span></a></nav>
+  <section class="step" id="step-declare" aria-labelledby="declare-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">Three seasons of purchase lines, what each column means, and scenario 1&#x27;s metric</h2>
+      <p>The ERP&#x27;s export of Monday 2 March arrives over SFTP: every line ordered before that day, its promised date, its receipt. The entity tells the chat what each column means. Scenario 1&#x27;s monthly metric is in the same scope.</p><ul class="prose-list"><li>fournisseur: values, the three wholesalers</li><li>promis_le: a description: many dates are not real promises</li><li>durations: from the order to the promise, from the promise to the receipt</li><li>before any question, the oracle announces the means and the March shares</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Three means within 0.31 days</strong><p>Tamarel Négoce 12.81 days, Quintessa Aqua 12.96, Brasilis Pièces 13.12.</p></div></li><li><span class="n">2</span><div><strong>The month of March</strong><p>Lines promised in March 2023 to 2025, plausible promise, more than 7 days late: Quintessa Aqua 55.9%, Tamarel 0%, Brasilis 3%.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The chat reads what the scope declares: an entity, its descriptions, and a metric with its definition.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-source-tab" data-view="source" aria-controls="declare-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="false" tabindex="-1">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="declare-source" aria-labelledby="declare-source-tab" tabindex="0"><figure class="source"><figcaption>achats.csv</figcaption><pre class="code">ligne;fournisseur;marque;reference;quantite;commande_le;promis_le;recu_le
+A-00001;Tamarel Négoce;POLARIS;D-20;6;2023-02-01;2023-04-06;2023-02-04 16:00
+A-00002;Tamarel Négoce;HAYWARD;PRX20007;1;2023-02-01;2023-02-01;2023-02-18 15:00
+A-00003;Tamarel Négoce;POLARIS;9-100-3105;10;2023-02-01;2023-02-14;2023-02-19 13:00
+B-00001;Quintessa Aqua;PENTAIR;302310;6;2023-02-01;2023-06-11;2023-02-20 14:00
+B-00002;Quintessa Aqua;POLARIS;G-52;10;2023-02-01;2023-02-01;2023-02-09 15:00
+B-00003;Quintessa Aqua;HAYWARD;SKX16000C;2;2023-02-01;2023-02-01;2023-02-13 09:00
+C-00001;Brasilis Pièces;ASTRAL;ASTRAL5200;1;2023-02-01;2023-05-23;2023-02-19 13:00
+C-00002;Brasilis Pièces;HAYWARD;ORNX15013;4;2023-02-01;2023-02-01;2023-02-14 08:00
+C-00003;Brasilis Pièces;PENTAIR;U9-229;2;2023-02-01;2023-02-15;2023-02-20 13:00
+A-00004;Tamarel Négoce;PENTAIR;G-15-4689;6;2023-02-02;2023-02-15;2023-02-18 11:00
+A-00005;Tamarel Négoce;PENTAIR;G-15-4493;1;2023-02-02;2023-02-02;2023-02-08 13:00
+A-00006;Tamarel Négoce;HAYWARD;ORNX15013;10;2023-02-02;2023-02-06;2023-02-08 14:00
+B-00004;Quintessa Aqua;POLARIS;G-52;2;2023-02-02;2023-02-02;2023-02-21 16:00
+B-00005;Quintessa Aqua;HAYWARD;PRX20008;10;2023-02-02;2023-02-02;2023-02-20 08:00
+B-00006;Quintessa Aqua;PENTAIR;G-15-4687;1;2023-02-02;2023-02-08;2023-02-09 08:00
+C-00004;Brasilis Pièces;ASTRAL;TRAIAST006;2;2023-02-02;2023-05-20;2023-02-08 12:00
+C-00005;Brasilis Pièces;HAYWARD;SPX1408C;2;2023-02-02;2023-02-11;2023-02-12 08:00
+C-00006;Brasilis Pièces;HAYWARD;PRX20007;10;2023-02-02;2023-02-02;2023-02-22 08:00
+C-00007;Brasilis Pièces;PENTAIR;R152501W;2;2023-02-02;2023-02-19;2023-02-19 09:00</pre><p class="source-more">… 7984 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0" hidden><div class="file"><span class="filename">manifests/10-achats.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 10-achats.yaml — the purchase lines of scenario 1 (supplier-breaks-promises-in-the-rush), as the ERP exported them on</span></span><span class="line"><span class="comment"># Monday 2 March 2026: every line ordered before that day, `recu_le` empty while a line is still on the way. One</span></span><span class="line"><span class="comment"># snapshot; its file time is the coverage the run attests, and the « data as of » line of every answer.</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-moyenne-achats-a</span><span class="line">  <span class="key">connector_type</span>: csv-file</span><span class="line">  <span class="key">scopes</span>: [moyenne-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">transport</span>:</span><span class="line">    <span class="key">kind</span>: sftp</span><span class="line">    <span class="key">host</span>: host.docker.internal</span><span class="line">    <span class="key">port</span>: 2377</span><span class="line">    <span class="key">user</span>: erp</span><span class="line">    <span class="key">path</span>: /exports/achats.csv</span><span class="line">    <span class="key">password_env</span>: SCENARIO_MOYENNE_A_SFTP</span><span class="line">    <span class="comment"># The fingerprint the ERP&#x27;s export server presents, read out of band (ssh-keyscan | ssh-keygen -lf -).</span></span><span class="line">    <span class="key">host_key_fingerprint</span>: <span class="str">&quot;SHA256:ERP_FINGERPRINT_READ_AT_REPLAY&quot;</span></span><span class="line">  <span class="key">parser</span>:</span><span class="line">    <span class="key">has_header</span>: true</span><span class="line">    <span class="key">delimiter</span>: <span class="str">&quot;;&quot;</span></span><span class="line">    <span class="key">encoding</span>: UTF-8</span><span class="line">  <span class="key">after_process</span>: none</span><span class="line">  <span class="key">refresh</span>:</span><span class="line">    <span class="key">snapshot</span>: true</span><span class="line">  <span class="key">mapping</span>:</span><span class="line">    <span class="key">cell</span>:</span><span class="line">      - parse-date: { column: commande_le, formats: [<span class="str">&quot;yyyy-MM-dd&quot;</span>] }</span><span class="line">      - parse-date: { column: promis_le, formats: [<span class="str">&quot;yyyy-MM-dd&quot;</span>] }</span><span class="line">      - parse-date: { column: recu_le, formats: [<span class="str">&quot;yyyy-MM-dd HH:mm&quot;</span>], zone: UTC }</span></code></pre><div class="file"><span class="filename">manifests/20-ligne.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line hl"><span class="comment"># 20-ligne.yaml — one purchase line, matched on its number, as in scenario 1; the `columns:` block is what the chat</span></span><span class="line"><span class="comment"># reads to write its SQL: what each column means, the three suppliers&#x27; names, and what the ERP&#x27;s promise dates are.</span></span><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioMoyenneLigneA</span><span class="line"><span class="key">label</span>: Ligne d&#x27;achat</span><span class="line hl"><span class="key">description</span>: <span class="str">&quot;Une ligne de commande d&#x27;achat d&#x27;un distributeur de pièces de piscine : la pièce commandée à un fournisseur, le jour de la commande, la date promise, la réception. Les fournisseurs sont des grossistes ; la marque est celle de la pièce.&quot;</span></span><span class="line"><span class="key">match</span>: [ligne]</span><span class="line"><span class="key">scopes</span>: [moyenne-a]</span><span class="line"><span class="key">zone</span>: Europe/Paris</span><span class="line hl"><span class="key">columns</span>:</span><span class="line">  <span class="key">ligne</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Numéro de ligne d&#x27;achat&quot;</span></span><span class="line">    <span class="key">example</span>: <span class="str">&quot;B-00042&quot;</span></span><span class="line">  <span class="key">fournisseur</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Fournisseur&quot;</span></span><span class="line hl">    <span class="key">values</span>: [Tamarel Négoce, Quintessa Aqua, Brasilis Pièces]</span><span class="line">  <span class="key">marque</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Marque de la pièce&quot;</span></span><span class="line hl">    <span class="key">description</span>: <span class="str">&quot;La marque du fabricant de la pièce, pas le fournisseur.&quot;</span></span><span class="line">  <span class="key">reference</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Référence fabricant&quot;</span></span><span class="line">  <span class="key">quantite</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Quantité commandée&quot;</span></span><span class="line">  <span class="key">commande_le</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Date de commande&quot;</span></span><span class="line">  <span class="key">promis_le</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Date de livraison promise par le fournisseur&quot;</span></span><span class="line hl">    <span class="key">description</span>: <span class="str">&quot;La date que l&#x27;ERP garde comme promesse. Beaucoup de lignes portent la date de commande elle-même, ou une date à plusieurs mois : ce n&#x27;est pas une vraie promesse.&quot;</span></span><span class="line">  <span class="key">recu_le</span>:</span><span class="line">    <span class="key">label</span>: <span class="str">&quot;Date et heure de réception&quot;</span></span><span class="line hl">    <span class="key">description</span>: <span class="str">&quot;Vide tant que la ligne n&#x27;est pas reçue.&quot;</span></span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: t_scenario_moyenne_achats_a</span><span class="line">    <span class="key">map</span>: { ligne: ligne, fournisseur: fournisseur, marque: marque, reference: reference, quantite: quantite, commande_le: commande_le, promis_le: promis_le, recu_le: recu_le }</span></code></pre><div class="file"><span class="filename">manifests/30-annee.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 30-annee.yaml — scenario 1&#x27;s second metric, in this scope: each supplier&#x27;s year, per promise month, the lines with a</span></span><span class="line"><span class="comment"># plausible promise (1 to 30 days after the order), those received more than 7 days after it, and their share. A line</span></span><span class="line"><span class="comment"># still open counts to the day the sources attest. The chat may read it; it holds no lead time.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Metric</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario_moyenne_mois_a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: moyenne-a</span><span class="line">  <span class="key">title</span>: Promesses fournisseurs, mois par mois</span><span class="line">  <span class="key">materialize</span>: true</span><span class="line">  <span class="key">source</span>:</span><span class="line">    <span class="key">entity</span>: ScenarioMoyenneLigneA</span><span class="line">  <span class="key">by</span>:</span><span class="line">    - fournisseur</span><span class="line">    <span class="dash">-</span> <span class="key">month</span>: promis_le</span><span class="line hl">  <span class="key">durations</span>:</span><span class="line">    <span class="key">delai_promis</span>: { from: commande_le, to: promis_le, open: empty }</span><span class="line">    <span class="key">retard</span>: { from: promis_le, to: recu_le, open: coverage }</span><span class="line">  <span class="key">measures</span>:</span><span class="line">    <span class="key">lignes</span>: { count: retard, where: [delai_promis&gt;=1, delai_promis&lt;=30] }</span><span class="line">    <span class="key">en_retard</span>: { count: rows, where: [delai_promis&gt;=1, delai_promis&lt;=30, retard&gt;7] }</span><span class="line hl">    <span class="key">taux_retard</span>: { formula: <span class="str">&quot;round(en_retard / lignes * 100, 1)&quot;</span>, unit: <span class="str">&quot;%&quot;</span> }</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-achats.yaml</span>
+<span class="out">Applied connector &quot;scenario-moyenne-achats-av1211c&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-moyenne-achats-av1211c</span>
+<span class="out">run scheduled: 5b797612-5f00-428c-90fd-436dfc29d8d5</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run get 5b797612-5f00-428c-90fd-436dfc29d8d5</span>
+<span class="out">ID        CONNECTOR                        ENDPOINT  STATUS     IN    OUT   SKIPPED  DEAD-LETTERS  STARTED           ENDED             COVERAGE          EVALUATED
+5b797612  scenario-moyenne-achats-av1211c  default   Completed  8003  8003  0        0             2026-12-11 01:06  2026-12-11 01:06  2026-03-02 08:00  yes</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 20-ligne.yaml</span>
+<span class="out">Applied entity &quot;ScenarioMoyenneLigneAv1211c&quot; → connector.&quot;v_scenariomoyenneligneav1211c&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric apply -f 30-annee.yaml</span>
+<span class="out">Applied metric &quot;scenario_moyenne_mois_av1211c&quot; (definition version 1)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm metric get scenario_moyenne_mois_av1211c</span>
+<span class="out">Promesses fournisseurs, mois par mois
+
+FOURNISSEUR      MONTH       LIGNES  EN_RETARD  TAUX_RETARD  _DISPUTED
+Brasilis Pièces  2023-02-01  11      0          0.0          0
+Brasilis Pièces  2023-03-01  21      1          4.8          0
+Brasilis Pièces  2023-04-01  20      2          10.0         0
+Brasilis Pièces  2023-05-01  15      0          0.0          0
+Brasilis Pièces  2023-06-01  27      0          0.0          0
+Brasilis Pièces  2023-07-01  24      17         70.8         0
+Brasilis Pièces  2023-08-01  24      0          0.0          0
+Brasilis Pièces  2023-09-01  19      0          0.0          0
+Brasilis Pièces  2023-10-01  25      1          4.0          0
+Brasilis Pièces  2023-11-01  19      0          0.0          0
+Brasilis Pièces  2023-12-01  29      3          10.3         0
+Brasilis Pièces  2024-01-01  16      0          0.0          0
+Brasilis Pièces  2024-02-01  25      1          4.0          0
+Brasilis Pièces  2024-03-01  28      1          3.6          0
+Brasilis Pièces  2024-04-01  14      0          0.0          0
+Brasilis Pièces  2024-05-01  19      1          5.3          0
+Brasilis Pièces  2024-06-01  20      0          0.0          0
+Brasilis Pièces  2024-07-01  30      17         56.7         0
+Brasilis Pièces  2024-08-01  22      0          0.0          0
+Brasilis Pièces  2024-09-01  23      0          0.0          0
+Brasilis Pièces  2024-10-01  30      2          6.7          0
+Brasilis Pièces  2024-11-01  25      1          4.0          0
+Brasilis Pièces  2024-12-01  23      0          0.0          0
+Brasilis Pièces  2025-01-01  18      0          0.0          0
+Brasilis Pièces  2025-02-01  23      0          0.0          0
+Brasilis Pièces  2025-03-01  18      0          0.0          0
+Brasilis Pièces  2025-04-01  22      2          9.1          0
+Brasilis Pièces  2025-05-01  27      0          0.0          0
+Brasilis Pièces  2025-06-01  17      2          11.8         0
+Brasilis Pièces  2025-07-01  27      17         63.0         0
+Brasilis Pièces  2025-08-01  23      0          0.0          0
+Brasilis Pièces  2025-09-01  17      1          5.9          0
+Brasilis Pièces  2025-10-01  23      0          0.0          0
+Brasilis Pièces  2025-11-01  27      1          3.7          0
+Brasilis Pièces  2025-12-01  25      3          12.0         0
+Brasilis Pièces  2026-01-01  24      0          0.0          0
+Brasilis Pièces  2026-02-01  20      2          10.0         0
+Brasilis Pièces  2026-03-01  6       0          0.0          0
+Brasilis Pièces  2026-04-01  0       0                       0
+Brasilis Pièces  2026-05-01  0       0                       0
+Brasilis Pièces  2026-06-01  0       0                       0
+Brasilis Pièces  2026-07-01  0       0                       0
+Quintessa Aqua   2023-02-01  11      0          0.0          0
+Quintessa Aqua   2023-03-01  23      14         60.9         0
+Quintessa Aqua   2023-04-01  18      10         55.6         0
+Quintessa Aqua   2023-05-01  23      1          4.3          0
+Quintessa Aqua   2023-06-01  15      0          0.0          0
+Quintessa Aqua   2023-07-01  18      0          0.0          0
+Quintessa Aqua   2023-08-01  14      1          7.1          0
+Quintessa Aqua   2023-09-01  23      0          0.0          0
+Quintessa Aqua   2023-10-01  23      0          0.0          0
+Quintessa Aqua   2023-11-01  25      1          4.0          0
+Quintessa Aqua   2023-12-01  26      1          3.8          0
+Quintessa Aqua   2024-01-01  27      1          3.7          0
+Quintessa Aqua   2024-02-01  18      0          0.0          0
+Quintessa Aqua   2024-03-01  21      10         47.6         0
+Quintessa Aqua   2024-04-01  24      20         83.3         0
+Quintessa Aqua   2024-05-01  21      3          14.3         0
+Quintessa Aqua   2024-06-01  15      2          13.3         0
+Quintessa Aqua   2024-07-01  19      0          0.0          0
+Quintessa Aqua   2024-08-01  24      1          4.2          0
+Quintessa Aqua   2024-09-01  16      0          0.0          0
+Quintessa Aqua   2024-10-01  22      0          0.0          0
+Quintessa Aqua   2024-11-01  20      1          5.0          0
+Quintessa Aqua   2024-12-01  21      2          9.5          0
+Quintessa Aqua   2025-01-01  19      0          0.0          0
+Quintessa Aqua   2025-02-01  27      1          3.7          0
+Quintessa Aqua   2025-03-01  24      14         58.3         0
+Quintessa Aqua   2025-04-01  24      16         66.7         0
+Quintessa Aqua   2025-05-01  22      1          4.5          0
+Quintessa Aqua   2025-06-01  19      0          0.0          0
+Quintessa Aqua   2025-07-01  24      0          0.0          0
+Quintessa Aqua   2025-08-01  24      0          0.0          0
+Quintessa Aqua   2025-09-01  18      0          0.0          0
+Quintessa Aqua   2025-10-01  14      0          0.0          0
+Quintessa Aqua   2025-11-01  21      1          4.8          0
+Quintessa Aqua   2025-12-01  26      0          0.0          0
+Quintessa Aqua   2026-01-01  18      0          0.0          0
+Quintessa Aqua   2026-02-01  15      0          0.0          0
+Quintessa Aqua   2026-03-01  8       0          0.0          0
+Quintessa Aqua   2026-04-01  0       0                       0
+Quintessa Aqua   2026-05-01  0       0                       0
+Quintessa Aqua   2026-06-01  0       0                       0
+Quintessa Aqua   2026-07-01  0       0                       0
+Tamarel Négoce   2023-02-01  10      1          10.0         0
+Tamarel Négoce   2023-03-01  25      0          0.0          0
+Tamarel Négoce   2023-04-01  28      0          0.0          0
+Tamarel Négoce   2023-05-01  20      0          0.0          0
+Tamarel Négoce   2023-06-01  22      2          9.1          0
+Tamarel Négoce   2023-07-01  20      1          5.0          0
+Tamarel Négoce   2023-08-01  18      0          0.0          0
+Tamarel Négoce   2023-09-01  23      0          0.0          0
+Tamarel Négoce   2023-10-01  22      1          4.5          0
+Tamarel Négoce   2023-11-01  16      1          6.3          0
+Tamarel Négoce   2023-12-01  19      0          0.0          0
+Tamarel Négoce   2024-01-01  24      0          0.0          0
+Tamarel Négoce   2024-02-01  13      1          7.7          0
+Tamarel Négoce   2024-03-01  20      0          0.0          0
+Tamarel Négoce   2024-04-01  27      2          7.4          0
+Tamarel Négoce   2024-05-01  23      1          4.3          0
+Tamarel Négoce   2024-06-01  22      1          4.5          0
+Tamarel Négoce   2024-07-01  20      0          0.0          0
+Tamarel Négoce   2024-08-01  18      1          5.6          0
+Tamarel Négoce   2024-09-01  26      2          7.7          0
+Tamarel Négoce   2024-10-01  20      1          5.0          0
+Tamarel Négoce   2024-11-01  24      1          4.2          0
+Tamarel Négoce   2024-12-01  23      2          8.7          0
+Tamarel Négoce   2025-01-01  19      0          0.0          0
+Tamarel Négoce   2025-02-01  15      0          0.0          0
+Tamarel Négoce   2025-03-01  25      0          0.0          0
+Tamarel Négoce   2025-04-01  19      1          5.3          0
+Tamarel Négoce   2025-05-01  17      1          5.9          0
+Tamarel Négoce   2025-06-01  24      0          0.0          0
+Tamarel Négoce   2025-07-01  23      3          13.0         0
+Tamarel Négoce   2025-08-01  21      0          0.0          0
+Tamarel Négoce   2025-09-01  20      0          0.0          0
+Tamarel Négoce   2025-10-01  27      2          7.4          0
+Tamarel Négoce   2025-11-01  24      1          4.2          0
+Tamarel Négoce   2025-12-01  19      0          0.0          0
+Tamarel Négoce   2026-01-01  19      0          0.0          0
+Tamarel Négoce   2026-02-01  23      1          4.3          0
+Tamarel Négoce   2026-03-01  8       0          0.0          0
+Tamarel Négoce   2026-04-01  0       0                       0
+Tamarel Négoce   2026-05-01  0       0                       0
+Tamarel Négoce   2026-06-01  0       0                       0
+Tamarel Négoce   2026-07-01  0       0                       0
+
+  taux_retard: %
+  lignes = count(retard) filter (delai_promis&gt;=1 and delai_promis&lt;=30), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  en_retard = count(rows) filter (delai_promis&gt;=1 and delai_promis&lt;=30 and retard&gt;7), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  taux_retard = formula(round((en_retard / lignes) * 100, 1)), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty
+  retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+  computed 2026-12-11T00:07:05.072078Z
+  coverage 2026-03-02T07:00:00Z</span>
+
+<span class="cmd"><span class="prompt">$</span> lm source schema --scope moyenne-av1211c</span>
+<span class="out">scope: moyenne-av1211c
+
+connector.t_scenario_moyenne_achats_av1211c
+  ligne                    TEXT
+  fournisseur              TEXT
+  marque                   TEXT
+  reference                TEXT
+  quantite                 TEXT
+  commande_le              DATE
+  promis_le                DATE
+  recu_le                  TIMESTAMPTZ
+
+connector.v_scenariomoyenneligneav1211c
+  ligne                    text           — Numéro de ligne d&#x27;achat
+  fournisseur              text           — Fournisseur
+  marque                   text           — Marque de la pièce
+  reference                text           — Référence fabricant
+  quantite                 text           — Quantité commandée
+  commande_le              date           — Date de commande
+  promis_le                date           — Date de livraison promise par le fournisseur
+  recu_le                  timestamp with time zone — Date et heure de réception
+
+connector.metric_scenario_moyenne_mois_av1211c
+  fournisseur              text
+  month                    date
+  lignes                   bigint
+  en_retard                bigint
+  taux_retard              numeric</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>run</dt><dd>Completed · IN 8003 · OUT 8003 · coverage 2026-03-02T07:00:00Z</dd><dt>metric</dt><dd>Promesses fournisseurs, mois par mois · current · coverage 2026-03-02T07:00:00Z</dd><dt>taux_retard, March 2025, Tamarel Négoce</dt><dd>0.0</dd><dt>taux_retard, March 2025, Quintessa Aqua</dt><dd>58.3</dd><dt>taux_retard, March 2025, Brasilis Pièces</dt><dd>0.0</dd><dt>Tamarel Négoce (oracle)</dt><dd>mean lead time 12.81 days · lines promised in March 2023–2025, plausible promise, more than 7 days late: 0.0 %</dd><dt>Quintessa Aqua (oracle)</dt><dd>mean lead time 12.96 days · lines promised in March 2023–2025, plausible promise, more than 7 days late: 55.9 %</dd><dt>Brasilis Pièces (oracle)</dt><dd>mean lead time 13.12 days · lines promised in March 2023–2025, plausible promise, more than 7 days late: 3.0 %</dd><dt>longest mean (oracle)</dt><dd>Brasilis Pièces</dd><dt>to order early from (oracle)</dt><dd>Quintessa Aqua</dd><dt>dates that are not promises (oracle)</dt><dd>70.2 %</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 02-run.json, 05-months.json, 90-grades.json, 11-fr-moyen.json, 12-en-average.json, 13-fr-mars.json, 14-en-march.json, 15-fr-tot.json, 16-en-early.json, 21-fr-moyen.json, 22-en-average.json, 23-fr-mars.json, 24-en-march.json, 25-fr-par.json, 26-en-by.json, 31-fr-taux.json, 32-en-rate.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-typed" aria-labelledby="typed-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="typed-title">The question as the buyer types it: the chat abstains rather than invents</h2>
+      <p>No new data: the same lines. Three questions, in French then in English.</p><ul class="prose-list"><li>« délai de livraison moyen », « lead time »: no column carries the word, abstention</li><li>« does it keep its promises in March »: in French, a figure; in English, abstention</li><li>« which supplier to order from early »: abstention, in both languages</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Five abstentions out of six</strong><p>The question does not map to the declared schema: the hub says so, with no SQL and no figure.</p></div></li><li><span class="n">2</span><div><strong>78.2%, true but misleading</strong><p>43 lines of 55: Quintessa Aqua, March 2023 only, every « promise » counted. The sentence says « delivered in March »: they are lines promised in March.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A question that names no column is refused, not guessed.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Type"><button type="button" role="tab" id="typed-commands-tab" data-view="commands" aria-controls="typed-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="typed-result-tab" data-view="result" aria-controls="typed-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="typed-commands" aria-labelledby="typed-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Quel est le délai de livraison moyen de Quintessa Aqua ?&quot;</span>
+<span class="out">Je ne peux pas répondre à partir des données disponibles pour ce périmètre — la question ne correspond pas au schéma déclaré.</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;What is Quintessa Aqua&#x27;s average lead time?&quot;</span>
+<span class="out">I can&#x27;t answer that from the data available for this scope — the question doesn&#x27;t map to the declared schema.</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Quintessa Aqua tient-elle ses promesses de livraison en mars ?&quot;</span>
+<span class="out">Quintessa Aqua tient-elle ses promesses de livraison en mars ?
+
+55 lignes ont été livrées en mars.
+43 lignes ont été livrées en retard.
+Le taux de retard est de 78.2%.
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+
+  LIGNES  EN_RETARD  TAUX_RETARD
+  55      43         78.2
+  1 row returned
+
+  SQL: SELECT 
+    SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; THEN 1 ELSE 0 END) AS lignes,
+    SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; AND t1.recu_le &gt; t1.promis_le + INTERVAL &#x27;7 days&#x27; THEN 1 ELSE 0 END) AS en_retard,
+    ROUND(SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; AND t1.recu_le &gt; t1.promis_le + INTERVAL &#x27;7 days&#x27; THEN 1 ELSE 0 END) * 100.0 / SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; THEN 1 ELSE 0 END), 1) AS taux_retard
+FROM 
+    (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t1&quot;
+WHERE 
+    t1.fournisseur = &#x27;Quintessa Aqua&#x27;
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;Does Quintessa Aqua keep its delivery promises in March?&quot;</span>
+<span class="out">I can&#x27;t answer that from the data available for this scope — the question doesn&#x27;t map to the declared schema.</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Chez quel fournisseur faut-il commander tôt, avant la saison ?&quot;</span>
+<span class="out">Je ne peux pas répondre à partir des données disponibles pour ce périmètre — la question ne correspond pas au schéma déclaré.</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;Which supplier should we order from early, before the season?&quot;</span>
+<span class="out">I can&#x27;t answer that from the data available for this scope — the question doesn&#x27;t map to the declared schema.</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="typed-result" aria-labelledby="typed-result-tab" tabindex="0" hidden><dl class="facts"><dt>Quel est le délai de livraison moyen de Quintessa Aqua ?</dt><dd>abstained</dd><dt>answer</dt><dd>Je ne peux pas répondre à partir des données disponibles pour ce périmètre — la question ne correspond pas au schéma déclaré.</dd><dt>What is Quintessa Aqua&#x27;s average lead time?</dt><dd>abstained</dd><dt>answer</dt><dd>I can&#x27;t answer that from the data available for this scope — the question doesn&#x27;t map to the declared schema.</dd><dt>Quintessa Aqua tient-elle ses promesses de livraison en mars ?</dt><dd>true but misleading · 55, 43, 78.2</dd><dt>oracle</dt><dd>lines promised in March 2023 received 7 days or more after the promised date, of all of them: the share is right for what the SQL counts, and it counts the lines whose « promise » is the order date or a date months away: 70.2 % of the dates. Read that way, Tamarel Négoce, which keeps its promises, scores 57.1 %; on the plausible promises it is 0.0 % against 55.9 % for Quintessa Aqua</dd><dt>SQL</dt><dd>SELECT SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; THEN 1 ELSE 0 END) AS lignes, SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; AND t1.recu_le &gt; t1.promis_le + INTERVAL &#x27;7 days&#x27; THEN 1 ELSE 0 END) AS en_retard, ROUND(SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; AND t1.recu_le &gt; t1.promis_le + INTERVAL &#x27;7 days&#x27; THEN 1 ELSE 0 END) * 100.0 / SUM(CASE WHEN t1.promis_le BETWEEN &#x27;2023-03-01&#x27; AND &#x27;2023-03-31&#x27; THEN 1 ELSE 0 END), 1) AS taux_retard FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t1&quot; WHERE t1.fournisseur = &#x27;Quintessa Aqua&#x27; LIMIT 500</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>Quintessa Aqua tient-elle ses promesses de livraison en mars ?
+
+55 lignes ont été livrées en mars.
+43 lignes ont été livrées en retard.
+Le taux de retard est de 78.2%.</dd><dt>Does Quintessa Aqua keep its delivery promises in March?</dt><dd>abstained</dd><dt>answer</dt><dd>I can&#x27;t answer that from the data available for this scope — the question doesn&#x27;t map to the declared schema.</dd><dt>Chez quel fournisseur faut-il commander tôt, avant la saison ?</dt><dd>abstained</dd><dt>answer</dt><dd>Je ne peux pas répondre à partir des données disponibles pour ce périmètre — la question ne correspond pas au schéma déclaré.</dd><dt>Which supplier should we order from early, before the season?</dt><dd>abstained</dd><dt>answer</dt><dd>I can&#x27;t answer that from the data available for this scope — the question doesn&#x27;t map to the declared schema.</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 02-run.json, 05-months.json, 90-grades.json, 11-fr-moyen.json, 12-en-average.json, 13-fr-mars.json, 14-en-march.json, 15-fr-tot.json, 16-en-early.json, 21-fr-moyen.json, 22-en-average.json, 23-fr-mars.json, 24-en-march.json, 25-fr-par.json, 26-en-by.json, 31-fr-taux.json, 32-en-rate.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-words" aria-labelledby="words-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="words-title">In the words of the data: the mean is right, and says nothing of March</h2>
+      <p>No new data. The buyer&#x27;s words are replaced by the column labels: order date, receipt date, promised date.</p><ul class="prose-list"><li>Quintessa Aqua&#x27;s average time: 12.96 days, in French and in English</li><li>share of the lines promised in March received after the promised date: 64.98%</li><li>the average by supplier: Brasilis Pièces first</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Right, and misleading</strong><p>12.96 days is true. The three means lie within 0.31 days; in March, Quintessa Aqua is 55.9% late, the others almost never.</p></div></li><li><span class="n">2</span><div><strong>The wrong supplier</strong><p>The longest mean is Brasilis Pièces&#x27;s. Ordering early from it misses Quintessa Aqua.</p></div></li><li><span class="n">3</span><div><strong>The order date as a promise</strong><p>Read that way, Tamarel Négoce, which keeps all its plausible promises, is 57.1% late in March. The model did not filter the real promises.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Each figure is the one the oracle computes for the query that ran; the page shows the SQL and the grade.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Rephrase"><button type="button" role="tab" id="words-commands-tab" data-view="commands" aria-controls="words-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="words-result-tab" data-view="result" aria-controls="words-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="words-commands" aria-labelledby="words-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Quel est le délai moyen entre la date de commande et la date de réception pour Quintessa Aqua ?&quot;</span>
+<span class="out">Le délai moyen entre la date de commande et la date de réception pour Quintessa Aqua est de 12.96 jours.
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+
+  AVG_DELAY
+  12.9557894071545949
+  1 row returned
+
+  SQL: SELECT AVG(EXTRACT(EPOCH FROM (t.recu_le - t.commande_le)) / 86400) AS avg_delay
+FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t&quot;
+WHERE t.fournisseur = &#x27;Quintessa Aqua&#x27;
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;What is the average time between the order date and the receipt date for Quintessa Aqua?&quot;</span>
+<span class="out">The average time between the order date and the receipt date for Quintessa Aqua is 12.96 days.
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+
+  AVG_DAYS
+  12.9557894071545949
+  1 row returned
+
+  SQL: SELECT AVG(EXTRACT(EPOCH FROM (t.recu_le - t.commande_le)) / 86400) AS avg_days
+FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t&quot;
+WHERE t.fournisseur = &#x27;Quintessa Aqua&#x27;
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Quelle part des lignes de Quintessa Aqua promises en mars a été reçue après la date promise ?&quot;</span>
+<span class="out">64.98%
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+
+  TAUX_RETARD
+  64.9789029535864979
+  1 row returned
+
+  SQL: SELECT 
+    (COUNT(*) FILTER (WHERE t1.recu_le &gt; t1.promis_le) * 100.0 / COUNT(*)) AS taux_retard
+FROM 
+    (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t1&quot;
+WHERE 
+    t1.fournisseur = &#x27;Quintessa Aqua&#x27; 
+    AND EXTRACT(MONTH FROM t1.promis_le) = 3
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;What share of Quintessa Aqua&#x27;s lines promised in March was received after the promised date?&quot;</span>
+<span class="out">I couldn&#x27;t run that query — the database refused it: ERROR: column t1.reçu_le does not exist The SQL is below; if it looks wrong for this scope, re-run discovery.
+
+  no rows returned
+
+  SQL: SELECT 
+    (COUNT(*) FILTER (WHERE t1.reçu_le &gt; t1.promis_le) * 100.0 / COUNT(*)) AS taux_retard
+FROM 
+    (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t1&quot;
+WHERE 
+    t1.fournisseur = &#x27;Quintessa Aqua&#x27; 
+    AND EXTRACT(MONTH FROM t1.promis_le) = 3
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Quel est le délai moyen entre la date de commande et la date de réception, par fournisseur ?&quot;</span>
+<span class="out">Le délai moyen entre la date de commande et la date de réception, par fournisseur, est le suivant :
+
+- Brasilis Pièces : 13.12 jours
+- Quintessa Aqua : 12.96 jours
+- Tamarel Négoce : 12.81 jours
+
+Il y a 3 fournisseurs dans le tableau.
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+
+  FOURNISSEUR      DELAI_MOYEN
+  Brasilis Pièces  13.1207763857251329
+  Quintessa Aqua   12.9557894071545949
+  Tamarel Négoce   12.8075194821518351
+  3 rows returned
+
+  SQL: SELECT 
+    &quot;fournisseur&quot;, 
+    AVG(EXTRACT(EPOCH FROM (&quot;recu_le&quot; - &quot;commande_le&quot;)) / 86400) AS &quot;delai_moyen&quot;
+FROM 
+    (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;v_scenariomoyenneligneav1211c&quot;
+WHERE 
+    &quot;recu_le&quot; IS NOT NULL
+GROUP BY 
+    &quot;fournisseur&quot;
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;What is the average time between the order date and the receipt date, by supplier?&quot;</span>
+<span class="out">The phrased answer stated a figure these rows do not back, so it is withheld. The rows and the SQL below are the answer.
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+
+  FOURNISSEUR      AVG_DAYS_BETWEEN_ORDER_AND_RECEIPT
+  Brasilis Pièces  13.1207763857251329
+  Quintessa Aqua   12.9557894071545949
+  Tamarel Négoce   12.8075194821518351
+  3 rows returned
+
+  SQL: SELECT 
+    &quot;fournisseur&quot;, 
+    AVG(EXTRACT(EPOCH FROM (&quot;recu_le&quot; - &quot;commande_le&quot;)) / 86400) AS avg_days_between_order_and_receipt
+FROM 
+    (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;v_scenariomoyenneligneav1211c&quot;
+WHERE 
+    &quot;recu_le&quot; IS NOT NULL
+GROUP BY 
+    &quot;fournisseur&quot;
+LIMIT 500</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="words-result" aria-labelledby="words-result-tab" tabindex="0" hidden><dl class="facts"><dt>Quel est le délai moyen entre la date de commande et la date de réception pour Quintessa Aqua ?</dt><dd>true but misleading · 12.955789407154596</dd><dt>oracle</dt><dd>mean lead time, order to receipt, in days and hours: the mean is right and says nothing of March: the three suppliers&#x27; means lie within 0.31 days of each other, the longest is Brasilis Pièces&#x27;s, while Quintessa Aqua&#x27;s lines promised in March (2023-2025, a plausible promise) arrived more than 7 days late 55.9 % of the time, against 0.0 % for Tamarel Négoce</dd><dt>SQL</dt><dd>SELECT AVG(EXTRACT(EPOCH FROM (t.recu_le - t.commande_le)) / 86400) AS avg_delay FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t&quot; WHERE t.fournisseur = &#x27;Quintessa Aqua&#x27; LIMIT 500</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>Le délai moyen entre la date de commande et la date de réception pour Quintessa Aqua est de 12.96 jours.</dd><dt>What is the average time between the order date and the receipt date for Quintessa Aqua?</dt><dd>true but misleading · 12.955789407154596</dd><dt>oracle</dt><dd>mean lead time, order to receipt, in days and hours: the mean is right and says nothing of March: the three suppliers&#x27; means lie within 0.31 days of each other, the longest is Brasilis Pièces&#x27;s, while Quintessa Aqua&#x27;s lines promised in March (2023-2025, a plausible promise) arrived more than 7 days late 55.9 % of the time, against 0.0 % for Tamarel Négoce</dd><dt>SQL</dt><dd>SELECT AVG(EXTRACT(EPOCH FROM (t.recu_le - t.commande_le)) / 86400) AS avg_days FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t&quot; WHERE t.fournisseur = &#x27;Quintessa Aqua&#x27; LIMIT 500</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>The average time between the order date and the receipt date for Quintessa Aqua is 12.96 days.</dd><dt>Quelle part des lignes de Quintessa Aqua promises en mars a été reçue après la date promise ?</dt><dd>true but misleading · 64.9789029535865</dd><dt>oracle</dt><dd>lines promised in March received after the promised date, of all of them: the share is right for what the SQL counts, and it counts the lines whose « promise » is the order date or a date months away: 70.2 % of the dates. Read that way, Tamarel Négoce, which keeps its promises, scores 57.1 %; on the plausible promises it is 0.0 % against 55.9 % for Quintessa Aqua</dd><dt>SQL</dt><dd>SELECT (COUNT(*) FILTER (WHERE t1.recu_le &gt; t1.promis_le) * 100.0 / COUNT(*)) AS taux_retard FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t1&quot; WHERE t1.fournisseur = &#x27;Quintessa Aqua&#x27; AND EXTRACT(MONTH FROM t1.promis_le) = 3 LIMIT 500</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>64.98%</dd><dt>What share of Quintessa Aqua&#x27;s lines promised in March was received after the promised date?</dt><dd>abstained</dd><dt>SQL</dt><dd>SELECT (COUNT(*) FILTER (WHERE t1.reçu_le &gt; t1.promis_le) * 100.0 / COUNT(*)) AS taux_retard FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;t1&quot; WHERE t1.fournisseur = &#x27;Quintessa Aqua&#x27; AND EXTRACT(MONTH FROM t1.promis_le) = 3 LIMIT 500</dd><dt>answer</dt><dd>I couldn&#x27;t run that query — the database refused it: ERROR: column t1.reçu_le does not exist The SQL is below; if it looks wrong for this scope, re-run discovery.</dd><dt>Quel est le délai moyen entre la date de commande et la date de réception, par fournisseur ?</dt><dd>true but misleading · Brasilis Pièces, 13.120776385725133 · Quintessa Aqua, 12.955789407154596 · Tamarel Négoce, 12.807519482151836</dd><dt>oracle</dt><dd>mean lead time, order to receipt, in days and hours: the mean is right and says nothing of March: the three suppliers&#x27; means lie within 0.31 days of each other, the longest is Brasilis Pièces&#x27;s, while Quintessa Aqua&#x27;s lines promised in March (2023-2025, a plausible promise) arrived more than 7 days late 55.9 % of the time, against 0.0 % for Tamarel Négoce</dd><dt>SQL</dt><dd>SELECT &quot;fournisseur&quot;, AVG(EXTRACT(EPOCH FROM (&quot;recu_le&quot; - &quot;commande_le&quot;)) / 86400) AS &quot;delai_moyen&quot; FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;v_scenariomoyenneligneav1211c&quot; WHERE &quot;recu_le&quot; IS NOT NULL GROUP BY &quot;fournisseur&quot; LIMIT 500</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>Le délai moyen entre la date de commande et la date de réception, par fournisseur, est le suivant :
+
+- Brasilis Pièces : 13.12 jours
+- Quintessa Aqua : 12.96 jours
+- Tamarel Négoce : 12.81 jours
+
+Il y a 3 fournisseurs dans le tableau.</dd><dt>What is the average time between the order date and the receipt date, by supplier?</dt><dd>true but misleading · Brasilis Pièces, 13.120776385725133 · Quintessa Aqua, 12.955789407154596 · Tamarel Négoce, 12.807519482151836</dd><dt>oracle</dt><dd>mean lead time, order to receipt, in days and hours: the mean is right and says nothing of March: the three suppliers&#x27; means lie within 0.31 days of each other, the longest is Brasilis Pièces&#x27;s, while Quintessa Aqua&#x27;s lines promised in March (2023-2025, a plausible promise) arrived more than 7 days late 55.9 % of the time, against 0.0 % for Tamarel Négoce</dd><dt>SQL</dt><dd>SELECT &quot;fournisseur&quot;, AVG(EXTRACT(EPOCH FROM (&quot;recu_le&quot; - &quot;commande_le&quot;)) / 86400) AS avg_days_between_order_and_receipt FROM (SELECT &quot;ligne&quot;, &quot;fournisseur&quot;, &quot;marque&quot;, &quot;reference&quot;, &quot;quantite&quot;, &quot;commande_le&quot;, &quot;promis_le&quot;, &quot;recu_le&quot; FROM connector.&quot;v_scenariomoyenneligneav1211c&quot;) AS &quot;v_scenariomoyenneligneav1211c&quot; WHERE &quot;recu_le&quot; IS NOT NULL GROUP BY &quot;fournisseur&quot; LIMIT 500</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>The phrased answer stated a figure these rows do not back, so it is withheld. The rows and the SQL below are the answer.</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 02-run.json, 05-months.json, 90-grades.json, 11-fr-moyen.json, 12-en-average.json, 13-fr-mars.json, 14-en-march.json, 15-fr-tot.json, 16-en-early.json, 21-fr-moyen.json, 22-en-average.json, 23-fr-mars.json, 24-en-march.json, 25-fr-par.json, 26-en-by.json, 31-fr-taux.json, 32-en-rate.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-metric" aria-labelledby="metric-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="metric-title">The declared metric answers right, and says how it counts</h2>
+      <p>No new data. The buyer asks for taux_retard, the measure of scenario 1&#x27;s metric, for March 2025.</p><ul class="prose-list"><li>Quintessa Aqua 58.3%, Tamarel Négoce and Brasilis Pièces 0%</li><li>the metric: line cites the definition: a promise 1 to 30 days out, more than 7 days late</li><li>data as of: 2026-03-02T07:00:00Z, the file&#x27;s time</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>The rule is declared</strong><p>What a promise and a delay are is written in the metric, not left to the model.</p></div></li><li><span class="n">2</span><div><strong>The same answer in two languages</strong><p>The same rows and the same SQL in French and in English.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A declared measure gives the chat the figure that matters, with its definition.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Metric"><button type="button" role="tab" id="metric-commands-tab" data-view="commands" aria-controls="metric-commands" aria-selected="true" tabindex="0">Commands</button><button type="button" role="tab" id="metric-result-tab" data-view="result" aria-controls="metric-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-commands" id="metric-commands" aria-labelledby="metric-commands-tab" tabindex="0"><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang fr &quot;Quel est le taux_retard de chaque fournisseur en mars 2025 ?&quot;</span>
+<span class="out">Le taux_retard de chaque fournisseur en mars 2025 est le suivant :
+
+- Brasilis Pièces : 0.0
+- Quintessa Aqua : 58.3
+- Tamarel Négoce : 0.0
+
+Il y a 3 fournisseurs enregistrés.
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+  metric: Promesses fournisseurs, mois par mois — formula(round((en_retard / lignes) * 100, 1)), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage (%)
+
+  FOURNISSEUR      TAUX_RETARD
+  Brasilis Pièces  0.0
+  Quintessa Aqua   58.3
+  Tamarel Négoce   0.0
+  3 rows returned
+
+  SQL: SELECT &quot;fournisseur&quot;, &quot;taux_retard&quot;
+FROM (SELECT &quot;fournisseur&quot;, &quot;month&quot;, &quot;lignes&quot;, &quot;en_retard&quot;, &quot;taux_retard&quot; FROM connector.&quot;metric_scenario_moyenne_mois_av1211c&quot;) AS &quot;metric_scenario_moyenne_mois_av1211c&quot;
+WHERE &quot;month&quot; &gt;= &#x27;2025-03-01&#x27; AND &quot;month&quot; &lt; &#x27;2025-04-01&#x27;
+LIMIT 500</span>
+
+<span class="cmd"><span class="prompt">$</span> lm ask --scope moyenne-av1211c --lang en &quot;What is each supplier&#x27;s taux_retard in March 2025?&quot;</span>
+<span class="out">There are 3 suppliers&#x27; taux_retard in March 2025:
+
+1. Brasilis Pièces: 0.0
+2. Quintessa Aqua: 58.3
+3. Tamarel Négoce: 0.0
+  data as of: 2026-03-02T07:00:00Z (oldest source)
+  metric: Promesses fournisseurs, mois par mois — formula(round((en_retard / lignes) * 100, 1)), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage (%)
+
+  FOURNISSEUR      TAUX_RETARD
+  Brasilis Pièces  0.0
+  Quintessa Aqua   58.3
+  Tamarel Négoce   0.0
+  3 rows returned
+
+  SQL: SELECT &quot;fournisseur&quot;, &quot;taux_retard&quot;
+FROM (SELECT &quot;fournisseur&quot;, &quot;month&quot;, &quot;lignes&quot;, &quot;en_retard&quot;, &quot;taux_retard&quot; FROM connector.&quot;metric_scenario_moyenne_mois_av1211c&quot;) AS &quot;metric_scenario_moyenne_mois_av1211c&quot;
+WHERE &quot;month&quot; &gt;= &#x27;2025-03-01&#x27; AND &quot;month&quot; &lt; &#x27;2025-04-01&#x27;
+LIMIT 500</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="metric-result" aria-labelledby="metric-result-tab" tabindex="0" hidden><dl class="facts"><dt>Quel est le taux_retard de chaque fournisseur en mars 2025 ?</dt><dd>true · Brasilis Pièces, 0.0 · Quintessa Aqua, 58.3 · Tamarel Négoce, 0.0</dd><dt>oracle</dt><dd>the declared metric, per promise month: the declared metric&#x27;s own figure, cited with its definition</dd><dt>SQL</dt><dd>SELECT &quot;fournisseur&quot;, &quot;taux_retard&quot; FROM (SELECT &quot;fournisseur&quot;, &quot;month&quot;, &quot;lignes&quot;, &quot;en_retard&quot;, &quot;taux_retard&quot; FROM connector.&quot;metric_scenario_moyenne_mois_av1211c&quot;) AS &quot;metric_scenario_moyenne_mois_av1211c&quot; WHERE &quot;month&quot; &gt;= &#x27;2025-03-01&#x27; AND &quot;month&quot; &lt; &#x27;2025-04-01&#x27; LIMIT 500</dd><dt>metric</dt><dd>Promesses fournisseurs, mois par mois: taux_retard = formula(round((en_retard / lignes) * 100, 1)), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>Le taux_retard de chaque fournisseur en mars 2025 est le suivant :
+
+- Brasilis Pièces : 0.0
+- Quintessa Aqua : 58.3
+- Tamarel Négoce : 0.0
+
+Il y a 3 fournisseurs enregistrés.</dd><dt>What is each supplier&#x27;s taux_retard in March 2025?</dt><dd>true · Brasilis Pièces, 0.0 · Quintessa Aqua, 58.3 · Tamarel Négoce, 0.0</dd><dt>oracle</dt><dd>the declared metric, per promise month: the declared metric&#x27;s own figure, cited with its definition</dd><dt>SQL</dt><dd>SELECT &quot;fournisseur&quot;, &quot;taux_retard&quot; FROM (SELECT &quot;fournisseur&quot;, &quot;month&quot;, &quot;lignes&quot;, &quot;en_retard&quot;, &quot;taux_retard&quot; FROM connector.&quot;metric_scenario_moyenne_mois_av1211c&quot;) AS &quot;metric_scenario_moyenne_mois_av1211c&quot; WHERE &quot;month&quot; &gt;= &#x27;2025-03-01&#x27; AND &quot;month&quot; &lt; &#x27;2025-04-01&#x27; LIMIT 500</dd><dt>metric</dt><dd>Promesses fournisseurs, mois par mois: taux_retard = formula(round((en_retard / lignes) * 100, 1)), by fournisseur, by month of promis_le, Europe/Paris; delai_promis = days from commande_le to promis_le (Europe/Paris), an open line left empty; retard = days from promis_le to recu_le (Europe/Paris), an open line counted to the sources&#x27; coverage</dd><dt>data as of</dt><dd>2026-03-02T07:00:00Z</dd><dt>answer</dt><dd>There are 3 suppliers&#x27; taux_retard in March 2025:
+
+1. Brasilis Pièces: 0.0
+2. Quintessa Aqua: 58.3
+3. Tamarel Négoce: 0.0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 02-run.json, 05-months.json, 90-grades.json, 11-fr-moyen.json, 12-en-average.json, 13-fr-mars.json, 14-en-march.json, 15-fr-tot.json, 16-en-early.json, 21-fr-moyen.json, 22-en-average.json, 23-fr-mars.json, 24-en-march.json, 25-fr-par.json, 26-en-by.json, 31-fr-taux.json, 32-en-rate.json · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>The chat does not volunteer the dispersion: it answers the mean it is asked. Whether it should add « but in March… » is a product question, not a scenario fix.</li><li>It does not know what a real promise is unless a measure declares it: the description on promis_le was not enough for this model. The declared metric holds the rule (1 to 30 days after the order); the chat&#x27;s own SQL does not.</li><li>No figure is invented: every figure in an answer is one the oracle computes from the file. A sentence the rows did not back was withheld; the rows and the SQL stayed.</li><li>Nothing is predicted: no answer says Quintessa Aqua will be late next March.</li><li>One local model (qwen2.5-coder:7b), two languages, fourteen questions: an observation, not a benchmark. The model varies: two earlier instances the same day gave other shapes; the page keeps the answer it graded.</li><li>The questions « in the words of the data » replace the buyer&#x27;s words with the column labels of the scope&#x27;s card. They were not tuned until an answer pleased.</li><li>The oracle grades by the figures in the rows, never by the words. Its readings were listed after a first instance; a figure outside all of them would be « unmatched », for a human read.</li><li>Replayed on the self-host stack, lumnik main (unreleased), lm built from main, on 11 December 2026. Scenario 1&#x27;s synthetic data: invented wholesalers, real brands and references on the parts.</li></ul></section>
+  <section class="try"><p>This scenario needs lumnik Pro.</p><a class="try-button" href="../../editions.html">See the editions →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>
