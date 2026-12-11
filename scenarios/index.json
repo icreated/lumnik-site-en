@@ -889,7 +889,7 @@
       },
       "edition": "open",
       "replayedAt": "2026-12-11",
-      "evidenceDigest": "sha256:fda9315b341aadbdd5c9d86cb320ea0cc5464dd318dd83fb549987f5966440eb"
+      "evidenceDigest": "sha256:91f12ea7ed9426ba38a804f0d11b4f5f44842bcefe9e8db8f7b366206ba974c6"
     },
     {
       "slug": "gmao-candy-line-incident",
@@ -1299,7 +1299,7 @@
       },
       "edition": "open",
       "replayedAt": "2026-12-11",
-      "evidenceDigest": "sha256:43745507be36f9b785c8bff982e61c816e9c7ad236f6313a3dd69a261783f8ea"
+      "evidenceDigest": "sha256:71cf599de35a3dafb891acb27a211dde46a4d95dc4d37d58f02b09e59e4f77c0"
     },
     {
       "slug": "mail-relay-password-changed",
@@ -1814,13 +1814,13 @@
       },
       "edition": "open",
       "replayedAt": "2026-12-11",
-      "evidenceDigest": "sha256:a6541dc4dddae0bfa3a1ebc33cbf97cb022c753731ce3a5d903a4a49b4bf21e4"
+      "evidenceDigest": "sha256:850aafa8a57321ee7650fede25568dfb28b60f57bf6930c0f66649f0c19b6bd6"
     },
     {
       "slug": "rare-references-stock-or-order",
       "title": "Legacy sales: the rare parts to keep one of, and the ones to order on demand",
       "goal": "Give purchasing, for each rare part, its demand class over the season with its proofs, the list to keep and the list to order on demand, and a decision the day a part moves from one to the other.",
-      "lede": "A pool-parts distributor cannot stock everything. For the rare parts, purchasing decides « from experience ». Every Monday the ERP drops all its sales lines.\n- one metric by reference: its Syntetos–Boylan class over the last 26 weeks of the season (March to August)\n- intermittent: rare, always about the same quantity, keep one or two; lumpy: rare and unpredictable, order on demand\n- two Exports: the « garder-un-ou-deux » list and the « commander-a-la-demande » list, sent only when they change\n- one Process: a decision when a reference enters lumpy\n- played Monday after Monday, March to August 2026: two references change class, two decisions; the others stay silent",
+      "lede": "A pool-parts distributor cannot stock everything. For the rare parts, purchasing decides « from experience ». Every Monday the ERP drops all its sales lines.\n- one metric by reference: its Syntetos–Boylan class over the last 26 weeks of the season (March to August)\n- intermittent: rare, always about the same quantity, keep one or two; lumpy: rare and unpredictable, order on demand\n- two Exports: the « garder-un-ou-deux » list and the « commander-a-la-demande » list, sent only when they change\n- one Process, a table of two bands: a decision when a reference goes from intermittent to lumpy (from: [intermittent])\n- played Monday after Monday, March to August 2026: two references change class, two decisions; the others stay silent",
       "tags": {
         "domain": [
           "Purchasing",
@@ -1837,7 +1837,7 @@
       },
       "edition": "open",
       "replayedAt": "2026-12-11",
-      "evidenceDigest": "sha256:210cca9fd755406644677841b05aee7bf12e58a737a0980de114270bb8d1ae6d"
+      "evidenceDigest": "sha256:5cab750c69cb060dcd56b8a2d542201654aee655ff9146676e14be710a3dcf21"
     },
     {
       "slug": "request-type-enters-time-class-a",
@@ -2351,7 +2351,7 @@
       },
       "edition": "open",
       "replayedAt": "2026-12-11",
-      "evidenceDigest": "sha256:280e9277b086f16e0bcb0253259aaefd877d4a6c81dee59892094c6b63600d3b"
+      "evidenceDigest": "sha256:cec11b35dfec1b92205313cfea8b95e3c1db6ec45e5e93ab18a58139b16a27e3"
     },
     {
       "slug": "senaite-culture-plates",
@@ -2601,7 +2601,7 @@
       "slug": "the-average-that-hides-the-rush",
       "title": "Legacy ERP: a supplier's average lead time is right, and says nothing of March",
       "goal": "Ask the chat the question every buyer asks first, a supplier's average lead time, and see whether the true answer says what matters in March.",
-      "lede": "Monday 2 March, before the season, the buyer of a pool-parts distributor questions three seasons of purchase lines. Quintessa Aqua breaks its promises from mid-March to May, every year.\n- the question as typed: the chat abstains\n- in the words of the data: 12.96 days, right, and nothing about March\n- by supplier, the longest mean points at the wrong supplier\n- the declared metric answers right: 58.3% late in March 2025",
+      "lede": "Monday 2 March, before the season, the buyer of a pool-parts distributor questions three seasons of purchase lines. Quintessa Aqua breaks its promises from mid-March to May, every year. The entity declares the lead time, delai_livraison.\n- the question as typed, in French: 12.46 days, read from that column, right, and nothing about March; in English, abstention\n- in the words of the data: the same column, the same 12.46 days\n- by supplier, the longest mean points at the wrong supplier\n- the declared metric answers right: 58.3% late in March 2025\n- asked to count the days again from the two dates: refused, and the column named",
       "tags": {
         "domain": [
           "Purchasing",
@@ -2616,7 +2616,7 @@
       },
       "edition": "pro",
       "replayedAt": "2026-12-11",
-      "evidenceDigest": "sha256:fac63a500e273c0f8dcee4ca30023871deda44a8f6e8e683b2762408733a9ece"
+      "evidenceDigest": "sha256:d0d3bfb5578f68ae2f2962b883efe2f707ca413b95817a9b2b8b9c5ec9e8fff3"
     },
     {
       "slug": "the-class-that-follows-the-calendar",
