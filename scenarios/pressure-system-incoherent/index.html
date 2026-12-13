@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A high pressure can be expected; a pressure that rises while the flow falls is not — lumnik</title>
+<meta name="description" content="Get a maintenance review, with the readings, their change over 10 minutes and the motor&#x27;s mode, when the pressure rises and the flow falls with the valve open; none for a pressure expected in its mode. A plant watches three pressure assets. A device platform keeps every reading, every change of the motor&#x27;s mode and every valve movement, with the instant it happened. The maintenance register gives each asset its limits, per mode. The PLC protects the plant; lumnik is not in that loop. C-1 in boost, up to 8.5 bar: expected in this mode, no review. H-1 at 7.3 bar in normal mode: an overpressure review. C-2: +0.6 bar and −22 m³/h in 10 minutes, valve open: an incoherence review. The PLC trips H-1: its job, no review.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/pressure-system-incoherent/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/pressure-system-incoherent/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>A high pressure can be expected; a pressure that rises while the flow falls is not</h1>
+    <p class="goal"><strong>Goal</strong> Get a maintenance review, with the readings, their change over 10 minutes and the motor&#x27;s mode, when the pressure rises and the flow falls with the valve open; none for a pressure expected in its mode.</p>
+    <p class="lede">A plant watches three pressure assets. A device platform keeps every reading, every change of the motor&#x27;s mode and every valve movement, with the instant it happened. The maintenance register gives each asset its limits, per mode. The PLC protects the plant; lumnik is not in that loop.</p><ul class="lede-list"><li>C-1 in boost, up to 8.5 bar: expected in this mode, no review</li><li>H-1 at 7.3 bar in normal mode: an overpressure review</li><li>C-2: +0.6 bar and −22 m³/h in 10 minutes, valve open: an incoherence review</li><li>the PLC trips H-1: its job, no review</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Industry</li><li class="tag">Maintenance</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Process</li></ul>
+  </section>
+  <div role="tablist" class="page-tabs" aria-label="A high pressure can be expected; a pressure that rises while the flow falls is not">
+    <button type="button" role="tab" id="walkthrough-tab" aria-controls="walkthrough" aria-selected="true" tabindex="0">Scenario</button>
+    <button type="button" role="tab" id="brief-tab" aria-controls="brief" aria-selected="false" tabindex="-1">Essentials</button>
+  </div>
+  <div role="tabpanel" class="page-panel" id="walkthrough" aria-labelledby="walkthrough-tab">
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-connect" data-step="connect" aria-current="step"><span class="num">1 · Connect</span><span class="sub">Platform + register</span></a><a href="#step-fuse" data-step="fuse"><span class="num">2 · Fuse</span><span class="sub">The entity</span></a><a href="#step-declare" data-step="declare"><span class="num">3 · Declare</span><span class="sub">Three Processes</span></a><a href="#step-boost" data-step="boost"><span class="num">4 · Boost</span><span class="sub">14:10 to 14:30</span></a><a href="#step-decide" data-step="decide"><span class="num">5 · Decide</span><span class="sub">14:40</span></a><a href="#step-after" data-step="after"><span class="num">6 · After</span><span class="sub">14:50 to 15:30</span></a></nav>
+  <section class="step" id="step-connect" aria-labelledby="connect-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="connect-title">Every reading with its instant, every limit per mode</h2>
+      <p>The device platform serves three streams per asset. The maintenance register serves the limits. One poll every 10 minutes.</p><ul class="prose-list"><li>endpoints: the readings every 5 minutes, the motor&#x27;s mode, the valve position</li><li>unique_key: one row per observation; each poll serves the whole history again, without duplicates</li><li>observed_at: the instant of the reading, not of the poll</li><li>pressure_max_normal, pressure_max_boost: one limit per mode</li><li>rise_bar, flow_drop, window_minutes: the change to watch, and over how many minutes</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Nothing reduced</strong><p>The platform keeps every observation. lumnik picks the latest.</p></div></li><li><span class="n">2</span><div><strong>First poll</strong><p>14:00: three readings, three modes “normal”, three open valves.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Three streams and a register arrive as the systems keep them.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Connect"><button type="button" role="tab" id="connect-source-tab" data-view="source" aria-controls="connect-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="connect-manifest-tab" data-view="manifest" aria-controls="connect-manifest" aria-selected="false" tabindex="-1">Manifests</button><button type="button" role="tab" id="connect-result-tab" data-view="result" aria-controls="connect-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="connect-source" aria-labelledby="connect-source-tab" tabindex="0"><figure class="source"><figcaption>poll-1.json</figcaption><pre class="code">{&quot;served_at&quot;: &quot;2026-12-12T23:02:11Z&quot;,
+ &quot;telemetry&quot;: [
+  {&quot;reading_id&quot;: &quot;C-1-t-00&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 6.4, &quot;flow_m3h&quot;: 200, &quot;temperature_c&quot;: 41, &quot;observed_at&quot;: &quot;2026-12-12T23:00:11Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-00&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 5.6, &quot;flow_m3h&quot;: 150, &quot;temperature_c&quot;: 38, &quot;observed_at&quot;: &quot;2026-12-12T23:00:11Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-00&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 6.0, &quot;flow_m3h&quot;: 40, &quot;temperature_c&quot;: 35, &quot;observed_at&quot;: &quot;2026-12-12T23:00:11Z&quot;}
+ ],
+ &quot;mode&quot;: [
+  {&quot;event_id&quot;: &quot;C-1-m-0&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;mode&quot;: &quot;normal&quot;, &quot;observed_at&quot;: &quot;2026-12-12T17:02:11Z&quot;},
+  {&quot;event_id&quot;: &quot;C-2-m-0&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;mode&quot;: &quot;normal&quot;, &quot;observed_at&quot;: &quot;2026-12-12T17:02:11Z&quot;},
+  {&quot;event_id&quot;: &quot;H-1-m-0&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;mode&quot;: &quot;normal&quot;, &quot;observed_at&quot;: &quot;2026-12-12T17:02:11Z&quot;}
+ ],
+ &quot;valve&quot;: [
+  {&quot;event_id&quot;: &quot;C-1-v-0&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;valve&quot;: &quot;open&quot;, &quot;observed_at&quot;: &quot;2026-12-12T17:02:11Z&quot;},
+  {&quot;event_id&quot;: &quot;C-2-v-0&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;valve&quot;: &quot;open&quot;, &quot;observed_at&quot;: &quot;2026-12-12T17:02:11Z&quot;},
+  {&quot;event_id&quot;: &quot;H-1-v-0&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;valve&quot;: &quot;open&quot;, &quot;observed_at&quot;: &quot;2026-12-12T17:02:11Z&quot;}
+ ]}</pre></figure><figure class="source"><figcaption>assets.json</figcaption><pre class="code">{
+ &quot;assets&quot;: [
+  {
+   &quot;asset&quot;: &quot;C-1&quot;,
+   &quot;label&quot;: &quot;Compresseur atelier&quot;,
+   &quot;kind&quot;: &quot;compressor&quot;,
+   &quot;pressure_max_normal&quot;: 7.0,
+   &quot;pressure_max_boost&quot;: 8.8,
+   &quot;pressure_work_max&quot;: 7.0,
+   &quot;flow_min_open&quot;: 90,
+   &quot;rise_bar&quot;: 0.5,
+   &quot;flow_drop&quot;: 20,
+   &quot;window_minutes&quot;: 10,
+   &quot;reading_valid_minutes&quot;: 10
+  },
+  {
+   &quot;asset&quot;: &quot;C-2&quot;,
+   &quot;label&quot;: &quot;Compresseur ligne 2&quot;,
+   &quot;kind&quot;: &quot;compressor&quot;,
+   &quot;pressure_max_normal&quot;: 7.5,</pre><p class="source-more">… 23 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-manifest" id="connect-manifest" aria-labelledby="connect-manifest-tab" tabindex="0" hidden><div class="file"><span class="filename">manifests/10-platform.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 10-platform.yaml — the plant&#x27;s device platform: three streams of observations per asset, each kept whole, one row per</span></span><span class="line"><span class="comment"># observation (its id), with the instant it was taken. The platform reduces nothing: the hub does (30-asset.yaml).</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-pressure-platform-a</span><span class="line">  <span class="key">connector_type</span>: rest-generic</span><span class="line">  <span class="key">scopes</span>: [pressure-plant-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">base_url</span>: http://host.docker.internal:18100</span><span class="line">  <span class="key">endpoints</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: telemetry</span><span class="line">      <span class="key">path</span>: /api/v1/telemetry</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_pressure_telemetry_a</span><span class="line hl">        <span class="key">unique_key</span>: $.reading_id</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: reading_id, path: $.reading_id, type: text }</span><span class="line">          - { name: asset, path: $.asset, type: text }</span><span class="line">          - { name: pressure_bar, path: $.pressure_bar, type: decimal }</span><span class="line">          - { name: flow_m3h, path: $.flow_m3h, type: integer }</span><span class="line">          - { name: temperature_c, path: $.temperature_c, type: integer }</span><span class="line hl">          - { name: observed_at, path: $.observed_at, type: timestamptz }</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: mode</span><span class="line">      <span class="key">path</span>: /api/v1/mode</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_pressure_mode_a</span><span class="line hl">        <span class="key">unique_key</span>: $.event_id</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: event_id, path: $.event_id, type: text }</span><span class="line">          - { name: asset, path: $.asset, type: text }</span><span class="line">          - { name: mode, path: $.mode, type: text }</span><span class="line hl">          - { name: observed_at, path: $.observed_at, type: timestamptz }</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: valve</span><span class="line">      <span class="key">path</span>: /api/v1/valve</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_pressure_valve_a</span><span class="line hl">        <span class="key">unique_key</span>: $.event_id</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: event_id, path: $.event_id, type: text }</span><span class="line">          - { name: asset, path: $.asset, type: text }</span><span class="line">          - { name: valve, path: $.valve, type: text }</span><span class="line hl">          - { name: observed_at, path: $.observed_at, type: timestamptz }</span></code></pre><div class="file"><span class="filename">manifests/20-register.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 20-register.yaml — the plant&#x27;s maintenance register: each asset&#x27;s kind and its own limits, per mode.</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-pressure-register-a</span><span class="line">  <span class="key">connector_type</span>: rest-generic</span><span class="line">  <span class="key">scopes</span>: [pressure-plant-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">base_url</span>: http://host.docker.internal:18100</span><span class="line">  <span class="key">endpoints</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: assets</span><span class="line">      <span class="key">path</span>: /api/v1/assets</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_pressure_asset_reg_a</span><span class="line hl">        <span class="key">unique_key</span>: $.asset</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: asset, path: $.asset, type: text }</span><span class="line">          - { name: label, path: $.label, type: text }</span><span class="line">          - { name: kind, path: $.kind, type: text }</span><span class="line hl">          - { name: pressure_max_normal, path: $.pressure_max_normal, type: decimal }</span><span class="line hl">          - { name: pressure_max_boost, path: $.pressure_max_boost, type: decimal }</span><span class="line">          - { name: pressure_work_max, path: $.pressure_work_max, type: decimal }</span><span class="line">          - { name: flow_min_open, path: $.flow_min_open, type: integer }</span><span class="line hl">          - { name: rise_bar, path: $.rise_bar, type: decimal }</span><span class="line hl">          - { name: flow_drop, path: $.flow_drop, type: integer }</span><span class="line hl">          - { name: window_minutes, path: $.window_minutes, type: integer }</span><span class="line">          - { name: reading_valid_minutes, path: $.reading_valid_minutes, type: integer }</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="connect-result" aria-labelledby="connect-result-tab" tabindex="0" hidden><dl class="facts"><dt>scenario-pressure-platform-c</dt><dd>3 endpoints</dd><dt>scenario-pressure-register-c</dt><dd>1 endpoint</dd><dt>register</dt><dd>C-1 Compresseur atelier · C-2 Compresseur ligne 2 · H-1 Groupe hydraulique presse</dd><dt>poll 1 · 14:00</dt><dd>served 2026-12-12T23:02:11Z · read: telemetry 3 · mode 3 · valve 3 · new decisions: 0 · in the inbox: 0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, requests.log, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json, 1-assets.json, 2-assets.json, 3-assets.json, 4-assets.json, 5-assets.json, 6-assets.json, 7-assets.json, 8-assets.json, 9-assets.json, 10-assets.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-fuse" aria-labelledby="fuse-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="fuse-title">One record per asset: its limits, its latest reading, the one from 10 minutes before</h2>
+      <p>The entity joins the register&#x27;s limits to each stream&#x27;s latest observation.</p><ul class="prose-list"><li>latest_by: the latest observation by the instant of the reading, not by arrival order</li><li>previous: also keeps the reading taken 10 minutes before the latest; its columns come back with the suffix _before</li><li>formulas: pressure_rise, how much the pressure rose; flow_fall, how much the flow fell</li><li>valid_for: a reading older than 10 minutes is no longer attested</li><li>mode_since, valve_since: since when the motor is in its mode, and the valve in its position</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>First poll</strong><p>No reading 10 minutes before: the change stays empty.</p></div></li><li><span class="n">2</span><div><strong>Second poll</strong><p>C-2: 5.6 bar against 5.6 bar at 13:58. No change.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The change over 10 minutes is a column of the record, read like any other.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Fuse"><button type="button" role="tab" id="fuse-manifest-tab" data-view="manifest" aria-controls="fuse-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="fuse-result-tab" data-view="result" aria-controls="fuse-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="fuse-manifest" aria-labelledby="fuse-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/30-asset.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 30-asset.yaml — one record per asset: the register&#x27;s limits, beside the LATEST observation of each stream by the</span></span><span class="line"><span class="comment"># instant it was taken (latest_by): the telemetry packet, the motor&#x27;s mode and since when, the valve and since when. A</span></span><span class="line"><span class="comment"># reading older than the asset&#x27;s reading_valid_minutes is not attested (valid_for). The telemetry also keeps the packet</span></span><span class="line"><span class="comment"># taken window_minutes before the latest (previous, #2436): the formulas say how the pressure rose and the flow fell.</span></span><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioPressureAssetA</span><span class="line"><span class="key">description</span>: <span class="str">&quot;A pressure asset: its limits per mode, beside its latest reading, motor mode and valve position.&quot;</span></span><span class="line"><span class="key">match</span>: [asset]</span><span class="line"><span class="key">scopes</span>: [pressure-plant-a]</span><span class="line"><span class="key">columns</span>:</span><span class="line hl">  <span class="key">pressure_bar</span>: { label: <span class="str">&quot;Pression&quot;</span>, unit: bar, observed_at: reading_observed_at, valid_for: <span class="str">&quot;{reading_valid_minutes}m&quot;</span> }</span><span class="line hl">  <span class="key">flow_m3h</span>: { label: <span class="str">&quot;Débit&quot;</span>, unit: <span class="str">&quot;m³/h&quot;</span>, observed_at: reading_observed_at, valid_for: <span class="str">&quot;{reading_valid_minutes}m&quot;</span> }</span><span class="line">  <span class="key">rise_bar</span>: { unit: bar }</span><span class="line">  <span class="key">flow_drop</span>: { unit: <span class="str">&quot;m³/h&quot;</span> }</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_pressure_asset_reg_a</span><span class="line">    <span class="key">map</span>: { asset: asset, label: label, kind: kind, pressure_max_normal: pressure_max_normal,</span><span class="line">           <span class="key">pressure_max_boost</span>: pressure_max_boost, pressure_work_max: pressure_work_max, flow_min_open: flow_min_open,</span><span class="line">           <span class="key">rise_bar</span>: rise_bar, flow_drop: flow_drop, window_minutes: window_minutes,</span><span class="line">           <span class="key">reading_valid_minutes</span>: reading_valid_minutes }</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_pressure_telemetry_a</span><span class="line hl">    <span class="key">latest_by</span>: observed_at</span><span class="line hl">    <span class="key">previous</span>: <span class="str">&quot;{window_minutes}m&quot;</span></span><span class="line">    <span class="key">map</span>: { asset: asset, pressure_bar: pressure_bar, flow_m3h: flow_m3h, temperature_c: temperature_c,</span><span class="line">           <span class="key">observed_at</span>: reading_observed_at }</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_pressure_mode_a</span><span class="line hl">    <span class="key">latest_by</span>: observed_at</span><span class="line">    <span class="key">map</span>: { asset: asset, mode: mode, observed_at: mode_since }</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_pressure_valve_a</span><span class="line hl">    <span class="key">latest_by</span>: observed_at</span><span class="line">    <span class="key">map</span>: { asset: asset, valve: valve, observed_at: valve_since }</span><span class="line hl"><span class="key">formulas</span>:</span><span class="line hl">  <span class="key">pressure_rise</span>: { formula: <span class="str">&quot;pressure_bar - pressure_bar_before&quot;</span>, unit: bar }</span><span class="line hl">  <span class="key">flow_fall</span>: { formula: <span class="str">&quot;flow_m3h_before - flow_m3h&quot;</span>, unit: <span class="str">&quot;m³/h&quot;</span> }</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="fuse-result" aria-labelledby="fuse-result-tab" tabindex="0" hidden><dl class="facts"><dt>entity</dt><dd>ScenarioPressureAssetC → connector.v_scenariopressureassetc</dd><dt>C-1 limits</dt><dd>Compresseur atelier · normal max 7 bar · boost max 8.8 bar · rise_bar 0.5 · flow_drop 20 · window 10 min</dd><dt>C-2 limits</dt><dd>Compresseur ligne 2 · normal max 7.5 bar · boost max 9 bar · rise_bar 0.5 · flow_drop 20 · window 10 min</dd><dt>H-1 limits</dt><dd>Groupe hydraulique presse · normal max 7 bar · boost max 8 bar · rise_bar 0.5 · flow_drop 10 · window 10 min</dd><dt>poll 1 · 14:00</dt><dd>served 2026-12-12T23:02:11Z · read: telemetry 3 · mode 3 · valve 3 · new decisions: 0 · in the inbox: 0</dd><dt>C-1</dt><dd>6.4 bar · 200 m³/h at 13:58 · normal since 08:00 · valve open</dd><dt>C-2</dt><dd>5.6 bar · 150 m³/h at 13:58 · normal since 08:00 · valve open</dd><dt>H-1</dt><dd>6 bar · 40 m³/h at 13:58 · normal since 08:00 · valve open</dd><dt>poll 2 · 14:10</dt><dd>served 2026-12-12T23:03:33Z · read: telemetry 9 · mode 3 · valve 3 · new decisions: 0 · in the inbox: 0</dd><dt>C-1</dt><dd>6.4 bar · 200 m³/h at 14:08 · normal since 08:00 · valve open · 10 min before: 6.4 bar, 200 m³/h at 13:58 · pressure_rise 0 · flow_fall 0</dd><dt>C-2</dt><dd>5.6 bar · 150 m³/h at 14:08 · normal since 08:00 · valve open · 10 min before: 5.6 bar, 150 m³/h at 13:58 · pressure_rise 0 · flow_fall 0</dd><dt>H-1</dt><dd>6 bar · 40 m³/h at 14:08 · normal since 08:00 · valve open · 10 min before: 6 bar, 40 m³/h at 13:58 · pressure_rise 0 · flow_fall 0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, requests.log, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json, 1-assets.json, 2-assets.json, 3-assets.json, 4-assets.json, 5-assets.json, 6-assets.json, 7-assets.json, 8-assets.json, 9-assets.json, 10-assets.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-declare" aria-labelledby="declare-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="declare-title">Overpressure per mode, and a pressure incoherent with the flow</h2>
+      <p>Three Processes read the record. Each opens a review when an asset enters its condition, once.</p><ul class="prose-list"><li>mode=normal, mode=boost: each mode is judged against its own maximum</li><li>reading_observed_at&gt;={mode_since}: a reading taken before the mode began is not judged against it</li><li>pressure_rise&gt;={rise_bar}, flow_fall&gt;={flow_drop}: the pressure rises and the flow falls, over the same window</li><li>reading_observed_at_before&gt;={mode_since} and &gt;={valve_since}: the earlier reading is from the same mode, valve already open</li><li>fields: the review keeps both readings, before and after</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>A refused condition</strong><p>rise(pressure_bar, 10m) is not a column of the record: the hub refuses the Process before applying it.</p></div></li><li><span class="n">2</span><div><strong>Nothing on apply</strong><p>The three Processes applied, no review.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>What opens a review is declared, condition by condition.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="declare-manifest-tab" data-view="manifest" aria-controls="declare-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="declare-commands-tab" data-view="commands" aria-controls="declare-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="declare-result-tab" data-view="result" aria-controls="declare-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="declare-manifest" aria-labelledby="declare-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/40-over-normal.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 40-over-normal.yaml — overpressure for the normal mode: the motor in normal mode, the latest reading taken in that</span></span><span class="line"><span class="comment"># mode (not before it began: a boost reading is not judged against the normal maximum), its pressure above the normal</span></span><span class="line"><span class="comment"># maximum.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: pressure-over-normal-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: pressure-plant-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: data.row.changed</span><span class="line">    <span class="key">table</span>: connector.v_scenariopressureasseta</span><span class="line">  <span class="key">when</span>:</span><span class="line hl">    - mode=normal</span><span class="line hl">    - <span class="str">&quot;reading_observed_at&gt;={mode_since}&quot;</span></span><span class="line hl">    - <span class="str">&quot;pressure_bar&gt;{pressure_max_normal}&quot;</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.pressure-over-normal-a</span><span class="line">    <span class="key">key</span>: asset</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{label} ({asset}): {pressure_bar} bar above its normal maximum {pressure_max_normal} — {flow_m3h} m³/h, mode {mode} since {mode_since}, valve {valve} (measured {reading_observed_at}).&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/41-over-boost.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 41-over-boost.yaml — overpressure for the boost mode: the same, against the boost maximum. Above the normal maximum in</span></span><span class="line"><span class="comment"># boost is expected: nothing.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: pressure-over-boost-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: pressure-plant-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: data.row.changed</span><span class="line">    <span class="key">table</span>: connector.v_scenariopressureasseta</span><span class="line">  <span class="key">when</span>:</span><span class="line hl">    - mode=boost</span><span class="line hl">    - <span class="str">&quot;reading_observed_at&gt;={mode_since}&quot;</span></span><span class="line hl">    - <span class="str">&quot;pressure_bar&gt;{pressure_max_boost}&quot;</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.pressure-over-boost-a</span><span class="line">    <span class="key">key</span>: asset</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{label} ({asset}): {pressure_bar} bar above its boost maximum {pressure_max_boost} — {flow_m3h} m³/h, mode {mode} since {mode_since}, valve {valve} (measured {reading_observed_at}).&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/42-incoherent.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 42-incoherent.yaml — « pressure rising while flow falls, valve open »: over the asset&#x27;s window_minutes, the latest</span></span><span class="line"><span class="comment"># packet against the one taken that long before it (previous, #2436), the pressure risen by rise_bar and the flow fallen by</span></span><span class="line"><span class="comment"># flow_drop, both packets taken with the motor in its mode and the valve open. A line has no « or »: it reads the normal</span></span><span class="line"><span class="comment"># mode, the one this plant&#x27;s incoherence happens in.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: pressure-incoherent-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: pressure-plant-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: data.row.changed</span><span class="line">    <span class="key">table</span>: connector.v_scenariopressureasseta</span><span class="line">  <span class="key">when</span>:</span><span class="line">    - valve=open</span><span class="line hl">    - mode=normal</span><span class="line hl">    - <span class="str">&quot;reading_observed_at_before&gt;={mode_since}&quot;</span></span><span class="line hl">    - <span class="str">&quot;reading_observed_at_before&gt;={valve_since}&quot;</span></span><span class="line hl">    - <span class="str">&quot;pressure_rise&gt;={rise_bar}&quot;</span></span><span class="line hl">    - <span class="str">&quot;flow_fall&gt;={flow_drop}&quot;</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.pressure-incoherent-a</span><span class="line">    <span class="key">key</span>: asset</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{label} ({asset}): pressure incoherent — {pressure_bar} bar with {flow_m3h} m³/h, +{pressure_rise} bar while the flow fell {flow_fall} m³/h since {reading_observed_at_before}, valve {valve}, mode {mode} (measured {reading_observed_at}).&quot;</span></span><span class="line hl">    <span class="key">fields</span>: [pressure_bar, pressure_bar_before, flow_m3h, flow_m3h_before]</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="declare-commands" aria-labelledby="declare-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-platform.yaml</span>
+<span class="out">Applied connector &quot;scenario-pressure-platform-c&quot; — 3 endpoints</span>
+
+<span class="cmd"><span class="prompt">$</span> lm apply -f 20-register.yaml</span>
+<span class="out">Applied connector &quot;scenario-pressure-register-c&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: db900ace-8ba7-4d1f-a99a-378860b3dca2
+run scheduled: 29fed3e9-016b-4990-a3e2-1e1034fd1904
+run scheduled: a66eef90-a853-46dc-86fb-2e57c395ed5d</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-register-c</span>
+<span class="out">run scheduled: f49d53c4-cbb4-4714-b17c-e6cb33047aa1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 30-asset.yaml</span>
+<span class="out">Applied entity &quot;ScenarioPressureAssetC&quot; → connector.&quot;v_scenariopressureassetc&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity get ScenarioPressureAssetC</span>
+<span class="out">ASSET  LABEL                      KIND        PRESSURE_MAX_NORMAL  PRESSURE_MAX_BOOST  PRESSURE_WORK_MAX  FLOW_MIN_OPEN  RISE_BAR  FLOW_DROP  WINDOW_MINUTES  READING_VALID_MINUTES  PRESSURE_BAR  FLOW_M3H  TEMPERATURE_C  READING_OBSERVED_AT   MODE    MODE_SINCE            VALVE  VALVE_SINCE           PRESSURE_BAR_BEFORE  FLOW_M3H_BEFORE  TEMPERATURE_C_BEFORE  READING_OBSERVED_AT_BEFORE  PRESSURE_RISE  FLOW_FALL  _CONFLICTS
+C-1    Compresseur atelier        compressor  7                    8.8                 7                  90             0.5       20         10              10                     6.4           200       41             2026-12-12T23:00:11Z  normal  2026-12-12T17:02:11Z  open   2026-12-12T17:02:11Z                                                                                                                    {}
+C-2    Compresseur ligne 2        compressor  7.5                  9                   7                  90             0.5       20         10              10                     5.6           150       38             2026-12-12T23:00:11Z  normal  2026-12-12T17:02:11Z  open   2026-12-12T17:02:11Z                                                                                                                    {}
+H-1    Groupe hydraulique presse  hydraulic   7                    8                   6.8                30             0.5       10         10              10                     6             40        35             2026-12-12T23:00:11Z  normal  2026-12-12T17:02:11Z  open   2026-12-12T17:02:11Z                                                                                                                    {}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f probe-rate.yaml</span>
+<span class="note">Error: API error 400: when: column &#x27;rise(pressure_bar,{window_minutes}m)&#x27; is not in connector.v_scenariopressureassetc — fix the column name or rediscover the scope</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 40-over-normal.yaml</span>
+<span class="out">Applied process &quot;pressure-over-normal-c&quot; → table connector.v_scenariopressureassetc, emits decision.pressure-over-normal-c</span>
+<span class="note">warning: managed index on connector.scenario_pressure_asset_reg_c is pending; Entity Process reads may be slower until it is ready</span>
+<span class="note">warning: managed index on connector.scenario_pressure_telemetry_c is pending; Entity Process reads may be slower until it is ready</span>
+<span class="note">warning: managed index on connector.scenario_pressure_mode_c is pending; Entity Process reads may be slower until it is ready</span>
+<span class="note">warning: managed index on connector.scenario_pressure_valve_c is pending; Entity Process reads may be slower until it is ready</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 41-over-boost.yaml</span>
+<span class="out">Applied process &quot;pressure-over-boost-c&quot; → table connector.v_scenariopressureassetc, emits decision.pressure-over-boost-c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 42-incoherent.yaml</span>
+<span class="out">Applied process &quot;pressure-incoherent-c&quot; → table connector.v_scenariopressureassetc, emits decision.pressure-incoherent-c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="declare-result" aria-labelledby="declare-result-tab" tabindex="0" hidden><dl class="facts"><dt>pressure-over-normal-c</dt><dd>connector.v_scenariopressureassetc · emits decision.pressure-over-normal-c</dd><dt>pressure-over-boost-c</dt><dd>connector.v_scenariopressureassetc · emits decision.pressure-over-boost-c</dd><dt>pressure-incoherent-c</dt><dd>connector.v_scenariopressureassetc · emits decision.pressure-incoherent-c</dd><dt>refused</dt><dd>Error: API error 400: when: column &#x27;rise(pressure_bar,{window_minutes}m)&#x27; is not in connector.v_scenariopressureassetc — fix the column name or rediscover the scope</dd><dt>decisions after the applies</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, requests.log, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json, 1-assets.json, 2-assets.json, 3-assets.json, 4-assets.json, 5-assets.json, 6-assets.json, 7-assets.json, 8-assets.json, 9-assets.json, 10-assets.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-boost" aria-labelledby="boost-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="boost-title">C-1 rises to 8.4 bar in boost: expected, no review</h2>
+      <p>Three polls. After each run, the replay waits for it to be evaluated, then 75 seconds, before reading the decisions.</p><ul class="prose-list"><li>14:15: C-1 switches to boost</li><li>8.2 then 8.4 bar: above its normal maximum, 7 bar</li><li>below its boost maximum, 8.8 bar</li><li>C-2 and H-1 stay steady</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>The mode first</strong><p>The condition names the mode it judges: in boost, the normal maximum does not count.</p></div></li><li><span class="n">2</span><div><strong>Three polls</strong><p>No decision.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A high pressure expected in its mode opens nothing.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Boost"><button type="button" role="tab" id="boost-source-tab" data-view="source" aria-controls="boost-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="boost-commands-tab" data-view="commands" aria-controls="boost-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="boost-result-tab" data-view="result" aria-controls="boost-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="boost-source" aria-labelledby="boost-source-tab" tabindex="0"><figure class="source"><figcaption>poll-3-added.json</figcaption><pre class="code">{&quot;served_at&quot;: &quot;2026-12-12T23:04:51Z&quot;,
+ &quot;telemetry&quot;: [
+  {&quot;reading_id&quot;: &quot;C-1-t-03&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 6.4, &quot;flow_m3h&quot;: 200, &quot;temperature_c&quot;: 41, &quot;observed_at&quot;: &quot;2026-12-12T22:57:51Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-1-t-04&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.2, &quot;flow_m3h&quot;: 260, &quot;temperature_c&quot;: 47, &quot;observed_at&quot;: &quot;2026-12-12T23:02:51Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-03&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 5.6, &quot;flow_m3h&quot;: 150, &quot;temperature_c&quot;: 38, &quot;observed_at&quot;: &quot;2026-12-12T22:57:51Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-04&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 5.6, &quot;flow_m3h&quot;: 150, &quot;temperature_c&quot;: 38, &quot;observed_at&quot;: &quot;2026-12-12T23:02:51Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-03&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 6.0, &quot;flow_m3h&quot;: 40, &quot;temperature_c&quot;: 35, &quot;observed_at&quot;: &quot;2026-12-12T22:57:51Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-04&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 6.0, &quot;flow_m3h&quot;: 40, &quot;temperature_c&quot;: 35, &quot;observed_at&quot;: &quot;2026-12-12T23:02:51Z&quot;}
+ ],
+ &quot;mode&quot;: [
+  {&quot;event_id&quot;: &quot;C-1-m-1&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;mode&quot;: &quot;boost&quot;, &quot;observed_at&quot;: &quot;2026-12-12T22:59:51Z&quot;}
+ ],
+ &quot;valve&quot;: []}</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="boost-commands" aria-labelledby="boost-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: 88e27fb6-c90c-4734-9384-937f66415444
+run scheduled: ecfe3dcf-c420-4b4b-b06d-f2d5027a6c06
+run scheduled: 54b5c7b2-93ca-4f30-aea9-1d8a08cb1dad</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: badb2dc4-10ba-40a2-a62d-c295504da3bc
+run scheduled: dc83272b-99e0-470e-9275-579e08853b40
+run scheduled: 8faf326a-af17-49ed-8bf4-55fca4947012</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: 15431aec-16d3-4b94-98f2-06b8dcbd98b3
+run scheduled: 5984309f-c75d-459b-b04d-f0c14ed11bf4
+run scheduled: 746d2795-a675-4610-90fc-0e2d2f0a6158</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="boost-result" aria-labelledby="boost-result-tab" tabindex="0" hidden><dl class="facts"><dt>C-1 limits</dt><dd>Compresseur atelier · normal max 7 bar · boost max 8.8 bar · rise_bar 0.5 · flow_drop 20 · window 10 min</dd><dt>poll 2 · 14:10</dt><dd>served 2026-12-12T23:03:33Z · read: telemetry 9 · mode 3 · valve 3 · new decisions: 0 · in the inbox: 0</dd><dt>C-1</dt><dd>6.4 bar · 200 m³/h at 14:08 · normal since 08:00 · valve open · 10 min before: 6.4 bar, 200 m³/h at 13:58 · pressure_rise 0 · flow_fall 0</dd><dt>poll 3 · 14:20</dt><dd>served 2026-12-12T23:04:51Z · read: telemetry 15 · mode 4 · valve 3 · new decisions: 0 · in the inbox: 0</dd><dt>C-1</dt><dd>8.2 bar · 260 m³/h at 14:18 · boost since 14:15 · valve open · 10 min before: 6.4 bar, 200 m³/h at 14:08 · pressure_rise 1.8 · flow_fall -60</dd><dt>poll 4 · 14:30</dt><dd>served 2026-12-12T23:06:11Z · read: telemetry 21 · mode 4 · valve 3 · new decisions: 0 · in the inbox: 0</dd><dt>C-1</dt><dd>8.4 bar · 261 m³/h at 14:28 · boost since 14:15 · valve open · 10 min before: 8.2 bar, 260 m³/h at 14:18 · pressure_rise 0.2 · flow_fall -1</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, requests.log, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json, 1-assets.json, 2-assets.json, 3-assets.json, 4-assets.json, 5-assets.json, 6-assets.json, 7-assets.json, 8-assets.json, 9-assets.json, 10-assets.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-decide" aria-labelledby="decide-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="decide-title">Two reviews at the same poll: an overpressure, an incoherence</h2>
+      <p>The 14:40 poll brings two different facts.</p><ul class="prose-list"><li>H-1: 7.3 bar in normal mode, above its maximum, 7 bar</li><li>C-2: from 5.6 to 6.2 bar in 10 minutes, flow from 150 to 128 m³/h, valve open</li><li>C-1: 8.5 bar in boost, below its boost maximum: nothing</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>At the poll itself</strong><p>C-2&#x27;s incoherence is decided at 14:40, when the change happens.</p></div></li><li><span class="n">2</span><div><strong>The message cites</strong><p>Both readings, their change, the valve and the mode.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A change over 10 minutes opens a review, with the readings that show it.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Decide"><button type="button" role="tab" id="decide-source-tab" data-view="source" aria-controls="decide-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="decide-commands-tab" data-view="commands" aria-controls="decide-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="decide-result-tab" data-view="result" aria-controls="decide-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="decide-source" aria-labelledby="decide-source-tab" tabindex="0"><figure class="source"><figcaption>poll-5-added.json</figcaption><pre class="code">{&quot;served_at&quot;: &quot;2026-12-12T23:07:31Z&quot;,
+ &quot;telemetry&quot;: [
+  {&quot;reading_id&quot;: &quot;C-1-t-07&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.4, &quot;flow_m3h&quot;: 263, &quot;temperature_c&quot;: 51, &quot;observed_at&quot;: &quot;2026-12-12T23:00:31Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-1-t-08&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.5, &quot;flow_m3h&quot;: 262, &quot;temperature_c&quot;: 52, &quot;observed_at&quot;: &quot;2026-12-12T23:05:31Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-07&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 5.9, &quot;flow_m3h&quot;: 140, &quot;temperature_c&quot;: 39, &quot;observed_at&quot;: &quot;2026-12-12T23:00:31Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-08&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 6.2, &quot;flow_m3h&quot;: 128, &quot;temperature_c&quot;: 40, &quot;observed_at&quot;: &quot;2026-12-12T23:05:31Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-07&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 6.6, &quot;flow_m3h&quot;: 41, &quot;temperature_c&quot;: 38, &quot;observed_at&quot;: &quot;2026-12-12T23:00:31Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-08&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 7.3, &quot;flow_m3h&quot;: 40, &quot;temperature_c&quot;: 41, &quot;observed_at&quot;: &quot;2026-12-12T23:05:31Z&quot;}
+ ],
+ &quot;mode&quot;: [],
+ &quot;valve&quot;: []}</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="decide-commands" aria-labelledby="decide-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: d5be662d-58f2-42fa-9460-2ac626fa9b5b
+run scheduled: 148eb009-9d5c-40df-865a-b22d78f07144
+run scheduled: fb1e2adf-a1b2-4c7f-bcf8-a056111a42f7</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID     WHEN  PROCESS                 MESSAGE                                                                                                                                                             ENTITY_KEY
+45148  1min  pressure-over-normal-c  Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).  H-1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID     WHEN  PROCESS                MESSAGE                                                                                                                                                                                            ENTITY_KEY
+45147  1min  pressure-incoherent-c  Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).  C-2</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="decide-result" aria-labelledby="decide-result-tab" tabindex="0" hidden><dl class="facts"><dt>poll 5 · 14:40</dt><dd>served 2026-12-12T23:07:31Z · read: telemetry 27 · mode 4 · valve 3 · new decisions: 2 · in the inbox: 2</dd><dt>C-1</dt><dd>8.5 bar · 262 m³/h at 14:38 · boost since 14:15 · valve open · 10 min before: 8.4 bar, 261 m³/h at 14:28 · pressure_rise 0.1 · flow_fall -1</dd><dt>C-2</dt><dd>6.2 bar · 128 m³/h at 14:38 · normal since 08:00 · valve open · 10 min before: 5.6 bar, 150 m³/h at 14:28 · pressure_rise 0.6 · flow_fall 22</dd><dt>H-1</dt><dd>7.3 bar · 40 m³/h at 14:38 · normal since 08:00 · valve open · 10 min before: 6.1 bar, 40 m³/h at 14:28 · pressure_rise 1.2 · flow_fall 0</dd><dt>decision 45147</dt><dd>pressure-incoherent-c · key C-2 · open</dd><dt>message</dt><dd>Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).</dd><dt>pressure_rise</dt><dd>0.6 bar = formula(pressure_bar - pressure_bar_before)</dd><dt>flow_fall</dt><dd>22 m³/h = formula(flow_m3h_before - flow_m3h)</dd><dt>decision 45148</dt><dd>pressure-over-normal-c · key H-1 · open</dd><dt>message</dt><dd>Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, requests.log, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json, 1-assets.json, 2-assets.json, 3-assets.json, 4-assets.json, 5-assets.json, 6-assets.json, 7-assets.json, 8-assets.json, 9-assets.json, 10-assets.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-after" aria-labelledby="after-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="after-title">The PLC trips H-1, C-1 returns to normal: no new review</h2>
+      <p>Five more polls.</p><ul class="prose-list"><li>14:45: the PLC trips H-1; its job, not a review</li><li>14:50: C-2 rises another 0.7 bar; already under review, nothing more</li><li>14:59: C-1 returns to normal; its latest reading, 8.4 bar at 14:58, is from boost: not judged</li><li>15:05: the team closes C-2&#x27;s valve</li><li>15:15: H-1 restarts</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Entering, not staying</strong><p>One review when the asset enters the condition. None while it stays inside.</p></div></li><li><span class="n">2</span><div><strong>Still open</strong><p>No acknowledgement in this scenario: both reviews stay open.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A PLC trip and a reading taken before the mode open no review.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="After"><button type="button" role="tab" id="after-source-tab" data-view="source" aria-controls="after-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="after-commands-tab" data-view="commands" aria-controls="after-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="after-result-tab" data-view="result" aria-controls="after-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="after-source" aria-labelledby="after-source-tab" tabindex="0"><figure class="source"><figcaption>poll-6-added.json</figcaption><pre class="code">{&quot;served_at&quot;: &quot;2026-12-12T23:08:49Z&quot;,
+ &quot;telemetry&quot;: [
+  {&quot;reading_id&quot;: &quot;C-1-t-09&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.4, &quot;flow_m3h&quot;: 261, &quot;temperature_c&quot;: 52, &quot;observed_at&quot;: &quot;2026-12-12T23:01:49Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-1-t-10&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.4, &quot;flow_m3h&quot;: 262, &quot;temperature_c&quot;: 52, &quot;observed_at&quot;: &quot;2026-12-12T23:06:49Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-09&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 6.6, &quot;flow_m3h&quot;: 112, &quot;temperature_c&quot;: 42, &quot;observed_at&quot;: &quot;2026-12-12T23:01:49Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-10&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 6.9, &quot;flow_m3h&quot;: 96, &quot;temperature_c&quot;: 44, &quot;observed_at&quot;: &quot;2026-12-12T23:06:49Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-09&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 7.9, &quot;flow_m3h&quot;: 39, &quot;temperature_c&quot;: 44, &quot;observed_at&quot;: &quot;2026-12-12T23:01:49Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-10&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 1.5, &quot;flow_m3h&quot;: 0, &quot;temperature_c&quot;: 43, &quot;observed_at&quot;: &quot;2026-12-12T23:06:49Z&quot;}
+ ],
+ &quot;mode&quot;: [
+  {&quot;event_id&quot;: &quot;H-1-m-1&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;mode&quot;: &quot;tripped&quot;, &quot;observed_at&quot;: &quot;2026-12-12T23:03:49Z&quot;}
+ ],
+ &quot;valve&quot;: []}</pre></figure><figure class="source"><figcaption>poll-7-added.json</figcaption><pre class="code">{&quot;served_at&quot;: &quot;2026-12-12T23:10:09Z&quot;,
+ &quot;telemetry&quot;: [
+  {&quot;reading_id&quot;: &quot;C-1-t-11&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.3, &quot;flow_m3h&quot;: 261, &quot;temperature_c&quot;: 52, &quot;observed_at&quot;: &quot;2026-12-12T23:03:09Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-1-t-12&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 8.4, &quot;flow_m3h&quot;: 262, &quot;temperature_c&quot;: 52, &quot;observed_at&quot;: &quot;2026-12-12T23:08:09Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-11&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 7.2, &quot;flow_m3h&quot;: 85, &quot;temperature_c&quot;: 46, &quot;observed_at&quot;: &quot;2026-12-12T23:03:09Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-12&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 7.3, &quot;flow_m3h&quot;: 80, &quot;temperature_c&quot;: 47, &quot;observed_at&quot;: &quot;2026-12-12T23:08:09Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-11&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 0.4, &quot;flow_m3h&quot;: 0, &quot;temperature_c&quot;: 41, &quot;observed_at&quot;: &quot;2026-12-12T23:03:09Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-12&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 0.4, &quot;flow_m3h&quot;: 0, &quot;temperature_c&quot;: 39, &quot;observed_at&quot;: &quot;2026-12-12T23:08:09Z&quot;}
+ ],
+ &quot;mode&quot;: [
+  {&quot;event_id&quot;: &quot;C-1-m-2&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;mode&quot;: &quot;normal&quot;, &quot;observed_at&quot;: &quot;2026-12-12T23:09:09Z&quot;}
+ ],
+ &quot;valve&quot;: []}</pre></figure><figure class="source"><figcaption>poll-8-added.json</figcaption><pre class="code">{&quot;served_at&quot;: &quot;2026-12-12T23:11:29Z&quot;,
+ &quot;telemetry&quot;: [
+  {&quot;reading_id&quot;: &quot;C-1-t-13&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 6.9, &quot;flow_m3h&quot;: 205, &quot;temperature_c&quot;: 50, &quot;observed_at&quot;: &quot;2026-12-12T23:04:29Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-1-t-14&quot;, &quot;asset&quot;: &quot;C-1&quot;, &quot;pressure_bar&quot;: 6.6, &quot;flow_m3h&quot;: 201, &quot;temperature_c&quot;: 48, &quot;observed_at&quot;: &quot;2026-12-12T23:09:29Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-13&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 7.3, &quot;flow_m3h&quot;: 79, &quot;temperature_c&quot;: 47, &quot;observed_at&quot;: &quot;2026-12-12T23:04:29Z&quot;},
+  {&quot;reading_id&quot;: &quot;C-2-t-14&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;pressure_bar&quot;: 7.4, &quot;flow_m3h&quot;: 0, &quot;temperature_c&quot;: 45, &quot;observed_at&quot;: &quot;2026-12-12T23:09:29Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-13&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 0.4, &quot;flow_m3h&quot;: 0, &quot;temperature_c&quot;: 38, &quot;observed_at&quot;: &quot;2026-12-12T23:04:29Z&quot;},
+  {&quot;reading_id&quot;: &quot;H-1-t-14&quot;, &quot;asset&quot;: &quot;H-1&quot;, &quot;pressure_bar&quot;: 0.4, &quot;flow_m3h&quot;: 0, &quot;temperature_c&quot;: 37, &quot;observed_at&quot;: &quot;2026-12-12T23:09:29Z&quot;}
+ ],
+ &quot;mode&quot;: [],
+ &quot;valve&quot;: [
+  {&quot;event_id&quot;: &quot;C-2-v-1&quot;, &quot;asset&quot;: &quot;C-2&quot;, &quot;valve&quot;: &quot;closed&quot;, &quot;observed_at&quot;: &quot;2026-12-12T23:06:29Z&quot;}
+ ]}</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="after-commands" aria-labelledby="after-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: a6e628e9-629c-4aad-bb0a-765233af7757
+run scheduled: 2625e8cc-f542-4aa3-9794-3e462c59f5e9
+run scheduled: b151f4d2-76f3-4d13-8658-0f041c00dc24</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID     WHEN  PROCESS                 MESSAGE                                                                                                                                                             ENTITY_KEY
+45148  2min  pressure-over-normal-c  Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).  H-1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID     WHEN  PROCESS                MESSAGE                                                                                                                                                                                            ENTITY_KEY
+45147  2min  pressure-incoherent-c  Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).  C-2</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: 7f1d4bde-88ea-49e4-a31a-da6393c84521
+run scheduled: d077e796-b8a2-4ba2-b9d4-3229e983958f
+run scheduled: 5bc29c3b-f29b-4844-9c2e-7cb5eaf474f6</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID     WHEN  PROCESS                 MESSAGE                                                                                                                                                             ENTITY_KEY
+45148  3min  pressure-over-normal-c  Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).  H-1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID     WHEN  PROCESS                MESSAGE                                                                                                                                                                                            ENTITY_KEY
+45147  3min  pressure-incoherent-c  Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).  C-2</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: 8594e07c-b26f-43c8-91d5-016e7487aff1
+run scheduled: fc2b5235-84b5-41b4-a28d-774bf0f4b6fa
+run scheduled: e0aafefe-7e57-40ba-93da-314598295dce</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID     WHEN  PROCESS                 MESSAGE                                                                                                                                                             ENTITY_KEY
+45148  5min  pressure-over-normal-c  Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).  H-1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID     WHEN  PROCESS                MESSAGE                                                                                                                                                                                            ENTITY_KEY
+45147  5min  pressure-incoherent-c  Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).  C-2</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: 6cb3e16c-7bf0-4b93-95f0-31fec0a51d01
+run scheduled: 9d94c5a9-cd85-4a76-b19d-063b079aa6b5
+run scheduled: 2ddd0674-d73c-4b49-bb90-b5803754866d</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID     WHEN  PROCESS                 MESSAGE                                                                                                                                                             ENTITY_KEY
+45148  6min  pressure-over-normal-c  Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).  H-1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID     WHEN  PROCESS                MESSAGE                                                                                                                                                                                            ENTITY_KEY
+45147  6min  pressure-incoherent-c  Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).  C-2</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-pressure-platform-c</span>
+<span class="out">run scheduled: 47538faa-93f1-410e-bc55-d08844ba282c
+run scheduled: e86590dc-462a-4a57-b0d0-3b5a9bf048aa
+run scheduled: 7dd22a42-bd37-4256-9642-50d61e7cb9f9</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-normal-c</span>
+<span class="out">ID     WHEN  PROCESS                 MESSAGE                                                                                                                                                             ENTITY_KEY
+45148  7min  pressure-over-normal-c  Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).  H-1</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-over-boost-c</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process pressure-incoherent-c</span>
+<span class="out">ID     WHEN  PROCESS                MESSAGE                                                                                                                                                                                            ENTITY_KEY
+45147  7min  pressure-incoherent-c  Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).  C-2</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 45147</span>
+<span class="out">DECISION   45147 · pressure-incoherent-c · 2026-12-13 00:07 · open
+MESSAGE    Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).
+KEY        C-2
+READ       valve: open
+           mode: normal
+           reading_observed_at_before: 2026-12-12T22:55:31Z
+           mode_since: 2026-12-12T16:27:31Z
+           valve_since: 2026-12-12T16:27:31Z
+           rise_bar: 0.5 bar
+           flow_drop: 20 m³/h
+           label: Compresseur ligne 2
+           asset: C-2
+           pressure_bar: 6.2 bar · observed 2026-12-13 00:05
+           flow_m3h: 128 m³/h · observed 2026-12-13 00:05
+           reading_observed_at: 2026-12-12T23:05:31Z
+           pressure_bar_before: 5.6 bar · observed 2026-12-12 23:55
+           flow_m3h_before: 150 m³/h · observed 2026-12-12 23:55
+DATA AS OF 2026-12-13 00:02 (held by scenario-pressure-register-c/assets)
+COMPOSED   pressure_rise: 0.6 bar  (formula(pressure_bar - pressure_bar_before); pressure_bar ← the row; pressure_bar_before ← the row)
+           flow_fall: 22 m³/h  (formula(flow_m3h_before - flow_m3h); flow_m3h_before ← the row; flow_m3h ← the row)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 45148</span>
+<span class="out">DECISION   45148 · pressure-over-normal-c · 2026-12-13 00:07 · open
+MESSAGE    Groupe hydraulique presse (H-1): 7.3 bar above its normal maximum 7 — 40 m³/h, mode normal since 2026-12-12T16:27:31Z, valve open (measured 2026-12-12T23:05:31Z).
+KEY        H-1
+READ       mode: normal
+           reading_observed_at: 2026-12-12T23:05:31Z
+           mode_since: 2026-12-12T16:27:31Z
+           pressure_bar: 7.3 bar · observed 2026-12-13 00:05
+           pressure_max_normal: 7
+           label: Groupe hydraulique presse
+           asset: H-1
+           flow_m3h: 40 m³/h · observed 2026-12-13 00:05
+           valve: open
+DATA AS OF 2026-12-13 00:02 (held by scenario-pressure-register-c/assets)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run list --connector scenario-pressure-platform-c</span>
+<span class="out">ID        CONNECTOR                     ENDPOINT   STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             COVERAGE          EVALUATED
+7dd22a42  scenario-pressure-platform-c  valve      Completed  4   4    0        0             2026-12-13 00:14  2026-12-13 00:14  2026-12-13 00:14  yes
+e86590dc  scenario-pressure-platform-c  telemetry  Completed  57  57   0        0             2026-12-13 00:14  2026-12-13 00:14  2026-12-13 00:14  yes
+47538faa  scenario-pressure-platform-c  mode       Completed  7   7    0        0             2026-12-13 00:14  2026-12-13 00:14  2026-12-13 00:14  yes
+2ddd0674  scenario-pressure-platform-c  valve      Completed  4   4    0        0             2026-12-13 00:12  2026-12-13 00:12  2026-12-13 00:12  yes
+9d94c5a9  scenario-pressure-platform-c  telemetry  Completed  51  51   0        0             2026-12-13 00:12  2026-12-13 00:12  2026-12-13 00:12  yes
+6cb3e16c  scenario-pressure-platform-c  mode       Completed  7   7    0        0             2026-12-13 00:12  2026-12-13 00:12  2026-12-13 00:12  yes
+e0aafefe  scenario-pressure-platform-c  valve      Completed  4   4    0        0             2026-12-13 00:11  2026-12-13 00:11  2026-12-13 00:11  yes
+fc2b5235  scenario-pressure-platform-c  telemetry  Completed  45  45   0        0             2026-12-13 00:11  2026-12-13 00:11  2026-12-13 00:11  yes
+8594e07c  scenario-pressure-platform-c  mode       Completed  6   6    0        0             2026-12-13 00:11  2026-12-13 00:11  2026-12-13 00:11  yes
+5bc29c3b  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:10  2026-12-13 00:10  2026-12-13 00:10  yes
+d077e796  scenario-pressure-platform-c  telemetry  Completed  39  39   0        0             2026-12-13 00:10  2026-12-13 00:10  2026-12-13 00:10  yes
+7f1d4bde  scenario-pressure-platform-c  mode       Completed  6   6    0        0             2026-12-13 00:10  2026-12-13 00:10  2026-12-13 00:10  yes
+b151f4d2  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:08  2026-12-13 00:08  2026-12-13 00:08  yes
+2625e8cc  scenario-pressure-platform-c  telemetry  Completed  33  33   0        0             2026-12-13 00:08  2026-12-13 00:08  2026-12-13 00:08  yes
+a6e628e9  scenario-pressure-platform-c  mode       Completed  5   5    0        0             2026-12-13 00:08  2026-12-13 00:08  2026-12-13 00:08  yes
+fb1e2adf  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:07  2026-12-13 00:07  2026-12-13 00:07  yes
+148eb009  scenario-pressure-platform-c  telemetry  Completed  27  27   0        0             2026-12-13 00:07  2026-12-13 00:07  2026-12-13 00:07  yes
+d5be662d  scenario-pressure-platform-c  mode       Completed  4   4    0        0             2026-12-13 00:07  2026-12-13 00:07  2026-12-13 00:07  yes
+746d2795  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:06  2026-12-13 00:06  2026-12-13 00:06  yes
+5984309f  scenario-pressure-platform-c  telemetry  Completed  21  21   0        0             2026-12-13 00:06  2026-12-13 00:06  2026-12-13 00:06  yes
+15431aec  scenario-pressure-platform-c  mode       Completed  4   4    0        0             2026-12-13 00:06  2026-12-13 00:06  2026-12-13 00:06  yes
+8faf326a  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:04  2026-12-13 00:04  2026-12-13 00:04  yes
+dc83272b  scenario-pressure-platform-c  telemetry  Completed  15  15   0        0             2026-12-13 00:04  2026-12-13 00:04  2026-12-13 00:04  yes
+badb2dc4  scenario-pressure-platform-c  mode       Completed  4   4    0        0             2026-12-13 00:04  2026-12-13 00:04  2026-12-13 00:04  yes
+54b5c7b2  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:03  2026-12-13 00:03  2026-12-13 00:03  yes
+ecfe3dcf  scenario-pressure-platform-c  telemetry  Completed  9   9    0        0             2026-12-13 00:03  2026-12-13 00:03  2026-12-13 00:03  yes
+88e27fb6  scenario-pressure-platform-c  mode       Completed  3   3    0        0             2026-12-13 00:03  2026-12-13 00:03  2026-12-13 00:03  yes
+a66eef90  scenario-pressure-platform-c  valve      Completed  3   3    0        0             2026-12-13 00:02  2026-12-13 00:02  2026-12-13 00:02  —
+29fed3e9  scenario-pressure-platform-c  telemetry  Completed  3   3    0        0             2026-12-13 00:02  2026-12-13 00:02  2026-12-13 00:02  —
+db900ace  scenario-pressure-platform-c  mode       Completed  3   3    0        0             2026-12-13 00:02  2026-12-13 00:02  2026-12-13 00:02  —</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="after-result" aria-labelledby="after-result-tab" tabindex="0" hidden><dl class="facts"><dt>poll 6 · 14:50</dt><dd>served 2026-12-12T23:08:49Z · read: telemetry 33 · mode 5 · valve 3 · new decisions: 0 · in the inbox: 2</dd><dt>C-1</dt><dd>8.4 bar · 262 m³/h at 14:48 · boost since 14:15 · valve open · 10 min before: 8.5 bar, 262 m³/h at 14:38 · pressure_rise -0.1 · flow_fall 0</dd><dt>C-2</dt><dd>6.9 bar · 96 m³/h at 14:48 · normal since 08:00 · valve open · 10 min before: 6.2 bar, 128 m³/h at 14:38 · pressure_rise 0.7 · flow_fall 32</dd><dt>H-1</dt><dd>1.5 bar · 0 m³/h at 14:48 · tripped since 14:45 · valve open · 10 min before: 7.3 bar, 40 m³/h at 14:38 · pressure_rise -5.8 · flow_fall 40</dd><dt>poll 7 · 15:00</dt><dd>served 2026-12-12T23:10:09Z · read: telemetry 39 · mode 6 · valve 3 · new decisions: 0 · in the inbox: 2</dd><dt>C-1</dt><dd>8.4 bar · 262 m³/h at 14:58 · normal since 14:59 · valve open · 10 min before: 8.4 bar, 262 m³/h at 14:48 · pressure_rise 0 · flow_fall 0 · reading taken before its normal mode began</dd><dt>C-2</dt><dd>7.3 bar · 80 m³/h at 14:58 · normal since 08:00 · valve open · 10 min before: 6.9 bar, 96 m³/h at 14:48 · pressure_rise 0.4 · flow_fall 16</dd><dt>H-1</dt><dd>0.4 bar · 0 m³/h at 14:58 · tripped since 14:45 · valve open · 10 min before: 1.5 bar, 0 m³/h at 14:48 · pressure_rise -1.1 · flow_fall 0</dd><dt>poll 8 · 15:10</dt><dd>served 2026-12-12T23:11:29Z · read: telemetry 45 · mode 6 · valve 4 · new decisions: 0 · in the inbox: 2</dd><dt>C-1</dt><dd>6.6 bar · 201 m³/h at 15:08 · normal since 14:59 · valve open · 10 min before: 8.4 bar, 262 m³/h at 14:58 · pressure_rise -1.8 · flow_fall 61</dd><dt>C-2</dt><dd>7.4 bar · 0 m³/h at 15:08 · normal since 08:00 · valve closed · 10 min before: 7.3 bar, 80 m³/h at 14:58 · pressure_rise 0.1 · flow_fall 80</dd><dt>H-1</dt><dd>0.4 bar · 0 m³/h at 15:08 · tripped since 14:45 · valve open · 10 min before: 0.4 bar, 0 m³/h at 14:58 · pressure_rise 0 · flow_fall 0</dd><dt>poll 9 · 15:20</dt><dd>served 2026-12-12T23:12:49Z · read: telemetry 51 · mode 7 · valve 4 · new decisions: 0 · in the inbox: 2</dd><dt>C-1</dt><dd>6.4 bar · 200 m³/h at 15:18 · normal since 14:59 · valve open · 10 min before: 6.6 bar, 201 m³/h at 15:08 · pressure_rise -0.2 · flow_fall 1</dd><dt>C-2</dt><dd>7.4 bar · 0 m³/h at 15:18 · normal since 08:00 · valve closed · 10 min before: 7.4 bar, 0 m³/h at 15:08 · pressure_rise 0 · flow_fall 0</dd><dt>H-1</dt><dd>5.8 bar · 38 m³/h at 15:18 · normal since 15:15 · valve open · 10 min before: 0.4 bar, 0 m³/h at 15:08 · pressure_rise 5.4 · flow_fall -38</dd><dt>poll 10 · 15:30</dt><dd>served 2026-12-12T23:14:09Z · read: telemetry 57 · mode 7 · valve 4 · new decisions: 0 · in the inbox: 2</dd><dt>C-1</dt><dd>6.4 bar · 200 m³/h at 15:28 · normal since 14:59 · valve open · 10 min before: 6.4 bar, 200 m³/h at 15:18 · pressure_rise 0 · flow_fall 0</dd><dt>C-2</dt><dd>7.4 bar · 0 m³/h at 15:28 · normal since 08:00 · valve closed · 10 min before: 7.4 bar, 0 m³/h at 15:18 · pressure_rise 0 · flow_fall 0</dd><dt>H-1</dt><dd>6 bar · 40 m³/h at 15:28 · normal since 15:15 · valve open · 10 min before: 5.8 bar, 38 m³/h at 15:18 · pressure_rise 0.2 · flow_fall -2</dd><dt>decisions at the end</dt><dd>45147 pressure-incoherent-c C-2 open · 45148 pressure-over-normal-c H-1 open</dd><dt>requests answered</dt><dd>GET /api/v1/telemetry ×10 · GET /api/v1/mode ×10 · GET /api/v1/valve ×10 · GET /api/v1/assets ×1</dd><dt>stream runs</dt><dd>30 · every one Completed</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, requests.log, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json, 1-assets.json, 2-assets.json, 3-assets.json, 4-assets.json, 5-assets.json, 6-assets.json, 7-assets.json, 8-assets.json, 9-assets.json, 10-assets.json · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>lumnik is not the safety loop. It trips nothing and restarts nothing: the PLC does. A review is for maintenance.</li><li>“Incoherent” is a declared combination, not a diagnosis. A clogged filter, a valve closing downstream or a failing sensor give the same readings; the review cites them.</li><li>A mode is what the motor reports. lumnik does not tell whether boost was needed.</li><li>One window: the latest reading against the one 10 minutes before. A slope over more readings would be another rule.</li><li>The incoherence condition reads the normal mode. A condition has no “or”: in boost, it would take a second Process.</li><li>The story spans 90 minutes, 14:00 to 15:30; the replay serves its ten polls in about fifteen minutes. Every instant is moved by the same amount: the messages cite the replay&#x27;s time, the page the story&#x27;s.</li><li>Replayed on 13 December 2026 on the self-host stack, lumnik main 0ae912930. Assets, readings and events are synthetic.</li></ul></section>
+  </div>
+  <article role="tabpanel" class="page-panel brief" id="brief" aria-labelledby="brief-tab"><section class="brief-slide"><p class="brief-kicker">Industry · maintenance</p><h2>The pressure rises, the flow falls, the valve is open.</h2><p class="brief-lead">A high pressure is not always an anomaly.</p><p>In 10 minutes, C-2 goes from 5.6 to 6.2 bar; its flow drops from 150 to 128 m³/h.</p><p class="brief-note">Fictional plant · synthetic data</p></section><section class="brief-slide"><p class="brief-kicker">The problem</p><h2>The right threshold depends on the mode.</h2><ul class="brief-list tone-cyan"><li>In boost, 8.4 bar is expected on C-1.</li><li>In normal mode, 7.3 bar on H-1 is not.</li><li>Pressure rising while flow falls, valve open: a different fact.</li></ul></section><section class="brief-slide"><p class="brief-kicker">Nothing is changed</p><h2>The PLC keeps the plant safe.</h2><ul class="brief-list tone-green"><li>The device platform keeps every reading with its instant.</li><li>The maintenance register keeps the limits per mode.</li><li>lumnik stops and restarts no machine.</li></ul></section><section class="brief-slide"><p class="brief-kicker">What it took to write</p><pre class="brief-code"><code>latest_by: observed_at
+previous: &quot;{window_minutes}m&quot;</code></pre><h2>The record also keeps the reading from 10 minutes before.</h2><p>The whole scenario fits in 6 declaration files, 184 lines.</p></section><section class="brief-slide"><p class="brief-kicker">What the team receives</p><h2>One review, with the readings, their change and the mode.</h2><figure class="brief-quote"><figcaption>Decision inbox</figcaption><blockquote>Compresseur ligne 2 (C-2): pressure incoherent — 6.2 bar with 128 m³/h, +0.6 bar while the flow fell 22 m³/h since 2026-12-12T22:55:31Z, valve open, mode normal (measured 2026-12-12T23:05:31Z).</blockquote></figure><p class="brief-note">Real message, replay of 13 December 2026.</p></section><section class="brief-slide"><p class="brief-kicker">The mode counts</p><h2>A reading taken before the mode is not judged against it.</h2><ul class="brief-list tone-green"><li>C-1 returns to normal mode at 14:59.</li><li>Its latest reading, 8.4 bar, is from 14:58, in boost.</li><li>No review: the next reading, 6.6 bar, is within its limit.</li></ul></section><section class="brief-slide"><p class="brief-kicker">The limit</p><h2>lumnik is not the plant&#x27;s safety system.</h2><ul class="brief-list tone-yellow"><li>The PLC trips and restarts; lumnik opens a review.</li><li>“Incoherent” is a declared combination, not a diagnosis.</li><li>Clogged filter, closing valve downstream, failing sensor: the same readings.</li></ul></section><section class="brief-slide"><p class="brief-kicker">Try it</p><h2>The scenario replays end to end.</h2><p>REST platform, register, entity, three Processes: every step is published with its output.</p></section></article>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>

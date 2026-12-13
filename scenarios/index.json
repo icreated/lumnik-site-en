@@ -87,6 +87,26 @@
       "evidenceDigest": "sha256:8844614cf57d6d22a5c1a93652d3511566228fb5c28d7d6233b40593d2dc6ba4"
     },
     {
+      "slug": "air-degraded-while-occupied",
+      "title": "The air stays bad while the room is occupied",
+      "goal": "Be called when an occupied room stays above its CO₂ limit for 30 minutes, not for a short peak, and know when its sensor goes quiet.",
+      "lede": "A building operator watches the air of three rooms. Each room has three devices, each at its own pace: a CO₂ sensor, an occupancy sensor, the fan's commands. The device platform keeps every observation with the instant it was taken.\n- one record per room, with each stream's latest observation\n- Curie: 30 minutes above 1000 ppm, room occupied: one decision\n- Lovelace: a short peak, no decision\n- Plateau: sensor silent, room occupied: the air is no longer attested\n- replayed minute for minute: one poll every 10 minutes",
+      "tags": {
+        "domain": [
+          "Building",
+          "Indoor air"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-13",
+      "evidenceDigest": "sha256:6995e7ad6affbfaa5079b4244e881a22a6d4a617c9a20b68c9c78f2fe0bf252b"
+    },
+    {
       "slug": "app-inventory-urls",
       "title": "An application inventory with hand-typed URLs",
       "goal": "Split each URL into server, port and environment, to know what runs on a server and what is still in staging.",
@@ -283,6 +303,26 @@
       "edition": "open",
       "replayedAt": "2026-11-06",
       "evidenceDigest": "sha256:18872fe713e49ae8f6f57150ad67f8f2f66a2df6e68080ddd00426700c52724f"
+    },
+    {
+      "slug": "cold-chain-lot-exposure",
+      "title": "The cold room warmed up: which lots need a review?",
+      "goal": "Get a review for each lot that stayed too long above its product's maximum while it was in the room, even a lot already taken out, and know when a probe goes silent.",
+      "lede": "A distributor watches a cold room and a refrigerated truck. The probes' platform sends the temperatures and the doors. The warehouse system says which lot is where, put in and taken out when. The quality register gives each product its maximum, the minutes it tolerates above it, and the probe silence it tolerates.\n- L-102, minced meat: 2 minutes above 4 °C before it was taken out, reviewed though gone\n- L-101, yoghurts: 24 minutes above 6 °C against 15 tolerated, reviewed\n- the apples, a lot taken out before, a lot put in after: nothing\n- the truck's probe silent for 19 minutes: temperature not attested for its yoghurts\n- replayed poll by poll, one poll every 10 minutes of the story",
+      "tags": {
+        "domain": [
+          "Cold chain",
+          "Quality"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-13",
+      "evidenceDigest": "sha256:80d5322df2bcbd61a2cf922851b90e2325cd3db41f4b1cade7a1a3a775ceb39d"
     },
     {
       "slug": "complaints-vs-revenue-concentration",
@@ -848,6 +888,27 @@
       "edition": "pro",
       "replayedAt": "2026-11-21",
       "evidenceDigest": "sha256:8e20692f3be62bed55750d613d090990980882765bf9f0497eb519a627ff825c"
+    },
+    {
+      "slug": "fire-coverage-degraded",
+      "title": "A fire detector has gone quiet: is its zone still covered?",
+      "goal": "Get one maintenance decision per zone whose detector went silent, naming the detector to visit, and a single one when a whole site goes silent.",
+      "lede": "A facility manager maintains the fire detection of two sites. The certified fire panel stays the authority on alarms and evacuation: lumnik is not a safety system. It watches maintenance: each detector sends a heartbeat to its gateway.\n- a silent detector: its zone's coverage is no longer attested\n- one decision per zone, naming the silent detector\n- a whole site silent: one decision for its gateway, none for its zones\n- low battery, disabled zone, overdue inspection: one decision each",
+      "tags": {
+        "domain": [
+          "Fire safety",
+          "Maintenance"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-13",
+      "evidenceDigest": "sha256:6f0a07f2c0cbdc6b792c925380063ddba3645f14b430141c257c37f89066e8e2"
     },
     {
       "slug": "firebird-delphi-stock",
@@ -1591,6 +1652,27 @@
       "evidenceDigest": "sha256:1c6db9c7e305e1e745954e2b67b60cebf581624c94bc3352e26b01fab0a0a9c0"
     },
     {
+      "slug": "pool-water-unsafe-combination",
+      "title": "pH too high, chlorine too low, or a reading too old: disinfection is no longer guaranteed",
+      "goal": "Get an intervention when a basin enters the combination its operator declares unsafe, or when its reading is too old to judge: once per entry, and the intervention list by SFTP.",
+      "lede": "A pool-maintenance company follows five basins. A device platform keeps each probe's last reading, with the time it was taken. The operator's configuration gives each basin's treatment and limits.\n- pH above its max and disinfectant below its min: disinfection not guaranteed\n- a reading older than 12 h: the basin is unknown, never safe\n- one decision when a basin enters, nothing while it stays\n- six polls, four decisions, one intervention file by SFTP",
+      "tags": {
+        "domain": [
+          "Pools",
+          "Water quality"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Process",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-12",
+      "evidenceDigest": "sha256:8509e916d5174d4abf32fa714f93ef163c22c386f41845a8793017a47cf5a28f"
+    },
+    {
       "slug": "portfolio-becomes-concentrated",
       "title": "Legacy sales: one customer carries 44% of a salesperson's revenue, and the total does not say so",
       "goal": "Be told the week a customer reaches 40% or more of its salesperson's revenue, in a portfolio of at least 100 000 €, with its figures, and nothing while it stays there.",
@@ -1632,6 +1714,26 @@
       "edition": "open",
       "replayedAt": "2026-12-11",
       "evidenceDigest": "sha256:acba0da70b5d9ba4b3729d174adf5bc66849d6d92e7885a0a7b1ad6d795ba63b"
+    },
+    {
+      "slug": "pressure-system-incoherent",
+      "title": "A high pressure can be expected; a pressure that rises while the flow falls is not",
+      "goal": "Get a maintenance review, with the readings, their change over 10 minutes and the motor's mode, when the pressure rises and the flow falls with the valve open; none for a pressure expected in its mode.",
+      "lede": "A plant watches three pressure assets. A device platform keeps every reading, every change of the motor's mode and every valve movement, with the instant it happened. The maintenance register gives each asset its limits, per mode. The PLC protects the plant; lumnik is not in that loop.\n- C-1 in boost, up to 8.5 bar: expected in this mode, no review\n- H-1 at 7.3 bar in normal mode: an overpressure review\n- C-2: +0.6 bar and −22 m³/h in 10 minutes, valve open: an incoherence review\n- the PLC trips H-1: its job, no review",
+      "tags": {
+        "domain": [
+          "Industry",
+          "Maintenance"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Process"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-13",
+      "evidenceDigest": "sha256:24715419aa93d6ccc33d62740a7f1451aad82dc70c44070ffa0ecf9915a0b09d"
     },
     {
       "slug": "progress-openedge-customers",
