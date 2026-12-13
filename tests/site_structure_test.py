@@ -558,5 +558,19 @@ class ScenarioPagesTest(unittest.TestCase):
                     self.assertNotIn(word.lower(), text)
 
 
+
+class SchemasTest(unittest.TestCase):
+    """A schema lumnik publishes is served at its own $id: a tool that follows the id finds the file. Each one is the
+    lumnik hub's file byte for byte; the hub's release lanes compare the served copy with it."""
+
+    def test_the_lux_schema_is_served(self):
+        self.assertTrue((ROOT / "schemas" / "lux-v1.schema.json").is_file())
+
+    def test_each_schema_names_its_own_address(self):
+        for path in sorted((ROOT / "schemas").glob("*.json")):
+            with self.subTest(schema=path.name):
+                schema = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(schema.get("$id"), f"https://lumnik.io/schemas/{path.name}")
+
 if __name__ == "__main__":
     unittest.main()
