@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The air stays bad while the room is occupied — lumnik</title>
+<meta name="description" content="Be called when an occupied room stays above its CO₂ limit for 30 minutes, not for a short peak, and know when its sensor goes quiet. A building operator watches the air of three rooms. Each room has three devices, each at its own pace: a CO₂ sensor, an occupancy sensor, the fan&#x27;s commands. The device platform keeps every observation with the instant it was taken. One record per room, with each stream&#x27;s latest observation. Curie: 30 minutes above 1000 ppm, room occupied: one decision. Lovelace: a short peak, no decision. Plateau: sensor silent, room occupied: the air is no longer attested. Replayed minute for minute: one poll every 10 minutes.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/scenario.css">
+<link rel="canonical" href="https://lumnik.io/scenarios/air-degraded-while-occupied/">
+<link rel="alternate" hreflang="en" href="https://lumnik.io/scenarios/air-degraded-while-occupied/">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">lumnik<span class="dot">.</span> <span class="crumb">/ scenarios</span></a>
+<span class="meta"><a href="../">All scenarios</a></span></header>
+<main>
+  <section class="hero">
+    <h1>The air stays bad while the room is occupied</h1>
+    <p class="goal"><strong>Goal</strong> Be called when an occupied room stays above its CO₂ limit for 30 minutes, not for a short peak, and know when its sensor goes quiet.</p>
+    <p class="lede">A building operator watches the air of three rooms. Each room has three devices, each at its own pace: a CO₂ sensor, an occupancy sensor, the fan&#x27;s commands. The device platform keeps every observation with the instant it was taken.</p><ul class="lede-list"><li>one record per room, with each stream&#x27;s latest observation</li><li>Curie: 30 minutes above 1000 ppm, room occupied: one decision</li><li>Lovelace: a short peak, no decision</li><li>Plateau: sensor silent, room occupied: the air is no longer attested</li><li>replayed minute for minute: one poll every 10 minutes</li></ul>
+    <ul class="tags"><li class="tag edition edition-open"><a href="https://docs.lumnik.io/editions/">lumnik Open</a></li><li class="tag">Building</li><li class="tag">Indoor air</li><li class="tag kind">Connector</li><li class="tag kind">Entity</li><li class="tag kind">Process</li></ul>
+  </section>
+  <div role="tablist" class="page-tabs" aria-label="The air stays bad while the room is occupied">
+    <button type="button" role="tab" id="walkthrough-tab" aria-controls="walkthrough" aria-selected="true" tabindex="0">Scenario</button>
+    <button type="button" role="tab" id="brief-tab" aria-controls="brief" aria-selected="false" tabindex="-1">Essentials</button>
+  </div>
+  <div role="tabpanel" class="page-panel" id="walkthrough" aria-labelledby="walkthrough-tab">
+  <nav class="steps-nav" aria-label="Steps"><a href="#step-connect" data-step="connect" aria-current="step"><span class="num">1 · Connect</span><span class="sub">Platform + register</span></a><a href="#step-room" data-step="room"><span class="num">2 · Fuse</span><span class="sub">The room entity</span></a><a href="#step-rules" data-step="rules"><span class="num">3 · Declare</span><span class="sub">Three rules</span></a><a href="#step-hold" data-step="hold"><span class="num">4 · Hold</span><span class="sub">Polls 2 to 4</span></a><a href="#step-decide" data-step="decide"><span class="num">5 · Decide</span><span class="sub">Poll 5</span></a><a href="#step-silent" data-step="silent"><span class="num">6 · Silent sensor</span><span class="sub">Polls 6 and 7</span></a><a href="#step-late" data-step="late"><span class="num">7 · Late</span><span class="sub">Polls 8 to 10</span></a></nav>
+  <section class="step" id="step-connect" aria-labelledby="connect-title">
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="connect-title">Three streams per room, and the operator&#x27;s limits</h2>
+      <p>The device platform keeps every observation with the instant it was taken. It reduces nothing. The operator&#x27;s register gives each room its own limits.</p><ul class="prose-list"><li>unique_key: one row per observation, never overwritten by the next</li><li>observed_at: when the sensor took it, not when it arrived</li><li>incremental: each poll reads the whole stream again</li><li>hold_minutes: how long the room must stay above its limit before anyone is called</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Three paces</strong><p>CO₂ every 5 minutes; occupancy and the fan when they change.</p></div></li><li><span class="n">2</span><div><strong>Per room</strong><p>Curie and Lovelace: 1000 ppm. Plateau: 1200 ppm.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Each stream lands as it is, one row per observation.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Connect"><button type="button" role="tab" id="connect-source-tab" data-view="source" aria-controls="connect-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="connect-manifest-tab" data-view="manifest" aria-controls="connect-manifest" aria-selected="false" tabindex="-1">Manifests</button><button type="button" role="tab" id="connect-result-tab" data-view="result" aria-controls="connect-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="connect-source" aria-labelledby="connect-source-tab" tabindex="0"><figure class="source"><figcaption>rooms.json</figcaption><pre class="code">{
+ &quot;rooms&quot;: [
+  {
+   &quot;room&quot;: &quot;R-101&quot;,
+   &quot;label&quot;: &quot;Salle Curie&quot;,
+   &quot;kind&quot;: &quot;meeting&quot;,
+   &quot;co2_max&quot;: 1000,
+   &quot;hold_minutes&quot;: 30,
+   &quot;reading_valid_minutes&quot;: 15,
+   &quot;ventilation_effect_minutes&quot;: 20
+  },
+  {
+   &quot;room&quot;: &quot;R-102&quot;,
+   &quot;label&quot;: &quot;Salle Lovelace&quot;,
+   &quot;kind&quot;: &quot;meeting&quot;,
+   &quot;co2_max&quot;: 1000,
+   &quot;hold_minutes&quot;: 30,
+   &quot;reading_valid_minutes&quot;: 15,
+   &quot;ventilation_effect_minutes&quot;: 20
+  },</pre><p class="source-more">… 11 more lines</p></figure><figure class="source"><figcaption>poll-1.json</figcaption><pre class="code">{
+ &quot;served_at&quot;: &quot;2026-12-12T23:03:36Z&quot;,
+ &quot;co2&quot;: [
+  {
+   &quot;reading_id&quot;: &quot;R-101-co2-00&quot;,
+   &quot;room&quot;: &quot;R-101&quot;,
+   &quot;co2_ppm&quot;: 850,
+   &quot;observed_at&quot;: &quot;2026-12-12T23:03:36Z&quot;
+  },
+  {
+   &quot;reading_id&quot;: &quot;R-102-co2-00&quot;,
+   &quot;room&quot;: &quot;R-102&quot;,
+   &quot;co2_ppm&quot;: 600,
+   &quot;observed_at&quot;: &quot;2026-12-12T23:03:36Z&quot;
+  },
+  {
+   &quot;reading_id&quot;: &quot;R-201-co2-00&quot;,
+   &quot;room&quot;: &quot;R-201&quot;,
+   &quot;co2_ppm&quot;: 900,
+   &quot;observed_at&quot;: &quot;2026-12-12T23:03:36Z&quot;</pre><p class="source-more">… 43 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-manifest" id="connect-manifest" aria-labelledby="connect-manifest-tab" tabindex="0" hidden><div class="file"><span class="filename">manifests/10-platform.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 10-platform.yaml — the building&#x27;s device platform: three streams of observations per room, each kept whole, one row</span></span><span class="line"><span class="comment"># per observation (its id), with the instant it was taken. The platform reduces nothing: the hub does (30-room.yaml).</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-air-platform-a</span><span class="line">  <span class="key">connector_type</span>: rest-generic</span><span class="line">  <span class="key">scopes</span>: [air-quality-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">base_url</span>: http://host.docker.internal:18099</span><span class="line">  <span class="key">endpoints</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: co2</span><span class="line">      <span class="key">path</span>: /api/v1/co2</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_air_co2_a</span><span class="line hl">        <span class="key">unique_key</span>: $.reading_id</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: reading_id, path: $.reading_id, type: text }</span><span class="line">          - { name: room, path: $.room, type: text }</span><span class="line">          - { name: co2_ppm, path: $.co2_ppm, type: decimal }</span><span class="line hl">          - { name: observed_at, path: $.observed_at, type: timestamptz }</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: occupancy</span><span class="line">      <span class="key">path</span>: /api/v1/occupancy</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_air_occupancy_a</span><span class="line hl">        <span class="key">unique_key</span>: $.event_id</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: event_id, path: $.event_id, type: text }</span><span class="line">          - { name: room, path: $.room, type: text }</span><span class="line">          - { name: occupied, path: $.occupied, type: text }</span><span class="line hl">          - { name: observed_at, path: $.observed_at, type: timestamptz }</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: ventilation</span><span class="line">      <span class="key">path</span>: /api/v1/ventilation</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_air_ventilation_a</span><span class="line hl">        <span class="key">unique_key</span>: $.command_id</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: command_id, path: $.command_id, type: text }</span><span class="line">          - { name: room, path: $.room, type: text }</span><span class="line">          - { name: fan, path: $.fan, type: text }</span><span class="line hl">          - { name: observed_at, path: $.observed_at, type: timestamptz }</span></code></pre><div class="file"><span class="filename">manifests/20-register.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 20-register.yaml — the building operator&#x27;s register: each room&#x27;s kind and its own limits.</span></span><span class="line"><span class="key">apiVersion</span>: connectors.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Connector</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: scenario-air-register-a</span><span class="line">  <span class="key">connector_type</span>: rest-generic</span><span class="line">  <span class="key">scopes</span>: [air-quality-a]</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">base_url</span>: http://host.docker.internal:18099</span><span class="line">  <span class="key">endpoints</span>:</span><span class="line">    <span class="dash">-</span> <span class="key">id</span>: rooms</span><span class="line">      <span class="key">path</span>: /api/v1/rooms</span><span class="line">      <span class="key">method</span>: GET</span><span class="line">      <span class="key">pagination</span>: { kind: none, response_path: $.items }</span><span class="line">      <span class="key">incremental</span>: { mode: full }</span><span class="line">      <span class="key">target</span>:</span><span class="line">        <span class="key">kind</span>: hybrid</span><span class="line">        <span class="key">table</span>: connector.scenario_air_room_reg_a</span><span class="line hl">        <span class="key">unique_key</span>: $.room</span><span class="line">        <span class="key">promote</span>:</span><span class="line">          - { name: room, path: $.room, type: text }</span><span class="line">          - { name: label, path: $.label, type: text }</span><span class="line">          - { name: kind, path: $.kind, type: text }</span><span class="line">          - { name: co2_max, path: $.co2_max, type: decimal }</span><span class="line hl">          - { name: hold_minutes, path: $.hold_minutes, type: integer }</span><span class="line">          - { name: reading_valid_minutes, path: $.reading_valid_minutes, type: integer }</span><span class="line">          - { name: ventilation_effect_minutes, path: $.ventilation_effect_minutes, type: integer }</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="connect-result" aria-labelledby="connect-result-tab" tabindex="0" hidden><dl class="facts"><dt>scenario-air-platform-d · co2</dt><dd>Completed · IN 3 · OUT 3</dd><dt>scenario-air-platform-d · ventilation</dt><dd>Completed · IN 3 · OUT 3</dd><dt>scenario-air-platform-d · occupancy</dt><dd>Completed · IN 3 · OUT 3</dd><dt>scenario-air-register-d · rooms</dt><dd>Completed · IN 3 · OUT 3</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-room" aria-labelledby="room-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="room-title">One record per room, with each stream&#x27;s newest observation</h2>
+      <p>The entity gives one record per room: its limits, beside the latest CO₂ reading, occupancy event and fan command.</p><ul class="prose-list"><li>latest_by: keeps the newest observation by the instant it was taken, not the last to arrive</li><li>valid_for: past 15 minutes, no rule reads the CO₂ value any more</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>By instant taken</strong><p>A reading that arrives late never replaces a newer one.</p></div></li><li><span class="n">2</span><div><strong>Too old</strong><p>The record keeps the value; the rules no longer read it.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Three streams at three paces become one record a rule can read.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Fuse"><button type="button" role="tab" id="room-manifest-tab" data-view="manifest" aria-controls="room-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="room-result-tab" data-view="result" aria-controls="room-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="room-manifest" aria-labelledby="room-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/30-room.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 30-room.yaml — one record per room: the register&#x27;s limits, beside the LATEST observation of each stream by the</span></span><span class="line"><span class="comment"># instant it was taken (latest_by, icreated/lumnik#2410): a reading that reaches the platform late never replaces a</span></span><span class="line"><span class="comment"># newer one. A CO₂ reading older than the room&#x27;s reading_valid_minutes is not attested (valid_for, #2419).</span></span><span class="line"><span class="key">kind</span>: Entity</span><span class="line"><span class="key">name</span>: ScenarioAirRoomA</span><span class="line"><span class="key">description</span>: <span class="str">&quot;A room: its operator&#x27;s limits, beside its latest CO₂ reading, occupancy event and ventilation command.&quot;</span></span><span class="line"><span class="key">match</span>: [room]</span><span class="line"><span class="key">scopes</span>: [air-quality-a]</span><span class="line"><span class="key">columns</span>:</span><span class="line hl">  <span class="key">co2_ppm</span>: { label: <span class="str">&quot;CO₂&quot;</span>, unit: ppm, observed_at: co2_observed_at, valid_for: <span class="str">&quot;{reading_valid_minutes}m&quot;</span> }</span><span class="line"><span class="key">sources</span>:</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_air_room_reg_a</span><span class="line">    <span class="key">map</span>: { room: room, label: label, kind: kind, co2_max: co2_max, hold_minutes: hold_minutes,</span><span class="line">           <span class="key">reading_valid_minutes</span>: reading_valid_minutes, ventilation_effect_minutes: ventilation_effect_minutes }</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_air_co2_a</span><span class="line hl">    <span class="key">latest_by</span>: observed_at</span><span class="line">    <span class="key">map</span>: { room: room, co2_ppm: co2_ppm, observed_at: co2_observed_at }</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_air_occupancy_a</span><span class="line hl">    <span class="key">latest_by</span>: observed_at</span><span class="line">    <span class="key">map</span>: { room: room, occupied: occupied, observed_at: occupancy_observed_at }</span><span class="line">  <span class="dash">-</span> <span class="key">table</span>: scenario_air_ventilation_a</span><span class="line hl">    <span class="key">latest_by</span>: observed_at</span><span class="line">    <span class="key">map</span>: { room: room, fan: fan, observed_at: fan_switched_at }</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="room-result" aria-labelledby="room-result-tab" tabindex="0" hidden><dl class="facts"><dt>ScenarioAirRoomD</dt><dd>v_scenarioairroomd</dd><dt>R-101 Salle Curie</dt><dd>meeting · CO₂ 850 ppm measured 23:03:36 UTC · occupied · fan off · max 1000 ppm · held 30 min · reading valid 15 min · fan judged after 20 min</dd><dt>R-102 Salle Lovelace</dt><dd>meeting · CO₂ 600 ppm measured 23:03:36 UTC · empty · fan off · max 1000 ppm · held 30 min · reading valid 15 min · fan judged after 20 min</dd><dt>R-201 Plateau</dt><dd>open space · CO₂ 900 ppm measured 23:03:36 UTC · occupied · fan off · max 1200 ppm · held 30 min · reading valid 15 min · fan judged after 20 min</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-rules" aria-labelledby="rules-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="rules-title">Degraded for 30 minutes, ventilation ineffective, air not attested</h2>
+      <p>Three Processes read the room record. Each opens one decision when a room enters its condition, then stays silent while the room stays inside.</p><ul class="prose-list"><li>hold: the room must stay occupied and above its limit for its own 30 minutes</li><li>held_since: when the hub saw the room enter, cited in the message</li><li>now-{ventilation_effect_minutes}m: the fan has been on for 20 minutes, on the hub&#x27;s clock</li><li>now-{reading_valid_minutes}m: the latest CO₂ reading is older than 15 minutes</li><li>occupied=true: an empty room asks for nothing</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>The hub&#x27;s clock</strong><p>The minutes count from when the hub saw the room enter, not from the reading&#x27;s instant.</p></div></li><li><span class="n">2</span><div><strong>Applying</strong><p>Applying the rules decides nothing: no decision at the first poll.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A duration, an age and a fan&#x27;s effect are declared, not coded.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Declare"><button type="button" role="tab" id="rules-manifest-tab" data-view="manifest" aria-controls="rules-manifest" aria-selected="true" tabindex="0">Manifests</button><button type="button" role="tab" id="rules-commands-tab" data-view="commands" aria-controls="rules-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="rules-result-tab" data-view="result" aria-controls="rules-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-manifest" id="rules-manifest" aria-labelledby="rules-manifest-tab" tabindex="0"><div class="file"><span class="filename">manifests/40-degraded.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 40-degraded.yaml — « air degraded while occupied »: the room occupied and its CO₂ above its maximum. The operator</span></span><span class="line"><span class="comment"># wants it held for hold_minutes (30) before anyone is called: spec.hold (#2435), counted on the hub&#x27;s clock from the</span></span><span class="line"><span class="comment"># evaluation that first saw the room inside.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: air-degraded-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: air-quality-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: data.row.changed</span><span class="line">    <span class="key">table</span>: connector.v_scenarioairrooma</span><span class="line hl">  <span class="key">hold</span>: <span class="str">&quot;{hold_minutes}m&quot;</span></span><span class="line hl">  <span class="key">when</span>:</span><span class="line">    - occupied=true</span><span class="line">    - <span class="str">&quot;co2_ppm&gt;{co2_max}&quot;</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.air-degraded-a</span><span class="line">    <span class="key">key</span>: room</span><span class="line hl">    <span class="key">message</span>: <span class="str">&quot;{label} ({room}): air degraded while occupied — CO₂ {co2_ppm} ppm above {co2_max} (measured {co2_observed_at}), held since {held_since}.&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/41-ventilation-ineffective.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 41-ventilation-ineffective.yaml — the fan on for ventilation_effect_minutes, the room occupied, its CO₂ still above</span></span><span class="line"><span class="comment"># its maximum. Reads the clock: the fan&#x27;s minutes pass with no new observation.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: air-ventilation-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: air-quality-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: data.row.changed</span><span class="line">    <span class="key">table</span>: connector.v_scenarioairrooma</span><span class="line hl">  <span class="key">when</span>:</span><span class="line">    - fan=on</span><span class="line hl">    - <span class="str">&quot;fan_switched_at&lt;now-{ventilation_effect_minutes}m&quot;</span></span><span class="line">    - occupied=true</span><span class="line">    - <span class="str">&quot;co2_ppm&gt;{co2_max}&quot;</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.air-ventilation-a</span><span class="line">    <span class="key">key</span>: room</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{label} ({room}): ventilation ineffective — fan on since {fan_switched_at}, CO₂ still {co2_ppm} ppm above {co2_max}.&quot;</span></span></code></pre><div class="file"><span class="filename">manifests/42-unattested.yaml</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="code yaml"><code><span class="line"><span class="comment"># 42-unattested.yaml — the room occupied and its latest CO₂ reading older than its reading_valid_minutes: its air is</span></span><span class="line"><span class="comment"># not attested. Reads the clock.</span></span><span class="line"><span class="key">apiVersion</span>: apps.lumnik.io/v1</span><span class="line"><span class="key">kind</span>: Process</span><span class="line"><span class="key">metadata</span>:</span><span class="line">  <span class="key">name</span>: air-unattested-a</span><span class="line"><span class="key">spec</span>:</span><span class="line">  <span class="key">scope</span>: air-quality-a</span><span class="line">  <span class="key">on</span>:</span><span class="line">    <span class="key">event</span>: data.row.changed</span><span class="line">    <span class="key">table</span>: connector.v_scenarioairrooma</span><span class="line hl">  <span class="key">when</span>:</span><span class="line">    - occupied=true</span><span class="line hl">    - <span class="str">&quot;co2_observed_at&lt;now-{reading_valid_minutes}m&quot;</span></span><span class="line">  <span class="key">emit</span>:</span><span class="line">    <span class="key">type</span>: decision.air-unattested-a</span><span class="line">    <span class="key">key</span>: room</span><span class="line">    <span class="key">message</span>: <span class="str">&quot;{label} ({room}): air quality not attested while occupied — last CO₂ reading {co2_observed_at}.&quot;</span></span></code></pre></div><div role="tabpanel" class="view-panel view-panel-commands" id="rules-commands" aria-labelledby="rules-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm apply -f 10-platform.yaml</span>
+<span class="out">Applied connector &quot;scenario-air-platform-d&quot; — 3 endpoints</span>
+
+<span class="cmd"><span class="prompt">$</span> lm apply -f 20-register.yaml</span>
+<span class="out">Applied connector &quot;scenario-air-register-d&quot; — 1 endpoint</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 1dce246c-fd03-42ed-834c-c05855d888f5
+run scheduled: c1e0af45-340f-4056-9ccb-b84285657dc7
+run scheduled: a876433a-d4d8-404b-b034-73b7e40c6a15</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-register-d</span>
+<span class="out">run scheduled: 9b3d16e1-e0b9-4ed3-9b90-eeec9e17501d</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity apply -f 30-room.yaml</span>
+<span class="out">Applied entity &quot;ScenarioAirRoomD&quot; → connector.&quot;v_scenarioairroomd&quot;</span>
+
+<span class="cmd"><span class="prompt">$</span> lm entity get ScenarioAirRoomD</span>
+<span class="out">ROOM   LABEL           KIND        CO2_MAX  HOLD_MINUTES  READING_VALID_MINUTES  VENTILATION_EFFECT_MINUTES  CO2_PPM  CO2_OBSERVED_AT       OCCUPIED  OCCUPANCY_OBSERVED_AT  FAN  FAN_SWITCHED_AT       _CONFLICTS
+R-101  Salle Curie     meeting     1000     30            15                     20                          850      2026-12-12T23:03:36Z  true      2026-12-12T23:01:36Z   off  2026-12-12T22:03:36Z  {}
+R-102  Salle Lovelace  meeting     1000     30            15                     20                          600      2026-12-12T23:03:36Z  false     2026-12-12T22:33:36Z   off  2026-12-12T22:03:36Z  {}
+R-201  Plateau         open space  1200     30            15                     20                          900      2026-12-12T23:03:36Z  true      2026-12-12T22:48:36Z   off  2026-12-12T22:03:36Z  {}</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 40-degraded.yaml</span>
+<span class="out">Applied process &quot;air-degraded-d&quot; → table connector.v_scenarioairroomd, emits decision.air-degraded-d</span>
+<span class="note">warning: managed index on connector.scenario_air_room_reg_d is pending; Entity Process reads may be slower until it is ready</span>
+<span class="note">warning: managed index on connector.scenario_air_co2_d is pending; Entity Process reads may be slower until it is ready</span>
+<span class="note">warning: managed index on connector.scenario_air_occupancy_d is pending; Entity Process reads may be slower until it is ready</span>
+<span class="note">warning: managed index on connector.scenario_air_ventilation_d is pending; Entity Process reads may be slower until it is ready</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 41-ventilation-ineffective.yaml</span>
+<span class="out">Applied process &quot;air-ventilation-d&quot; → table connector.v_scenarioairroomd, emits decision.air-ventilation-d</span>
+
+<span class="cmd"><span class="prompt">$</span> lm process apply -f 42-unattested.yaml</span>
+<span class="out">Applied process &quot;air-unattested-d&quot; → table connector.v_scenarioairroomd, emits decision.air-unattested-d</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="rules-result" aria-labelledby="rules-result-tab" tabindex="0" hidden><dl class="facts"><dt>air-degraded-d</dt><dd>reads connector.v_scenarioairroomd · emits decision.air-degraded-d</dd><dt>air-ventilation-d</dt><dd>reads connector.v_scenarioairroomd · emits decision.air-ventilation-d</dd><dt>air-unattested-d</dt><dd>reads connector.v_scenarioairroomd · emits decision.air-unattested-d</dd><dt>decisions after the apply</dt><dd>0</dd><dt>poll 1 · served 23:03:36 UTC (story 09:00)</dt><dd>R-101 850 ppm, occupied, fan off · R-102 600 ppm, empty, fan off · R-201 900 ppm, occupied, fan off</dd><dt>poll 1 · oracle</dt><dd>no decision</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-hold" aria-labelledby="hold-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="hold-title">Curie goes above 1000 ppm: held, not yet called</h2>
+      <p>One poll every 10 minutes. The meeting fills Curie; the fan starts at the third poll.</p><ul class="prose-list"><li>Curie: 1020, then 1110, then 1180 ppm, room occupied</li><li>Lovelace: a meeting starts; 1040 ppm at the fourth poll</li><li>Plateau: below its 1200 ppm</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Above, not yet</strong><p>Curie is above its limit from the second poll: 20 minutes by the fourth, not 30.</p></div></li><li><span class="n">2</span><div><strong>No decision</strong><p>Three polls, zero decisions.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A room above its limit is held, not called, until its minutes are spent.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Hold"><button type="button" role="tab" id="hold-source-tab" data-view="source" aria-controls="hold-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="hold-commands-tab" data-view="commands" aria-controls="hold-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="hold-result-tab" data-view="result" aria-controls="hold-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="hold-source" aria-labelledby="hold-source-tab" tabindex="0"><figure class="source"><figcaption>polls-2-to-4-new-observations.json</figcaption><pre class="code">{
+ &quot;poll-2&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-12T23:13:36Z&quot;,
+  &quot;co2&quot;: [
+   {&quot;reading_id&quot;: &quot;R-101-co2-01&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 920, &quot;observed_at&quot;: &quot;2026-12-12T23:08:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-101-co2-02&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1020, &quot;observed_at&quot;: &quot;2026-12-12T23:13:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-01&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 620, &quot;observed_at&quot;: &quot;2026-12-12T23:08:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-02&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 650, &quot;observed_at&quot;: &quot;2026-12-12T23:13:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-201-co2-01&quot;, &quot;room&quot;: &quot;R-201&quot;, &quot;co2_ppm&quot;: 950, &quot;observed_at&quot;: &quot;2026-12-12T23:08:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-201-co2-02&quot;, &quot;room&quot;: &quot;R-201&quot;, &quot;co2_ppm&quot;: 980, &quot;observed_at&quot;: &quot;2026-12-12T23:13:36Z&quot;}
+  ]
+ },
+ &quot;poll-3&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-12T23:23:37Z&quot;,
+  &quot;occupancy&quot;: [
+   {&quot;event_id&quot;: &quot;R-102-occ-2&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;occupied&quot;: true, &quot;observed_at&quot;: &quot;2026-12-12T23:23:37Z&quot;}
+  ],
+  &quot;ventilation&quot;: [
+   {&quot;command_id&quot;: &quot;R-101-fan-1&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;fan&quot;: &quot;on&quot;, &quot;observed_at&quot;: &quot;2026-12-12T23:18:37Z&quot;}
+  ],</pre><p class="source-more">… 21 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="hold-commands" aria-labelledby="hold-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 70b2c0c2-de5b-47f3-a851-cda35331669b
+run scheduled: 2ad080e8-6f87-42a3-8f63-315640fcf728
+run scheduled: fa82775f-7c56-48ba-951b-9b45dc2b3b15</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 7ff0bc62-a50b-44ed-a61d-5e0931edcdef
+run scheduled: 91eaf5c7-8f41-44fa-94da-06987ed514a5
+run scheduled: b0d1e614-a4a6-44bc-b8ca-1d71eef9974c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 0de98966-df20-480c-8cbc-9905387046fc
+run scheduled: 6f599c0d-6c93-4bd9-96e6-18894902c2d1
+run scheduled: 05fa183f-add9-489b-a0d4-722ab1e09d8c</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="hold-result" aria-labelledby="hold-result-tab" tabindex="0" hidden><dl class="facts"><dt>poll 2 · served 23:13:36 UTC (story 09:10)</dt><dd>R-101 1020 ppm, occupied, fan off · R-102 650 ppm, empty, fan off · R-201 980 ppm, occupied, fan off</dd><dt>poll 2 · oracle</dt><dd>no decision; R-101 above its maximum while occupied for 0 min — not yet the operator&#x27;s 30</dd><dt>poll 2 · decisions</dt><dd>0</dd><dt>poll 3 · served 23:23:37 UTC (story 09:20)</dt><dd>R-101 1110 ppm, occupied, fan on · R-102 760 ppm, occupied, fan off · R-201 1050 ppm, occupied, fan off</dd><dt>poll 3 · oracle</dt><dd>no decision; R-101 above its maximum while occupied for 10 min — not yet the operator&#x27;s 30</dd><dt>poll 3 · decisions</dt><dd>0</dd><dt>poll 4 · served 23:33:36 UTC (story 09:30)</dt><dd>R-101 1180 ppm, occupied, fan on · R-102 1040 ppm, occupied, fan off · R-201 1100 ppm, occupied, fan off</dd><dt>poll 4 · oracle</dt><dd>no decision; R-101 above its maximum while occupied for 20 min — not yet the operator&#x27;s 30; R-102 above its maximum while occupied for 0 min — not yet the operator&#x27;s 30</dd><dt>poll 4 · decisions</dt><dd>0</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-decide" aria-labelledby="decide-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="decide-title">Curie after 30 minutes: two decisions; Lovelace owes nothing</h2>
+      <p>Curie has been occupied and above 1000 ppm for 30 minutes. The fan has been on for more than 20 minutes. Lovelace is above too, for 10 minutes only.</p><ul class="prose-list"><li>ventilation ineffective: opened at the clock&#x27;s pass, before the fifth poll</li><li>air degraded: opened 30 minutes after the hub saw Curie enter</li><li>Lovelace: no decision</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>Since when</strong><p>The message says when the hub saw the room enter.</p></div></li><li><span class="n">2</span><div><strong>Ineffective</strong><p>The fan on for 20 minutes did not bring CO₂ down. The message does not say why.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>Only a room that stayed above its limit for its minutes raises a decision.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Decide"><button type="button" role="tab" id="decide-source-tab" data-view="source" aria-controls="decide-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="decide-commands-tab" data-view="commands" aria-controls="decide-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="decide-result-tab" data-view="result" aria-controls="decide-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="decide-source" aria-labelledby="decide-source-tab" tabindex="0"><figure class="source"><figcaption>poll-5-new-observations.json</figcaption><pre class="code">{
+ &quot;poll-5&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-12T23:43:36Z&quot;,
+  &quot;co2&quot;: [
+   {&quot;reading_id&quot;: &quot;R-101-co2-07&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1200, &quot;observed_at&quot;: &quot;2026-12-12T23:38:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-101-co2-08&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1190, &quot;observed_at&quot;: &quot;2026-12-12T23:43:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-07&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 1080, &quot;observed_at&quot;: &quot;2026-12-12T23:38:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-08&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 1060, &quot;observed_at&quot;: &quot;2026-12-12T23:43:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-201-co2-07&quot;, &quot;room&quot;: &quot;R-201&quot;, &quot;co2_ppm&quot;: 1120, &quot;observed_at&quot;: &quot;2026-12-12T23:38:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-201-co2-08&quot;, &quot;room&quot;: &quot;R-201&quot;, &quot;co2_ppm&quot;: 1130, &quot;observed_at&quot;: &quot;2026-12-12T23:43:36Z&quot;}
+  ]
+ }
+}</pre></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="decide-commands" aria-labelledby="decide-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 7f0c9016-3e06-49bc-8e69-cc9dea5bcbd7
+run scheduled: bb457e10-4946-4b35-9535-e933ec526a08
+run scheduled: 59bc5d62-aecd-4628-9fbb-eae3ecee721d</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID     WHEN  PROCESS         MESSAGE                                                                                                                                              ENTITY_KEY
+45885  1min  air-degraded-d  Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID     WHEN  PROCESS            MESSAGE                                                                                                           ENTITY_KEY
+45872  6min  air-ventilation-d  Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="decide-result" aria-labelledby="decide-result-tab" tabindex="0" hidden><dl class="facts"><dt>poll 5 · served 23:43:36 UTC (story 09:40)</dt><dd>R-101 1190 ppm, occupied, fan on · R-102 1060 ppm, occupied, fan off · R-201 1130 ppm, occupied, fan off</dd><dt>poll 5 · oracle</dt><dd>d1 degraded R-101, v1 ventilation R-101; R-102 above its maximum while occupied for 10 min — not yet the operator&#x27;s 30</dd><dt>air-ventilation-d</dt><dd>Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.</dd><dt>air-ventilation-d · opened</dt><dd>23:38:51 UTC · 20 min 15 s after the fan on (23:18:36 UTC)</dd><dt>air-degraded-d</dt><dd>Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.</dd><dt>air-degraded-d · opened</dt><dd>23:43:40 UTC · 30 min 1 s after held since (23:13:39 UTC)</dd><dt>R-102 Salle Lovelace</dt><dd>1060 ppm above 1000, occupied for 10 min by the oracle · no decision</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-silent" aria-labelledby="silent-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="silent-title">The Plateau&#x27;s sensor goes quiet, the room stays occupied</h2>
+      <p>The Plateau&#x27;s CO₂ sensor sends nothing after the fifth poll. The room stays occupied. Lovelace&#x27;s peak ends: 920 ppm, then the room empties.</p><ul class="prose-list"><li>sixth poll: the latest reading is 10 minutes old, still attested</li><li>15 minutes after it: air not attested, one decision</li><li>Curie stays above: no second decision</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>No value invented</strong><p>The record keeps 1130 ppm; the rule says the air is no longer attested.</p></div></li><li><span class="n">2</span><div><strong>Silence</strong><p>Curie&#x27;s two decisions are not repeated while it stays in its condition.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>A sensor that goes quiet is seen; a room that stays in its condition is not called twice.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Silent sensor"><button type="button" role="tab" id="silent-source-tab" data-view="source" aria-controls="silent-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="silent-commands-tab" data-view="commands" aria-controls="silent-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="silent-result-tab" data-view="result" aria-controls="silent-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="silent-source" aria-labelledby="silent-source-tab" tabindex="0"><figure class="source"><figcaption>polls-6-and-7-new-observations.json</figcaption><pre class="code">{
+ &quot;poll-6&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-12T23:53:36Z&quot;,
+  &quot;co2&quot;: [
+   {&quot;reading_id&quot;: &quot;R-101-co2-09&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1150, &quot;observed_at&quot;: &quot;2026-12-12T23:48:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-09&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 1010, &quot;observed_at&quot;: &quot;2026-12-12T23:48:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-10&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 920, &quot;observed_at&quot;: &quot;2026-12-12T23:53:36Z&quot;}
+  ]
+ },
+ &quot;poll-7&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-13T00:03:36Z&quot;,
+  &quot;occupancy&quot;: [
+   {&quot;event_id&quot;: &quot;R-102-occ-3&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;occupied&quot;: false, &quot;observed_at&quot;: &quot;2026-12-13T00:03:36Z&quot;}
+  ],
+  &quot;co2&quot;: [
+   {&quot;reading_id&quot;: &quot;R-101-co2-11&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1100, &quot;observed_at&quot;: &quot;2026-12-12T23:58:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-101-co2-12&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1120, &quot;observed_at&quot;: &quot;2026-12-13T00:03:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-11&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 820, &quot;observed_at&quot;: &quot;2026-12-12T23:58:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-12&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 760, &quot;observed_at&quot;: &quot;2026-12-13T00:03:36Z&quot;}
+  ]</pre><p class="source-more">… 2 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="silent-commands" aria-labelledby="silent-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: da03227e-5741-45af-8824-6e5a3d37a164
+run scheduled: 9f99065a-e97a-42f2-a662-b3bbaceb0d5c
+run scheduled: 82edf529-9c19-4c7f-ba83-d4340b1af4bf</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID     WHEN   PROCESS         MESSAGE                                                                                                                                              ENTITY_KEY
+45885  11min  air-degraded-d  Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID     WHEN   PROCESS            MESSAGE                                                                                                           ENTITY_KEY
+45872  16min  air-ventilation-d  Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID  WHEN  PROCESS  MESSAGE  ENTITY_KEY</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 840c975e-faae-44cb-be6e-b95cda866070
+run scheduled: 3cdda38e-9822-418b-b662-0dd5514fe24e
+run scheduled: 2d7812c9-80db-4743-8229-0d582fdb2e30</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID     WHEN   PROCESS         MESSAGE                                                                                                                                              ENTITY_KEY
+45885  21min  air-degraded-d  Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID     WHEN   PROCESS            MESSAGE                                                                                                           ENTITY_KEY
+45872  26min  air-ventilation-d  Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID     WHEN  PROCESS           MESSAGE                                                                                            ENTITY_KEY
+46073  5min  air-unattested-d  Plateau (R-201): air quality not attested while occupied — last CO₂ reading 2026-12-12T23:43:36Z.  R-201</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="silent-result" aria-labelledby="silent-result-tab" tabindex="0" hidden><dl class="facts"><dt>poll 6 · served 23:53:36 UTC (story 09:50)</dt><dd>R-101 1150 ppm (5 min old), occupied, fan on · R-102 920 ppm, occupied, fan off · R-201 1130 ppm (10 min old), occupied, fan off</dd><dt>poll 6 · oracle</dt><dd>no decision; silent: degraded R-101, ventilation R-101</dd><dt>poll 7 · served 00:03:36 UTC (story 10:00)</dt><dd>R-101 1120 ppm, occupied, fan on · R-102 760 ppm, empty, fan off · R-201 1130 ppm (20 min old), occupied, fan off</dd><dt>poll 7 · oracle</dt><dd>u1 unattested R-201; silent: degraded R-101, ventilation R-101</dd><dt>air-unattested-d</dt><dd>Plateau (R-201): air quality not attested while occupied — last CO₂ reading 2026-12-12T23:43:36Z.</dd><dt>air-unattested-d · opened</dt><dd>23:59:03 UTC · 15 min 27 s after its last reading (23:43:36 UTC)</dd><dt>decisions after poll 7</dt><dd>3 · each room once per process</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+<section class="step" id="step-late" aria-labelledby="late-title" data-inactive>
+  <aside class="explain">
+    <div class="explain-intro">
+      <h2 id="late-title">A reading arrives 20 minutes late: the room keeps the newest</h2>
+      <p>At the eighth poll, a Curie reading taken 20 minutes earlier reaches the platform, after newer ones. The Plateau empties.</p><ul class="prose-list"><li>the late reading: 1105 ppm, older than the latest</li><li>the record keeps 1140 ppm, the newest reading</li><li>three decisions in all, each once</li></ul>
+    </div>
+    <ol class="points"><li><span class="n">1</span><div><strong>By instant</strong><p>The record ranks observations by the instant they were taken.</p></div></li><li><span class="n">2</span><div><strong>Nothing reopens</strong><p>Polls 8 to 10 open no decision.</p></div></li></ol>
+    <div class="proves"><h3>What this step proves</h3><p>The order of arrival never decides which reading is the latest.</p></div>
+  </aside>
+  <div class="views">
+    <div role="tablist" class="view-tabs" aria-label="Late"><button type="button" role="tab" id="late-source-tab" data-view="source" aria-controls="late-source" aria-selected="true" tabindex="0">Data</button><button type="button" role="tab" id="late-commands-tab" data-view="commands" aria-controls="late-commands" aria-selected="false" tabindex="-1">Commands</button><button type="button" role="tab" id="late-result-tab" data-view="result" aria-controls="late-result" aria-selected="false" tabindex="-1">Result</button></div>
+    <div role="tabpanel" class="view-panel view-panel-source" id="late-source" aria-labelledby="late-source-tab" tabindex="0"><figure class="source"><figcaption>polls-8-to-10-new-observations.json</figcaption><pre class="code">{
+ &quot;poll-8&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-13T00:13:36Z&quot;,
+  &quot;occupancy&quot;: [
+   {&quot;event_id&quot;: &quot;R-201-occ-2&quot;, &quot;room&quot;: &quot;R-201&quot;, &quot;occupied&quot;: false, &quot;observed_at&quot;: &quot;2026-12-13T00:13:36Z&quot;}
+  ],
+  &quot;co2&quot;: [
+   {&quot;reading_id&quot;: &quot;R-101-co2-10&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1105, &quot;observed_at&quot;: &quot;2026-12-12T23:53:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-101-co2-13&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1130, &quot;observed_at&quot;: &quot;2026-12-13T00:08:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-101-co2-14&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1140, &quot;observed_at&quot;: &quot;2026-12-13T00:13:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-13&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 700, &quot;observed_at&quot;: &quot;2026-12-13T00:08:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-14&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 680, &quot;observed_at&quot;: &quot;2026-12-13T00:13:36Z&quot;}
+  ]
+ },
+ &quot;poll-9&quot;: {
+  &quot;served_at&quot;: &quot;2026-12-13T00:23:36Z&quot;,
+  &quot;co2&quot;: [
+   {&quot;reading_id&quot;: &quot;R-101-co2-15&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1150, &quot;observed_at&quot;: &quot;2026-12-13T00:18:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-101-co2-16&quot;, &quot;room&quot;: &quot;R-101&quot;, &quot;co2_ppm&quot;: 1160, &quot;observed_at&quot;: &quot;2026-12-13T00:23:36Z&quot;},
+   {&quot;reading_id&quot;: &quot;R-102-co2-15&quot;, &quot;room&quot;: &quot;R-102&quot;, &quot;co2_ppm&quot;: 660, &quot;observed_at&quot;: &quot;2026-12-13T00:18:36Z&quot;},</pre><p class="source-more">… 13 more lines</p></figure></div><div role="tabpanel" class="view-panel view-panel-commands" id="late-commands" aria-labelledby="late-commands-tab" tabindex="0" hidden><pre class="code terminal"><code><span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 28fed5a9-5d28-4172-be8b-0b55cecbefa2
+run scheduled: c89e7de6-2c34-4790-906c-9713559d4c59
+run scheduled: c0c86551-c794-44ad-bebc-da81d0b3f38a</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID     WHEN   PROCESS         MESSAGE                                                                                                                                              ENTITY_KEY
+45885  31min  air-degraded-d  Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID     WHEN   PROCESS            MESSAGE                                                                                                           ENTITY_KEY
+45872  36min  air-ventilation-d  Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID     WHEN   PROCESS           MESSAGE                                                                                            ENTITY_KEY
+46073  15min  air-unattested-d  Plateau (R-201): air quality not attested while occupied — last CO₂ reading 2026-12-12T23:43:36Z.  R-201</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: 569c81fd-10f3-4a27-b8f7-f4aef8bd3940
+run scheduled: e09f7b7c-a248-4325-ae75-8f0272708d92
+run scheduled: 5cabd41e-360a-4c95-bdeb-51cfe770911b</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID     WHEN   PROCESS         MESSAGE                                                                                                                                              ENTITY_KEY
+45885  41min  air-degraded-d  Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID     WHEN   PROCESS            MESSAGE                                                                                                           ENTITY_KEY
+45872  46min  air-ventilation-d  Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID     WHEN   PROCESS           MESSAGE                                                                                            ENTITY_KEY
+46073  25min  air-unattested-d  Plateau (R-201): air quality not attested while occupied — last CO₂ reading 2026-12-12T23:43:36Z.  R-201</span>
+
+<span class="cmd"><span class="prompt">$</span> lm connector run scenario-air-platform-d</span>
+<span class="out">run scheduled: d0d94e2c-f09a-41d5-a145-3ea59d870478
+run scheduled: 58828d7f-3249-4b42-a87c-f11197a52755
+run scheduled: d7128494-94ac-4250-8bbc-733330817982</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-degraded-d</span>
+<span class="out">ID     WHEN   PROCESS         MESSAGE                                                                                                                                              ENTITY_KEY
+45885  51min  air-degraded-d  Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-ventilation-d</span>
+<span class="out">ID     WHEN   PROCESS            MESSAGE                                                                                                           ENTITY_KEY
+45872  56min  air-ventilation-d  Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.  R-101</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox --process air-unattested-d</span>
+<span class="out">ID     WHEN   PROCESS           MESSAGE                                                                                            ENTITY_KEY
+46073  35min  air-unattested-d  Plateau (R-201): air quality not attested while occupied — last CO₂ reading 2026-12-12T23:43:36Z.  R-201</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 45872</span>
+<span class="out">DECISION   45872 · air-ventilation-d · 2026-12-13 00:38 · open
+MESSAGE    Salle Curie (R-101): ventilation ineffective — fan on since 2026-12-12T23:18:36Z, CO₂ still 1180 ppm above 1000.
+KEY        R-101
+READ       fan: on
+           fan_switched_at: 2026-12-12T23:18:36Z
+           ventilation_effect_minutes: 20
+           occupied: true
+           co2_ppm: 1180 ppm · observed 2026-12-13 00:33
+           co2_max: 1000
+           label: Salle Curie
+           room: R-101
+DATA AS OF 2026-12-13 00:03 (held by scenario-air-register-d/rooms)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 45885</span>
+<span class="out">DECISION   45885 · air-degraded-d · 2026-12-13 00:43 · open
+MESSAGE    Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.
+KEY        R-101
+READ       occupied: true
+           co2_ppm: 1190 ppm · observed 2026-12-13 00:43
+           co2_max: 1000
+           label: Salle Curie
+           room: R-101
+           co2_observed_at: 2026-12-12T23:43:36Z
+           hold_minutes: 30
+DATA AS OF 2026-12-13 00:03 (held by scenario-air-register-d/rooms)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm inbox get 46073</span>
+<span class="out">DECISION   46073 · air-unattested-d · 2026-12-13 00:59 · open
+MESSAGE    Plateau (R-201): air quality not attested while occupied — last CO₂ reading 2026-12-12T23:43:36Z.
+KEY        R-201
+READ       occupied: true
+           co2_observed_at: 2026-12-12T23:43:36Z
+           reading_valid_minutes: 15
+           label: Plateau
+           room: R-201
+DATA AS OF 2026-12-13 00:03 (held by scenario-air-register-d/rooms)</span>
+
+<span class="cmd"><span class="prompt">$</span> lm run list --connector scenario-air-platform-d</span>
+<span class="out">ID        CONNECTOR                ENDPOINT     STATUS     IN  OUT  SKIPPED  DEAD-LETTERS  STARTED           ENDED             COVERAGE          EVALUATED
+d7128494  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 01:33  2026-12-13 01:33  2026-12-13 01:33  yes
+58828d7f  scenario-air-platform-d  co2          Completed  47  47   0        0             2026-12-13 01:33  2026-12-13 01:33  2026-12-13 01:33  yes
+d0d94e2c  scenario-air-platform-d  occupancy    Completed  6   6    0        0             2026-12-13 01:33  2026-12-13 01:33  2026-12-13 01:33  yes
+5cabd41e  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 01:23  2026-12-13 01:23  2026-12-13 01:23  yes
+e09f7b7c  scenario-air-platform-d  co2          Completed  43  43   0        0             2026-12-13 01:23  2026-12-13 01:23  2026-12-13 01:23  yes
+569c81fd  scenario-air-platform-d  occupancy    Completed  6   6    0        0             2026-12-13 01:23  2026-12-13 01:23  2026-12-13 01:23  yes
+c0c86551  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 01:13  2026-12-13 01:13  2026-12-13 01:13  yes
+c89e7de6  scenario-air-platform-d  co2          Completed  39  39   0        0             2026-12-13 01:13  2026-12-13 01:13  2026-12-13 01:13  yes
+28fed5a9  scenario-air-platform-d  occupancy    Completed  6   6    0        0             2026-12-13 01:13  2026-12-13 01:13  2026-12-13 01:13  yes
+2d7812c9  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 01:03  2026-12-13 01:03  2026-12-13 01:03  yes
+3cdda38e  scenario-air-platform-d  co2          Completed  34  34   0        0             2026-12-13 01:03  2026-12-13 01:03  2026-12-13 01:03  yes
+840c975e  scenario-air-platform-d  occupancy    Completed  5   5    0        0             2026-12-13 01:03  2026-12-13 01:03  2026-12-13 01:03  yes
+82edf529  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 00:53  2026-12-13 00:53  2026-12-13 00:53  yes
+9f99065a  scenario-air-platform-d  co2          Completed  30  30   0        0             2026-12-13 00:53  2026-12-13 00:53  2026-12-13 00:53  yes
+da03227e  scenario-air-platform-d  occupancy    Completed  4   4    0        0             2026-12-13 00:53  2026-12-13 00:53  2026-12-13 00:53  yes
+59bc5d62  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 00:43  2026-12-13 00:43  2026-12-13 00:43  yes
+bb457e10  scenario-air-platform-d  co2          Completed  27  27   0        0             2026-12-13 00:43  2026-12-13 00:43  2026-12-13 00:43  yes
+7f0c9016  scenario-air-platform-d  occupancy    Completed  4   4    0        0             2026-12-13 00:43  2026-12-13 00:43  2026-12-13 00:43  yes
+05fa183f  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 00:33  2026-12-13 00:33  2026-12-13 00:33  yes
+6f599c0d  scenario-air-platform-d  co2          Completed  21  21   0        0             2026-12-13 00:33  2026-12-13 00:33  2026-12-13 00:33  yes
+0de98966  scenario-air-platform-d  occupancy    Completed  4   4    0        0             2026-12-13 00:33  2026-12-13 00:33  2026-12-13 00:33  yes
+b0d1e614  scenario-air-platform-d  ventilation  Completed  4   4    0        0             2026-12-13 00:23  2026-12-13 00:23  2026-12-13 00:23  yes
+91eaf5c7  scenario-air-platform-d  occupancy    Completed  4   4    0        0             2026-12-13 00:23  2026-12-13 00:23  2026-12-13 00:23  yes
+7ff0bc62  scenario-air-platform-d  co2          Completed  15  15   0        0             2026-12-13 00:23  2026-12-13 00:23  2026-12-13 00:23  yes
+fa82775f  scenario-air-platform-d  ventilation  Completed  3   3    0        0             2026-12-13 00:13  2026-12-13 00:13  2026-12-13 00:13  yes
+2ad080e8  scenario-air-platform-d  occupancy    Completed  3   3    0        0             2026-12-13 00:13  2026-12-13 00:13  2026-12-13 00:13  yes
+70b2c0c2  scenario-air-platform-d  co2          Completed  9   9    0        0             2026-12-13 00:13  2026-12-13 00:13  2026-12-13 00:13  yes
+a876433a  scenario-air-platform-d  ventilation  Completed  3   3    0        0             2026-12-13 00:03  2026-12-13 00:03  2026-12-13 00:03  —
+c1e0af45  scenario-air-platform-d  occupancy    Completed  3   3    0        0             2026-12-13 00:03  2026-12-13 00:03  2026-12-13 00:03  —
+1dce246c  scenario-air-platform-d  co2          Completed  3   3    0        0             2026-12-13 00:03  2026-12-13 00:03  2026-12-13 00:03  —</span></code></pre></div><div role="tabpanel" class="view-panel view-panel-result" id="late-result" aria-labelledby="late-result-tab" tabindex="0" hidden><dl class="facts"><dt>arrived late, poll 8</dt><dd>R-101-co2-10 · 1105 ppm measured 23:53:36 UTC</dd><dt>R-101 after poll 8</dt><dd>1140 ppm measured 00:13:36 UTC</dd><dt>poll 8 · served 00:13:36 UTC (story 10:10)</dt><dd>R-101 1140 ppm, occupied, fan on · R-102 680 ppm, empty, fan off · R-201 1130 ppm (30 min old), empty, fan off</dd><dt>poll 8 · oracle</dt><dd>no decision; silent: degraded R-101, ventilation R-101; R-101&#x27;s reading of 09:50 arrives late: older than the latest, it changes nothing</dd><dt>poll 9 · served 00:23:36 UTC (story 10:20)</dt><dd>R-101 1160 ppm, occupied, fan on · R-102 650 ppm, empty, fan off · R-201 1130 ppm (40 min old), empty, fan off</dd><dt>poll 9 · oracle</dt><dd>no decision; silent: degraded R-101, ventilation R-101</dd><dt>poll 10 · served 00:33:36 UTC (story 10:30)</dt><dd>R-101 1180 ppm, occupied, fan on · R-102 630 ppm, empty, fan off · R-201 1130 ppm (50 min old), empty, fan off</dd><dt>poll 10 · oracle</dt><dd>no decision; silent: degraded R-101, ventilation R-101</dd><dt>step 8 rooms · oracle</dt><dd>latest CO₂ per room as the oracle reads it</dd><dt>decisions after poll 10</dt><dd>3 · air-ventilation-d R-101 · air-degraded-d R-101 · air-unattested-d R-201</dd></dl><p class="sources">evidence: replay.log, 00-expected.json, 99-verdict.json, 1-platform-1dce246c.json, 1-platform-a876433a.json, 1-platform-c1e0af45.json, 1-register-9b3d16e1.json, 1-rooms.json, 1-decisions.json, 2-rooms.json, 2-decisions.json, 3-rooms.json, 3-decisions.json, 4-rooms.json, 4-decisions.json, 5-rooms.json, 5-decisions.json, 6-rooms.json, 6-decisions.json, 7-rooms.json, 7-decisions.json, 8-rooms.json, 8-decisions.json, 9-rooms.json, 9-decisions.json, 10-rooms.json, 10-decisions.json, poll-1.json, poll-2.json, poll-3.json, poll-4.json, poll-5.json, poll-6.json, poll-7.json, poll-8.json, poll-9.json, poll-10.json · transform v1</p></div>
+  </div>
+</section>
+  <section class="limits"><h2>Limits</h2><ul><li>lumnik does not drive the ventilation: it reads the commands the building management system sent, and sends none.</li><li>lumnik is not a safety system: it replaces neither the building management system nor its alarms.</li><li>lumnik does not say the air is healthy. Below the limit is the operator&#x27;s threshold, not a health verdict.</li><li>“Ineffective” is a reading, not a diagnosis: the commanded fan did not bring CO₂ down. Whether the fan turns, a damper is closed or the room is simply too full, the decision does not say.</li><li>The 30 minutes count on the hub&#x27;s clock, from when it saw the room enter, not from the reading&#x27;s instant. A stream that lands late is held from its landing.</li><li>Two observations with the same instant: the hub keeps one, the same each time. A device whose clock runs ahead keeps its reading the newest until a later one.</li><li>Replayed minute for minute, one poll every 10 minutes, in the night of 12 to 13 December 2026. Every time of the story, 9:00 to 10:30, is moved by the same amount: the times in the messages and results are the replay&#x27;s, in UTC.</li><li>The hub was redeployed during the replay, between polls 6 and 7. No room was being held then: this replay does not show a duration held across a restart.</li><li>Building, rooms, readings and events are invented. The platform and the register are test services.</li></ul></section>
+  </div>
+  <article role="tabpanel" class="page-panel brief" id="brief" aria-labelledby="brief-tab"><section class="brief-slide"><p class="brief-kicker">Indoor air · offices</p><h2>Salle Curie: 1190 ppm of CO₂, for 30 minutes.</h2><p class="brief-lead">Meeting in progress, fan running.</p><p>Three rooms, three devices per room, each at its own pace.</p><p class="brief-note">Fictional building · synthetic data</p></section><section class="brief-slide"><p class="brief-kicker">The problem</p><h2>A crossed limit does not say it all.</h2><ul class="brief-list tone-cyan"><li>A peak of a few minutes asks for nothing.</li><li>An empty room asks for nothing.</li><li>A silent sensor no longer says anything about the air.</li></ul></section><section class="brief-slide"><p class="brief-kicker">Nothing is changed</p><h2>The sensors and their platform stay in place.</h2><ul class="brief-list tone-green"><li>The platform keeps every observation.</li><li>The register keeps each room&#x27;s limits.</li><li>No application to build.</li></ul></section><section class="brief-slide"><p class="brief-kicker">What had to be written</p><pre class="brief-code"><code>hold: &quot;{hold_minutes}m&quot;
+when:
+  - occupied=true
+  - &quot;co2_ppm&gt;{co2_max}&quot;</code></pre><h2>One line says how long.</h2><p>A 161-line scenario, six declaration files.</p></section><section class="brief-slide"><p class="brief-kicker">What the operator receives</p><h2>One decision, after 30 minutes, for the one room concerned.</h2><figure class="brief-quote"><figcaption>Decision inbox</figcaption><blockquote>Salle Curie (R-101): air degraded while occupied — CO₂ 1190 ppm above 1000 (measured 2026-12-12T23:43:36Z), held since 2026-12-12T23:13:39.029508Z.</blockquote></figure><p class="brief-note">Real message, replay of 13 December 2026.</p></section><section class="brief-slide"><p class="brief-kicker">The other rooms</p><h2>What calls no one, and what calls differently.</h2><ul class="brief-list tone-green"><li>Lovelace: a short peak, no decision.</li><li>Plateau: sensor silent for 15 minutes, the air is no longer attested.</li><li>A reading that arrives late does not replace the newest.</li></ul></section><section class="brief-slide"><p class="brief-kicker">The limit</p><h2>lumnik reads the ventilation; it does not drive it.</h2><ul class="brief-list tone-yellow"><li>It sends no command.</li><li>Below the limit does not mean healthy air.</li><li>“Ineffective” is a reading, not a diagnosis.</li></ul></section><section class="brief-slide"><p class="brief-kicker">Try it</p><h2>The scenario replays end to end.</h2><p>Platform, register, entity, three Processes: every step is published with its output.</p></section></article>
+  <section class="try"><p>This scenario runs on lumnik Open, free and open source.</p><a class="try-button" href="../../try.html">Try lumnik Open →</a></section>
+</main>
+<script src="../assets/scenario.js" defer></script>
+</body>
+</html>
