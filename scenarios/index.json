@@ -107,6 +107,30 @@
       "evidenceDigest": "sha256:6995e7ad6affbfaa5079b4244e881a22a6d4a617c9a20b68c9c78f2fe0bf252b"
     },
     {
+      "slug": "analyser-repeats-more-tests",
+      "title": "Legacy LIMS: an analyser repeats more tests while all its results stay within limits",
+      "goal": "One decision when an analyser passes 8 repeats for 100 analyses over the last complete week, with its methods and reagent lots, even if no result is over its limit.",
+      "lede": "A drinking-water laboratory, four analysers, four methods. The LIMS records every run: first or repeat. It reports a result over its limit. A test run again goes unseen.\n- one stored metric: repeats divided by analyses, per analyser and complete week\n- a Process decides when an analyser passes 8%\n- if runs come without a type, the rate is not judged, and a decision says so\n- an Export sends AN-03's week, by method and reagent lot\n- six Mondays: three decisions",
+      "tags": {
+        "domain": [
+          "Laboratory",
+          "Quality",
+          "Drinking water"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-25",
+      "evidenceDigest": "sha256:66c9cc6f0e8138db649294a6c0ef9dae9ef20e048d3ea8fe148bc0d4728bf568"
+    },
+    {
       "slug": "app-inventory-urls",
       "title": "An application inventory with hand-typed URLs",
       "goal": "Split each URL into server, port and environment, to know what runs on a server and what is still in staging.",
