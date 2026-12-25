@@ -1522,6 +1522,30 @@
       "evidenceDigest": "sha256:b2a7b1957e5154ba20f0c57d83199c45c5113241b54008421ed33974ec7b9a3a"
     },
     {
+      "slug": "maintenance-order-sleeps-machine-fails-again",
+      "title": "Legacy CMMS: a work order sleeps while the same machine fails again",
+      "goal": "One alert when a work order stops moving, with its machine's recent breakdowns in the same sentence.",
+      "lede": "A workshop, an old CMMS. It shows an order's status of the day, not how long it has waited. The breakdowns are on another screen.\n- two exports: the orders and the breakdowns\n- a metric counts each machine's breakdowns over the last 4 complete weeks\n- each order receives its machine's figure\n- a Workflow alerts when an open order has not moved\n- two orders sleep: 3 breakdowns for one, 0 for the other",
+      "tags": {
+        "domain": [
+          "Workshop",
+          "Maintenance",
+          "CMMS"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Workflow",
+          "App",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-25",
+      "evidenceDigest": "sha256:58e8d9e92cebb9547531306b8333d73a44d25db52cb4c9671a7504b1bfaff41f"
+    },
+    {
       "slug": "maintenance-store-four-quadrants",
       "title": "Legacy store issues: each spare part in its quadrant, with the two numbers that put it there",
       "goal": "Show a maintenance store how each of its parts goes out, in four quadrants read over 26 weeks, with the policy it declared for each, and a decision the day a part changes quadrant.",
