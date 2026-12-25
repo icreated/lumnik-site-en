@@ -2033,6 +2033,30 @@
       "evidenceDigest": "sha256:5cab750c69cb060dcd56b8a2d542201654aee655ff9146676e14be710a3dcf21"
     },
     {
+      "slug": "reject-rate-rises-on-one-line",
+      "title": "Four production lines: the reject rate rises on only one",
+      "goal": "One decision when a line's reject rate passes 3% over the last complete week, with the rejects and the units inspected, and a file of that line's lots.",
+      "lede": "A workshop moulds plastic caps on four lines. Every Monday, the quality software overwrites its export of inspected lots. The number of rejects moves every week: often, it is the volume.\n- one stored metric: rejects divided by units inspected, per line and complete week\n- a Process decides when a line passes 3%\n- a second Process reports rejects without an inspected count\n- an Export sends line 4's lots\n- six Mondays: three decisions",
+      "tags": {
+        "domain": [
+          "Quality",
+          "Production",
+          "Plastic injection moulding"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-25",
+      "evidenceDigest": "sha256:bef69b6bc64a5b00b0fc22c8965e5d49ec1eb6400878235112753db5bc26131e"
+    },
+    {
       "slug": "request-type-enters-time-class-a",
       "title": "Legacy request desk: one decision for the kind of request that enters class A of handling time and none for those already there",
       "goal": "Be told the month a kind of request enters class A of handling time, with the reason and what would end it, and nothing for those already there.",
