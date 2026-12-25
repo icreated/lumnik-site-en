@@ -1771,6 +1771,30 @@
       "evidenceDigest": "sha256:bf844190c0757633c0c3a620c60531dac5918c74568a06953eb43e90672bad08"
     },
     {
+      "slug": "parts-in-tolerance-spread-grows",
+      "title": "Legacy MES: every part is good and they look less and less alike",
+      "goal": "One decision when a lathe's parts differ too much from each other over the last complete week, even if none is out of tolerance.",
+      "lede": "A turning workshop, four lathes, 25 mm shafts. At each sample, three parts are measured. The MES says whether they are within tolerance. It does not say that they drift apart from each other.\n- the range of a sample: the largest part minus the smallest\n- one stored metric: the mean range, per lathe and complete week\n- a Process decides when a lathe passes 0.040 mm\n- if too many readings are missing, the spread is not judged, and a decision says so\n- five Mondays: two decisions",
+      "tags": {
+        "domain": [
+          "Workshop",
+          "Quality",
+          "Machining"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-25",
+      "evidenceDigest": "sha256:b96b862586a96224f3cc2dfce478ee6fc6b6c9a50c5bcbf0ca8ece0c12e96b71"
+    },
+    {
       "slug": "pool-filter-pressure",
       "title": "The filter pressure rises while the pump runs: lumnik says where to go and what to check",
       "goal": "Get a visit to make, with the customer, the last backwash and the filter model, when a pool filter's pressure passes that filter's own limit while filtration runs.",
