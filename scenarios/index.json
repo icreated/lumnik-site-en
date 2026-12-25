@@ -1328,6 +1328,30 @@
       "evidenceDigest": "sha256:26c755d59429711eada4823f2ddcbb4a3257906b77336a8d158754ffcc0326f8"
     },
     {
+      "slug": "lab-validates-quality-holds",
+      "title": "Legacy LIMS: the lab validates the batch and the quality register holds it",
+      "goal": "One decision when the LIMS and the quality register say opposite things about the same batch, and one file of every batch to reconcile.",
+      "lede": "A paint manufacturer. The LIMS says whether the lab validated a batch. The quality register says whether the batch may leave. The two files never meet.\n- one Entity puts the two statuses side by side, without choosing\n- a Process decides when a batch is validated on one side and held on the other\n- another Process reads the reverse: refused by the lab, released by the register\n- an Export sends every batch validated and held\n- six evenings: four decisions",
+      "tags": {
+        "domain": [
+          "Laboratory",
+          "Quality",
+          "Paint"
+        ],
+        "kinds": [
+          "Connector",
+          "Entity",
+          "Metric",
+          "Process",
+          "App",
+          "Export"
+        ]
+      },
+      "edition": "open",
+      "replayedAt": "2026-12-25",
+      "evidenceDigest": "sha256:a2c0aafbdf2849ca204b8fc8ebc9fd4bb67f970ec5da34027478681a66b02aad"
+    },
+    {
       "slug": "late-orders-in-the-dead-letters",
       "title": "Legacy WMS: the bad news was in the lost rows",
       "goal": "Show a green figure Lux refuses to confirm, the gesture that reads the lost rows again, and the true figure: red.",
