@@ -1,10 +1,10 @@
 # lumnik.io — English landing
 
-The international face of Lumnik: a static site. No framework, no build — seven HTML pages,
+The international face of Lumnik: a static site. No framework, no build — eight HTML pages,
 one stylesheet, a 55-line script. It deploys to any static host.
 
 Since 2026-10-25 it shares the skeleton of [lumnik.fr](https://lumnik.fr/) — the visitor's path
-is the same: understand on the home, see a replayed scenario, install lumnik Open. The copy is
+is the same: understand on the home and the Product page, see a replayed scenario, install lumnik Open. The copy is
 composed in English, never translated. No demo is offered. The spec lives in the French repo:
 `lumnik-site/docs/superpowers/specs/2026-10-25-sites-simplification-design.md`.
 
@@ -12,6 +12,7 @@ composed in English, never translated. No demo is offered. The spec lives in the
 
 ```
 index.html          the home: the hero (the P-1008 record), six scenarios, five moves, try it, trust
+product.html        what lumnik does: one batch followed end to end, the decision, the metric, the Open / Pro list, Foundry and Fabric
 try.html            install lumnik Open, step by step — no form
 editions.html       Hub (lumnik Open, free) · Pro · Enterprise
 architecture.html   "Security": the guarantees an IT team can verify, and where

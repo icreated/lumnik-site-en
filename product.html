@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — lumnik</title>
+  <meta name="description" content="lumnik brings together the facts your applications hold, computes your figures and tells the team what needs a decision. Everything lumnik Open and Pro do.">
+  <link rel="canonical" href="https://lumnik.io/product.html">
+  <meta property="og:title" content="Product — lumnik">
+  <meta property="og:description" content="The app missing between your apps. Read, merge, measure, decide, pass on.">
+  <meta property="og:url" content="https://lumnik.io/product.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='%23ffd24a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="saut" href="#contenu">Skip to content</a>
+
+<div id="thermometre" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">lumnik<span class="dot" aria-hidden="true"></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <ul id="menu-principal">
+      <li><a href="product.html" aria-current="page">Product</a></li>
+      <li><a href="scenarios/">Scenarios</a></li>
+      <li><a href="architecture.html">Security</a></li>
+      <li><a href="editions.html">Editions</a></li>
+      <li><a href="https://docs.lumnik.io" rel="noopener">Docs</a></li>
+      <li><a class="btn btn-lumiere nav-contact" href="try.html">Try it</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="contenu" class="page-produit">
+
+<section id="produit">
+  <div class="wrap">
+    <p class="kicker">The product</p>
+    <h1 class="h1-large">The app missing <em>between your apps</em>.</h1>
+    <p class="lede">Each of your applications holds part of the facts. lumnik brings them together, computes your figures by your rules and <strong>tells the team which situations need a decision</strong>. Each one says what triggered it.</p>
+    <ul class="heros-preuves">
+      <li>Never writes to your software</li>
+      <li>Declared in YAML</li>
+      <li>Self-hosted</li>
+      <li>lumnik Open under Apache-2.0</li>
+    </ul>
+    <p class="note"><a href="#capabilities">Open and Pro: every capability, line by line</a></p>
+
+    <div class="fil">
+      <h2>The lab validates the batch. <em>Quality holds it.</em></h2>
+      <p class="lede">The lab checked the paint. Quality found a badly crimped lid. lumnik puts both findings on the same record, so the team can decide what happens next.</p>
+      <figure class="entre">
+        <div class="entre-apps">
+          <div class="entre-app">
+            <span class="entre-nom">LIMS, the lab's software</span>
+            <span class="entre-lot">Batch PT-2611-19 · grey floor paint</span>
+            <span class="entre-statut">Validated</span>
+          </div>
+          <div class="entre-app">
+            <span class="entre-nom">Quality register</span>
+            <span class="entre-lot">Batch PT-2611-19 · badly crimped lid</span>
+            <span class="entre-statut">Held</span>
+          </div>
+        </div>
+        <div class="entre-lien" aria-hidden="true">lumnik puts the two together</div>
+        <img class="entre-capture" src="images/en/app-case-batch.jpg" width="794" height="169" alt="A card in the lumnik app, in French: PT-2611-19 (grey floor paint), validated in the LIMS, held in the quality register, badly crimped lid. A button to mark it handled.">
+        <figcaption>What the quality team receives, in the app. The scenario was played in French: “PT-2611-19: validated in the LIMS, held in the quality register, badly crimped lid”.<br>LIMS: Laboratory Information Management System, the software where a lab tracks its samples and results.</figcaption>
+      </figure>
+      <div class="actions"><a class="btn btn-givre" href="scenarios/lab-validates-quality-holds/">See the replayed scenario</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="temps" id="how">
+  <div class="wrap">
+    <p class="kicker">The chain</p>
+    <h2>The same batch, <em>step by step</em>.</h2>
+    <p class="lede">Every step is a YAML file. You review it, keep it in git and replay it on another hub. Here is what each one gives in the scenario.</p>
+    <ol class="chaine">
+      <li>
+        <h3>Read</h3>
+        <p>Files, databases, APIs. Every row is counted.</p>
+        <p class="resultat">24 rows read from the LIMS, 22 from the register. None set aside.</p>
+        <code>kind: Connector</code>
+      </li>
+      <li>
+        <h3>Merge</h3>
+        <p>One record per batch. Disagreements stay visible.</p>
+        <p class="resultat">Lab status: validated. Register status: held.</p>
+        <code>kind: Entity</code>
+      </li>
+      <li>
+        <h3>Measure</h3>
+        <p>A figure, its formula and the date of its data.</p>
+        <p class="resultat">18 batches validated by the lab, 15 released by the register, 2 validated and held.</p>
+        <code>kind: Metric</code>
+      </li>
+      <li class="chaine-coeur">
+        <h3>Decide</h3>
+        <p>A rule watches the record or the figure. The team settles it.</p>
+        <p class="resultat">Batch PT-2611-19 becomes a case to handle.</p>
+        <code>kind: Process</code>
+        <code>kind: Workflow</code>
+      </li>
+      <li>
+        <h3>Pass on</h3>
+        <p>In the app, by email, by signed webhook, or as a file.</p>
+        <p class="resultat">The next day, a CSV of 3 batches to reconcile is dropped over SFTP.</p>
+        <code>kind: App</code>
+        <code>kind: Export</code>
+      </li>
+    </ol>
+    <p class="note"><a href="https://docs.lumnik.io/integration-as-code/" rel="noopener">Integration as code</a>, in the documentation.</p>
+  </div>
+</section>
+
+<section id="decide">
+  <div class="wrap">
+    <p class="kicker">Decide</p>
+    <h2>lumnik opens a case. <em>The team decides what happens next.</em></h2>
+    <p class="lede">The case comes with the facts that triggered it. While the batch stays validated by the lab and held in the quality register, lumnik opens no second case. The first stays open until the team handles it. If the batch leaves the rule and comes back, that is a new case.</p>
+    <div class="duo duo-egal">
+      <div class="fenetre fenetre-code">
+        <div class="barre"><span class="rond"></span><span class="rond"></span><span class="rond"></span>&nbsp;the rule, from the manifest</div>
+        <pre><span class="cmd">kind: Process</span>
+metadata:
+  name: lots-valide-bloque
+spec:
+  on:
+    event: data.row.changed
+    table: connector.v_scenariolota
+  <span class="cmd">when:
+    - statut_lims=Validé      # validated
+    - statut_registre=Bloqué  # held</span>
+  emit:
+    type: decision.lots-valide-bloque</pre>
+      </div>
+      <div class="fenetre fenetre-code">
+        <div class="barre"><span class="rond"></span><span class="rond"></span><span class="rond"></span>&nbsp;the case and its facts, in the terminal</div>
+        <pre><span class="cmd">$ lm inbox get 53056</span>
+DECISION   53056 · lots-valide-bloque · open
+<span class="cmd">READ       statut_lims: Validé
+           statut_registre: Bloqué</span>
+           lot: PT-2611-19
+           produit: Sol gris
+           motif: couvercle mal serti
+DATA AS OF 2026-11-17 20:00</pre>
+      </div>
+    </div>
+    <p class="note">Shortened here. The data is French: <em>lot</em> is the batch, <em>motif</em> the reason. <a href="scenarios/lab-validates-quality-holds/">The scenario</a> gives the files and the output in full.</p>
+
+    <figure class="ecran">
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/en/app-case-quality-mobile.jpg" width="818" height="668">
+        <img src="images/en/app-case-quality.jpg" width="1568" height="752" loading="lazy" alt="The decisions tab of the quality team's app, in French: four open cases, two of them for batch PT-2611-19, one for a badly crimped lid, the other for a leak in storage.">
+      </picture>
+      <figcaption>The quality team's decisions tab, in French, after six evenings of imports: four cases. Batch PT-2611-19 is there twice. The register had released it, then held it again for a leak in storage.</figcaption>
+    </figure>
+
+    <p class="serment"><b>People decide.</b> lumnik does not release the batch and does not correct either system. It shows the case to the right team, records who handled it and tells your tools.</p>
+
+    <h3 class="sous-titre">The same mechanism, elsewhere</h3>
+    <div class="portes-grille scenarios-grille">
+      <a class="porte" href="scenarios/class-a-part-falls-below-cover/">
+        <span class="porte-qui">A figure crosses a line</span>
+        <span class="porte-dit">A class A part falls below fifteen days of stock in high season.</span>
+        <span class="porte-lien">See the scenario →</span>
+      </a>
+      <a class="porte" href="scenarios/maintenance-order-sleeps-machine-fails-again/">
+        <span class="porte-qui">A case stops moving</span>
+        <span class="porte-dit">A work order sleeps while the same machine fails again.</span>
+        <span class="porte-lien">See the scenario →</span>
+      </a>
+      <a class="porte" href="scenarios/promise-to-pay-not-kept/">
+        <span class="porte-qui">A promise is not kept</span>
+        <span class="porte-dit">The promised payment does not come, the case is back.</span>
+        <span class="porte-lien">See the scenario →</span>
+      </a>
+    </div>
+    <p class="note"><a href="scenarios/">All the scenarios</a></p>
+  </div>
+</section>
+
+<section class="temps" id="measure">
+  <div class="wrap">
+    <p class="kicker">Measure</p>
+    <h2>One figure, <em>one definition</em>.</h2>
+    <p class="lede">The lab validated 18 batches. The quality register released 15 of them. Each figure has its definition, which the app, the export and the alerts reuse.</p>
+    <div class="duo duo-egal">
+      <div class="fenetre fenetre-code">
+        <div class="barre"><span class="rond"></span><span class="rond"></span><span class="rond"></span>&nbsp;the metric, from the manifest</div>
+        <pre><span class="cmd">kind: Metric</span>
+spec:
+  source: { entity: ScenarioLotA }
+  measures:
+    valides_lims:      # validated by the lab
+      { count: rows, where: [statut_lims=Validé] }
+    liberes_registre:  # released by the register
+      { count: rows, where: [statut_registre=Libéré] }
+    <span class="cmd">valides_bloques:   # validated and held
+      count: rows
+      where:
+        - statut_lims=Validé
+        - statut_registre=Bloqué</span></pre>
+      </div>
+      <div>
+        <div class="fenetre fenetre-code">
+          <div class="barre"><span class="rond"></span><span class="rond"></span><span class="rond"></span>&nbsp;what it gives, the same evening</div>
+          <pre><span class="cmd">$ lm metric get scenario_lots_accord</span>
+VALIDES_LIMS  LIBERES_REGISTRE  VALIDES_BLOQUES
+<span class="cmd">18            15                2</span>
+  data as of: 2026-11-17T19:00:00Z</pre>
+        </div>
+        <p class="regle">A single total would have hidden the two batches in dispute.</p>
+        <ul class="sait-faire">
+          <li><strong>Count and add up</strong>, per customer, product or month. Averages and rates included.</li>
+          <li><strong>Place</strong>: share of the total, rank, ABC class, quartile.</li>
+          <li><strong>Judge regularity</strong>: spread, XYZ class, rare demand.</li>
+          <li><strong>Compare</strong> one period with another.</li>
+          <li><strong>Measure a delay</strong>: lateness, waiting, time to payment.</li>
+          <li><strong>Combine</strong> several metrics in one formula, on the customer's record.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sous-titre">A figure can open a case too</h3>
+    <div class="duo duo-egal">
+      <div class="fenetre fenetre-code">
+        <div class="barre"><span class="rond"></span><span class="rond"></span><span class="rond"></span>&nbsp;the case, in the terminal</div>
+        <pre><span class="cmd">$ lm inbox get 321</span>
+DECISION   321 · product-over-4500 · open
+SUBJECT    code P-1003
+<span class="cmd">WHY        order_value &gt; 4500: 5090 EUR, 590 inside
+           (sum(amount), by code)</span>
+SINCE      not met at result 91
+ENDS WHEN  order_value &lt;= 4500
+DISPUTED   0</pre>
+      </div>
+      <div>
+        <p class="lede">Here the rule is about an amount: <code>order_value &gt; 4500</code>. A product crosses the line. The case explains the figure.</p>
+        <dl class="preuves">
+          <div><dt>Why</dt><dd>The condition, the value read, the distance to the threshold and the figure's formula.</dd></div>
+          <div><dt>Since</dt><dd>The last result where the condition was not met.</dd></div>
+          <div><dt>Ends when</dt><dd>What has to change for the situation to stop.</dd></div>
+          <div><dt>Disputed</dt><dd>Whether sources contradict each other on the data behind the figure.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="regle">The figures come from the metric, never from an AI model. An unknown amount stays empty. It does not become zero.</p>
+    <p class="note">Sample data, shortened here: the full case also cites the metric's result and the date of its data.</p>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap reveal">
+    <p class="kicker">Check</p>
+    <h2>The figure looks good. <em>This morning's file did not arrive.</em></h2>
+    <p class="lede">The share of overdue receivables is within bounds, but on yesterday's data. The expected accounting export did not come. lumnik says so: <strong>this morning, the figure is not confirmed.</strong></p>
+    <div class="fenetre terminal">
+      <div class="barre"><span class="rond"></span><span class="rond"></span><span class="rond"></span>&nbsp;what lumnik answers</div>
+      <pre><span class="cmd">$ lm status</span>
+RULE           BUSINESS  TRUST  CONFIRMED  DATA AS OF        REASON
+overdue-share  <span class="ok">healthy   late   no</span>         2026-12-27 18:48  accounting/default: expected by 18:53, not delivered</pre>
+    </div>
+    <p class="note">The missing file opens a case too: <a href="scenarios/expected-export-did-not-come/">the accounting export that does not come</a>.</p>
+    <p class="note">Today only a file source with a declared deadline can confirm a figure: a database or an API does not say when its data is due. <a href="https://docs.lumnik.io/apps/lux/" rel="noopener">How lumnik judges it</a></p>
+  </div>
+</section>
+
+<section class="temps" id="frame">
+  <div class="wrap">
+    <p class="kicker">The frame</p>
+    <h2>A layer set <em>between your applications</em>.</h2>
+    <p class="lede">You describe the business once, then decide on top of it. The core is open source, on your own machines, and useful as soon as two systems contradict each other.</p>
+    <div class="deux-listes">
+      <div class="editions">
+        <h3>In its own way</h3>
+        <ul>
+          <li>Your applications stay at the center. lumnik sits between them.</li>
+          <li>The business model is a folder of YAML, in your git.</li>
+          <li>Your integrator writes it. You can take it over.</li>
+          <li>One machine with Docker is enough to start.</li>
+          <li>The data stays in ordinary PostgreSQL tables.</li>
+        </ul>
+      </div>
+      <div class="editions ne-fait-pas">
+        <h3>What lumnik does not do</h3>
+        <ul>
+          <li>No data lake, no distributed computing, no model training.</li>
+          <li>No dashboard editor: <a href="scenarios/legacy-sales-grafana/">Grafana reads its tables</a>.</li>
+          <li>No writing into your software: it hands over a file or a webhook.</li>
+          <li>No assignment, no escalation: the decision inbox belongs to the team.</li>
+          <li>No millisecond answers: it follows the pace of your imports.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Do you know Palantir Foundry or Microsoft Fabric? <a href="#compare">How the roles match</a> is at the bottom of the page.</p>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <p class="kicker">Open and Pro</p>
+    <h2>Everything lumnik does, <em>and in which edition</em>.</h2>
+    <p class="lede">Read, merge, measure and decide: all of it is in lumnik Open. Pro mainly adds AI, Kafka, Oracle and search.</p>
+    <p class="legende"><span><span class="edition">Open</span> free, Apache-2.0, included in Pro</span> <span><span class="edition edition-pro">Pro</span> commercial license</span> <span><span class="edition edition-pro">Enterprise</span> Pro, plus the directory and Kubernetes</span></p>
+    <div class="capacites-grille">
+
+      <div class="capacites">
+        <h3>Read</h3>
+        <ul>
+          <li><span><a href="https://docs.lumnik.io/connectors/csv/" rel="noopener">CSV and fixed-width files</a>, local, over SFTP or in S3</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/connectors/jdbc/" rel="noopener">PostgreSQL</a>, in full or only what is new</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/connectors/rest/" rel="noopener">REST, GraphQL and SOAP APIs</a>, with pagination and authentication</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/connectors/transformers/" rel="noopener">Export repair</a>: dates, amounts, accents, codes</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/recipes/diagnose-a-run/" rel="noopener">A count of every row</a>, read, written or set aside</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/connectors/expected-delivery/" rel="noopener">Expected files</a>: a missing one opens a case</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/connectors/jdbc/oracle/" rel="noopener">Oracle</a>, driver included</span> <span class="edition edition-pro">Pro</span></li>
+          <li><span><a href="https://docs.lumnik.io/connectors/kafka/" rel="noopener">Kafka</a>, Redpanda and Azure Event Hubs</span> <span class="edition edition-pro">Pro</span></li>
+        </ul>
+      </div>
+
+      <div class="capacites">
+        <h3>Merge</h3>
+        <ul>
+          <li><span><a href="https://docs.lumnik.io/entities/" rel="noopener">One record</a> from several sources, disagreements kept</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/entities-resolution/" rel="noopener">Matching without a shared key</a>, unclear cases left to a person</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/entities-joins/" rel="noopener">Joins</a>: a table or a metric beside each record</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/units/" rel="noopener">Units</a> converted, your own included</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/entities-readings/" rel="noopener">Sensor readings</a>: the latest, the change, the time spent above a limit</span> <span class="edition">Open</span></li>
+        </ul>
+      </div>
+
+      <div class="capacites">
+        <h3>Measure</h3>
+        <ul>
+          <li><span><a href="https://docs.lumnik.io/apps/metrics/" rel="noopener">Metrics</a>: count, sum, average, rate, formula</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/metrics-across/" rel="noopener">Position</a>: share, rank, ABC class, quartile</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/metrics-over-time/" rel="noopener">Regularity</a>: spread, XYZ class</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/metrics-periods/" rel="noopener">Periods compared</a> and <a href="https://docs.lumnik.io/apps/metrics-durations/" rel="noopener">delays in days</a></span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/periods/" rel="noopener">Period close</a>: a quarter's figures, kept as they were</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/lux/" rel="noopener">Trust in a figure</a>: Vital and <code>lm status</code></span> <span class="edition">Open</span></li>
+        </ul>
+      </div>
+
+      <div class="capacites">
+        <h3>Decide</h3>
+        <ul>
+          <li><span><a href="https://docs.lumnik.io/apps/processes/" rel="noopener">A rule on a record</a> or <a href="https://docs.lumnik.io/apps/processes-metrics/" rel="noopener">on a metric</a></span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/processes-bands/" rel="noopener">Bands</a>: one case for the level reached</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/processes-time/" rel="noopener">Time</a>: a silence, a state that lasts</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/workflows/" rel="noopener">Document lifecycle</a>: a case that stopped moving, a due date passed</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/inbox/" rel="noopener">A decision inbox</a> per team, with the reasons</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/processes-metrics/#the-models-explanation" rel="noopener">An explanation written by AI</a>, from the recorded evidence</span> <span class="edition edition-pro">Pro</span></li>
+        </ul>
+      </div>
+
+      <div class="capacites">
+        <h3>Pass on</h3>
+        <ul>
+          <li><span><a href="https://docs.lumnik.io/apps/pwa/" rel="noopener">Team apps</a> on phone and desktop: records, map, metrics, decisions</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/outputs/" rel="noopener">Signed webhooks</a> you can replay, and <a href="https://docs.lumnik.io/email/" rel="noopener">emails</a></span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/apps/exports/" rel="noopener">CSV exports</a> to SFTP or S3, on a schedule or when a document changes state</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/recipes/analyze-the-database/" rel="noopener">Read-only SQL</a> for your analysis tools</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/transparency/ask-rules/" rel="noopener">Questions in plain language</a>, with the SQL that ran or a reason for refusing</span> <span class="edition edition-pro">Pro</span></li>
+          <li><span><a href="https://docs.lumnik.io/search/querying/" rel="noopener">Typo-tolerant search</a> on PostgreSQL or OpenSearch, as an optional build</span> <span class="edition edition-pro">Pro</span></li>
+        </ul>
+      </div>
+
+      <div class="capacites">
+        <h3>Run and protect</h3>
+        <ul>
+          <li><span><a href="https://docs.lumnik.io/cli/lm-reference/" rel="noopener"><code>lm</code></a>, as a command line and a <a href="https://docs.lumnik.io/cli/tui/" rel="noopener">terminal console</a></span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/security/rls/" rel="noopener">Several organizations</a> on one hub, kept apart by PostgreSQL</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/security/" rel="noopener">Access per business area</a>, audit trail, encrypted secrets</span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/operations/backup-restore/" rel="noopener">Backup</a> as a standard <code>pg_dump</code></span> <span class="edition">Open</span></li>
+          <li><span><a href="https://docs.lumnik.io/rag/models/" rel="noopener">AI models</a> of your choice, on your servers with Ollama</span> <span class="edition edition-pro">Pro</span></li>
+          <li><span><a href="https://docs.lumnik.io/security/scim/" rel="noopener">Identity directory</a>, with automated onboarding and offboarding</span> <span class="edition edition-pro">Enterprise</span></li>
+          <li><span>Deployment on Kubernetes</span> <span class="edition edition-pro">Enterprise</span></li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="confiance-liens">
+      <a href="editions.html">Compare the editions</a>
+      <a href="https://docs.lumnik.io/how-it-works/" rel="noopener">How lumnik works</a>
+      <span class="badge-bientot">Beta</span>
+      <a href="https://docs.lumnik.io/where-lumnik-stands/" rel="noopener">Where lumnik stands</a>
+    </p>
+  </div>
+</section>
+
+<section class="temps comparaison" id="compare">
+  <div class="wrap">
+    <details>
+      <summary>Do you know Palantir Foundry or Microsoft Fabric? How the roles match</summary>
+      <p class="lede">The same role, three vocabularies. lumnik has its own, and another road: open source, on your own machines, useful from two systems on.</p>
+      <div class="table-scroll">
+        <table class="table-quatre">
+          <thead>
+            <tr><th scope="col">The need</th><th scope="col">Palantir Foundry</th><th scope="col">Microsoft Fabric</th><th scope="col">lumnik</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Describe business objects</td>
+              <td data-label="Palantir Foundry"><a href="https://www.palantir.com/docs/foundry/ontology/overview/" rel="noopener">Ontology</a></td>
+              <td data-label="Microsoft Fabric"><a href="https://learn.microsoft.com/en-us/fabric/iq/overview" rel="noopener">Ontology in Fabric IQ</a>, in preview</td>
+              <td class="lumnik-col" data-label="lumnik">Entity</td>
+            </tr>
+            <tr>
+              <td>Define a figure</td>
+              <td data-label="Palantir Foundry"><a href="https://www.palantir.com/docs/foundry/functions/overview/" rel="noopener">Functions</a>, <a href="https://www.palantir.com/docs/foundry/object-link-types/derived-properties/" rel="noopener">derived properties</a> in beta</td>
+              <td data-label="Microsoft Fabric"><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures" rel="noopener">DAX measures</a> in Power BI</td>
+              <td class="lumnik-col" data-label="lumnik">Metric</td>
+            </tr>
+            <tr>
+              <td>React to a situation</td>
+              <td data-label="Palantir Foundry"><a href="https://www.palantir.com/docs/foundry/automate/overview/" rel="noopener">Automate</a></td>
+              <td data-label="Microsoft Fabric"><a href="https://learn.microsoft.com/en-us/fabric/data-activator/data-activator-introduction" rel="noopener">Activator</a></td>
+              <td class="lumnik-col" data-label="lumnik">Process, Workflow</td>
+            </tr>
+            <tr>
+              <td>Show it to the teams</td>
+              <td data-label="Palantir Foundry"><a href="https://www.palantir.com/docs/foundry/workshop/overview/" rel="noopener">Workshop</a></td>
+              <td data-label="Microsoft Fabric"><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview" rel="noopener">Power BI</a></td>
+              <td class="lumnik-col" data-label="lumnik">App, View</td>
+            </tr>
+            <tr>
+              <td>Ask in plain language</td>
+              <td data-label="Palantir Foundry"><a href="https://www.palantir.com/docs/foundry/aip/overview/" rel="noopener">AIP</a></td>
+              <td data-label="Microsoft Fabric"><a href="https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent" rel="noopener">Data agent</a></td>
+              <td class="lumnik-col" data-label="lumnik">Ask <span class="edition edition-pro">Pro</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Based on the public documentation of Palantir and Microsoft, read in January 2027. The table matches roles, not levels of functionality. Palantir Foundry and Microsoft Fabric are trademarks of their owners. lumnik is not affiliated with either.</p>
+    </details>
+  </div>
+</section>
+
+<section class="manifeste">
+  <div class="wrap reveal">
+    <h2>Which decision gets lost <em>between two of your systems</em>?</h2>
+    <div class="actions">
+      <a class="btn btn-lumiere" href="try.html">Try lumnik Open</a>
+      <a class="btn btn-givre" href="scenarios/">Find your case</a>
+      <a class="btn btn-givre" href="contact.html">Write to us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>lumnik — published by icreated · Châtillon d'Azergues, France</div>
+    <div><a href="scenarios/">Scenarios</a> · <a href="try.html">Try it</a> · <a href="why.html">Why lumnik</a> · <a href="https://docs.lumnik.io" rel="noopener">Documentation</a> · <a href="contact.html">Contact</a> · <a href="legal.html">Legal notice</a></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
