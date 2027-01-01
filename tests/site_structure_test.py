@@ -9,9 +9,10 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 # The visitor's path (lumnik-site spec 2026-10-25): understand on the home, see a replayed
 # scenario, try lumnik Open. The same skeleton as lumnik.fr, composed in English.
-PAGES = ("index.html", "try.html", "editions.html", "architecture.html", "why.html", "contact.html")
+PAGES = ("index.html", "product.html", "try.html", "editions.html", "architecture.html", "why.html", "contact.html")
 ALL_PAGES = PAGES + ("legal.html",)
 TARGET_NAV = (
+    ("Product", "product.html"),
     ("Scenarios", "scenarios/"),
     ("Security", "architecture.html"),
     ("Editions", "editions.html"),
@@ -202,6 +203,7 @@ class SiteStructureTest(unittest.TestCase):
     def test_each_page_marks_its_own_link_as_current(self):
         current = {
             "index.html": ["index.html"],
+            "product.html": ["product.html"],
             "try.html": ["try.html"],
             "editions.html": ["editions.html"],
             "architecture.html": ["architecture.html"],
@@ -456,6 +458,33 @@ class TryPageTest(unittest.TestCase):
 
     def test_the_try_page_asks_for_nothing(self):
         self.assertNotIn("<form", text_of("try.html"))
+
+
+class ProductPageTest(unittest.TestCase):
+    def test_the_decision_comes_before_the_comparison_and_the_list(self):
+        self.assertEqual(["produit", "how", "measure", "decide", "check", "compare", "capabilities"],
+                         re.findall(r'<section[^>]*\bid="([^"]+)"', text_of("product.html")))
+
+    def test_every_capability_names_its_edition(self):
+        items = re.findall(r"<li>(.*?)</li>", section("product.html", "capabilities"), re.S)
+        self.assertGreater(len(items), 30)
+        for item in items:
+            with self.subTest(item=visible(item)):
+                self.assertRegex(item, r'<span class="edition(?: edition-pro)?">(?:Open|Pro|Enterprise)</span>$')
+
+    def test_the_directory_and_kubernetes_stay_with_enterprise(self):
+        """As on the editions page: one capability, one tier."""
+        for name in ("Identity directory", "Kubernetes"):
+            row = next(i for i in re.findall(r"<li>(.*?)</li>", section("product.html", "capabilities"), re.S) if name in i)
+            with self.subTest(name=name):
+                self.assertIn(">Enterprise</span>", row)
+
+    def test_the_comparison_links_its_sources_and_says_it_is_not_affiliated(self):
+        compare = section("product.html", "compare")
+        for host in ("https://www.palantir.com/docs/", "https://learn.microsoft.com/"):
+            with self.subTest(host=host):
+                self.assertIn(f'href="{host}', compare)
+        self.assertIn("trademarks of their owners", compare)
 
 
 class EditionsPageTest(unittest.TestCase):
