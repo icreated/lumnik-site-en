@@ -12,7 +12,7 @@ composed in English, never translated. No demo is offered. The spec lives in the
 
 ```
 index.html          the home: the hero (the P-1008 record), six scenarios, five moves, try it, trust
-product.html        what lumnik does: the chain, the metric, the decision, Foundry and Fabric, the Open / Pro list
+product.html        what lumnik does: one batch followed end to end, the decision, the metric, the Open / Pro list, Foundry and Fabric
 try.html            install lumnik Open, step by step — no form
 editions.html       Hub (lumnik Open, free) · Pro · Enterprise
 architecture.html   "Security": the guarantees an IT team can verify, and where
