@@ -1786,3 +1786,10 @@ h1 + .lede { margin-top: 22px; }
 }
 .security-diagram figcaption span { flex: 1 1 36ch; }
 .security-diagram figcaption a { color: #ffe192; text-decoration: underline; }
+.confiance-liens .badge-bientot { margin-bottom: 0; }
+/* On a phone the diagram is too small to read: the guarantees come first. */
+@media (max-width: 600px) {
+  .security-page .wrap { display: flex; flex-direction: column; }
+  .security-page .security-diagram { order: 1; margin-bottom: 0; }
+  .security-page .confiance-liens { order: 2; }
+}
