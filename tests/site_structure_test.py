@@ -462,7 +462,7 @@ class TryPageTest(unittest.TestCase):
 
 class ProductPageTest(unittest.TestCase):
     def test_the_case_then_the_decision_then_the_list_and_the_comparison_last(self):
-        self.assertEqual(["produit", "how", "decide", "measure", "check", "frame", "capabilities", "compare"],
+        self.assertEqual(["produit", "how", "schema-hub", "decide", "measure", "check", "frame", "capabilities", "compare"],
                          re.findall(r'<section[^>]*\bid="([^"]+)"', text_of("product.html")))
 
     def test_the_first_screen_shows_the_case_its_replay_and_the_way_to_the_list(self):
