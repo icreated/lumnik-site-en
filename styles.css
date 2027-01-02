@@ -1754,3 +1754,33 @@ h1 + .lede { margin-top: 22px; }
   .page-produit .table-quatre td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brume); }
   .page-produit .table-quatre td.lumnik-col::before { content: "☀ " attr(data-label); color: var(--lumiere); }
 }
+
+
+/* Security architecture */
+.security-page h1 { max-width: 20ch; }
+.security-page .lede { max-width: 60ch; }
+.security-diagram {
+  margin: clamp(2rem, 5vw, 4rem) 0;
+  background: #101725;
+  border: 1px solid #53667c;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.security-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.security-diagram figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid #53667c;
+  color: #d7e3f0;
+}
+.security-diagram figcaption span { flex: 1 1 36ch; }
+.security-diagram figcaption a { color: #ffe192; text-decoration: underline; }
+.security-page .security-checks { margin-bottom: 1.25rem; }
