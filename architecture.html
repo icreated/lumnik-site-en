@@ -11,7 +11,9 @@
   <meta property="og:url" content="https://lumnik.io/architecture.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://lumnik.io/images/en/lumnik-security-architecture.webp">
+  <meta property="og:image:alt" content="Diagram showing flows between the identity provider, connectors, the lumnik hub, and PostgreSQL.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -43,43 +45,18 @@
 
 <main id="contenu">
 
-<section class="archi" id="security">
+<section class="archi security-page" id="security">
   <div class="wrap reveal">
-    <p class="kicker">Security</p>
-    <h1>What your IT team can <em>verify</em>.</h1>
-    <p class="lede">These guarantees come from how lumnik is built, not from a setting. The documentation gives the check for each one.</p>
-    <div class="schema" id="overview">
-      <div class="colonne">
-        <h3>Your systems</h3>
-        <div class="schema-blocs">
-          <span>ERP &amp; accounting</span>
-          <span>Exports &amp; files</span>
-          <span>Business apps</span>
-        </div>
-      </div>
-      <div class="fleche" aria-hidden="true">→</div>
-      <div class="colonne hub">
-        <h3>The lumnik hub — on your infrastructure</h3>
-        <div class="schema-blocs centre">
-          <span>Read-only</span>
-          <span>Merge</span>
-          <span>Timestamped memory</span>
-          <span>Isolation</span>
-          <span>Guards</span>
-          <span>Local AI possible</span>
-        </div>
-      </div>
-      <div class="fleche" aria-hidden="true">→</div>
-      <div class="colonne">
-        <h3>Your teams</h3>
-        <div class="schema-blocs">
-          <span>App on the phone</span>
-          <span>API</span>
-          <span>SQL / dashboards</span>
-          <span>Webhooks / alerts</span>
-        </div>
-      </div>
-    </div>
+    <h1>Access and data security</h1>
+    <p class="lede">Connectors access source systems in read-only mode. The hub checks identity, roles, and business scopes. PostgreSQL isolates data by tenant.</p>
+    <figure class="security-diagram" id="overview">
+      <img src="images/en/lumnik-security-architecture.webp" width="1448" height="1086" alt="Diagram showing flows between the identity provider, connectors, the lumnik hub, and PostgreSQL.">
+      <figcaption>
+        <span>Roles govern actions. Scopes define the business data each user can access. PostgreSQL uses row-level security to isolate each tenant’s rows.</span>
+        <a href="images/en/lumnik-security-architecture.webp">Open the full-size diagram</a>
+      </figcaption>
+    </figure>
+    <h2 class="security-checks">What your IT team can verify</h2>
     <div class="garanties" aria-label="What an IT team can verify">
       <p><strong>Read-only.</strong> Connectors read. No path writes back to your software.</p>
       <p><strong>The database enforces isolation.</strong> PostgreSQL separates each organization's rows with Row-Level Security.</p>
