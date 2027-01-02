@@ -48,15 +48,17 @@
 <section class="archi security-page" id="security">
   <div class="wrap reveal">
     <h1>Access and data security</h1>
-    <p class="lede">Connectors access source systems in read-only mode. The hub checks identity, roles, and business scopes. PostgreSQL isolates data by tenant.</p>
+    <p class="lede">Connectors read source systems in read-only mode. The hub controls who can access the data.</p>
     <figure class="security-diagram" id="overview">
-      <img src="images/en/lumnik-security-architecture.webp" width="1448" height="1086" alt="Diagram showing flows between the identity provider, connectors, the lumnik hub, and PostgreSQL.">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="images/en/lumnik-security-architecture.gif" type="image/gif">
+        <img src="images/en/lumnik-security-architecture.webp" width="1448" height="1086" alt="Diagram showing flows between the identity provider, connectors, the lumnik hub, and PostgreSQL.">
+      </picture>
       <figcaption>
         <span>Roles govern actions. Scopes define the business data each user can access. PostgreSQL uses row-level security to isolate each tenant’s rows.</span>
-        <a href="images/en/lumnik-security-architecture.webp">Open the full-size diagram</a>
+        <a href="images/en/lumnik-security-architecture.gif">Open the full-size diagram</a>
       </figcaption>
     </figure>
-    <h2 class="security-checks">What your IT team can verify</h2>
     <div class="garanties" aria-label="What an IT team can verify">
       <p><strong>Read-only.</strong> Connectors read. No path writes back to your software.</p>
       <p><strong>The database enforces isolation.</strong> PostgreSQL separates each organization's rows with Row-Level Security.</p>
