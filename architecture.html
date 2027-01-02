@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lumnik.io/images/en/lumnik-security-architecture.webp">
-  <meta property="og:image:alt" content="The OIDC provider is outside the hub. The hub validates its token and checks roles and business scopes. Views and Ask read through PostgreSQL, where RLS isolates rows by tenant.">
+  <meta property="og:image:alt" content="The OIDC provider is outside the hub. The hub validates its token and checks roles. Business scope filtering applies to applications, views, Ask, and RAG. Views and Ask read through PostgreSQL, where RLS isolates rows by tenant.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +52,7 @@
     <figure class="security-diagram" id="overview">
       <picture>
         <source media="(prefers-reduced-motion: no-preference)" srcset="images/en/lumnik-security-architecture.gif" type="image/gif">
-        <img src="images/en/lumnik-security-architecture.webp" width="1448" height="1086" alt="The OIDC provider is outside the hub. The hub validates its token and checks roles and business scopes. Views and Ask read through PostgreSQL, where RLS isolates rows by tenant.">
+        <img src="images/en/lumnik-security-architecture.webp" width="1448" height="1086" alt="The OIDC provider is outside the hub. The hub validates its token and checks roles. Business scope filtering applies to applications, views, Ask, and RAG. Views and Ask read through PostgreSQL, where RLS isolates rows by tenant.">
       </picture>
       <figcaption>
         <span>Roles govern actions. Scopes define the business data each user can access. PostgreSQL uses row-level security to isolate each tenant’s rows.</span>
