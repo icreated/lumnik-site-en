@@ -142,10 +142,8 @@ th { color: var(--brume); font: 500 12px var(--mono); }
 
 /* the catalogue of every published scenario */
 .meta a { color: var(--neige); text-underline-offset: 3px; }
-.catalogue .group h2 { font: 500 24px/1.2 var(--serif); margin: 32px 0 16px; }
-.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.card a { display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; padding: 20px;
+.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.card a { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px;
   border: 1px solid var(--givre); border-radius: 12px; color: var(--neige); text-decoration: none; }
 .card a:hover, .card a:focus-visible { border-color: var(--lumiere); background: var(--lueur); }
 .card h3 { font: 500 20px/1.25 var(--serif); margin: 0; padding-right: 56px; }
@@ -156,26 +154,48 @@ th { color: var(--brume); font: 500 12px var(--mono); }
   padding: 3px 0; border-top: 1px solid var(--givre); border-bottom: 1px solid var(--givre); color: var(--neige); background: var(--givre); }
 .ribbon-pro { background: var(--lumiere); border-color: var(--lumiere); color: var(--nuit); }
 .card p { color: var(--brume); margin: 0; }
-/* Rows (the default): one scenario per line, the goal under the title, so a visitor picks what to read. */
-.view-rows .cards { grid-template-columns: 1fr; gap: 10px; }
-.view-rows .card a { padding: 16px 20px; gap: 6px; }
-.view-rows .card .open { margin-top: 4px; }
 .card .goal { margin: 0; padding: 0; border: 0; background: none; color: var(--brume); font-size: 15px; max-width: none; }
-.view-tiles .card .goal { display: none; }
-.layout-switch { display: flex; justify-content: flex-end; gap: 6px; margin-top: 16px; }
-.layout-switch button { font: inherit; font-size: 14px; color: var(--neige); background: none; cursor: pointer;
-  border: 1px solid var(--givre); border-radius: 999px; padding: 4px 12px; }
-.layout-switch button[aria-pressed="true"] { border-color: var(--lumiere); color: var(--lumiere); }
-.card .open { margin-top: auto; color: var(--lumiere); font-size: 14px; }
 
-/* The catalogue's head: how many scenarios, how many on the free edition, and the families. */
+/* The catalogue's head: how many scenarios, how many on the free edition. */
 .count { color: var(--neige); margin: 0 0 16px; }
 .count a { color: var(--lumiere); text-underline-offset: 3px; }
-.families { display: flex; flex-wrap: wrap; gap: 8px; }
-.families a { border: 1px solid var(--givre); border-radius: 999px; padding: 4px 12px; color: var(--neige);
-  text-decoration: none; font-size: 14px; }
-.families a:hover, .families a:focus-visible { border-color: var(--lumiere); color: var(--lumiere); }
-.group-line { color: var(--brume); margin: -8px 0 16px; max-width: 760px; }
+
+/* The finder: the trade first, then the software, the kind of problem and the edition. */
+.card[hidden] { display: none; }
+/* Until the script has run, a page that will have one shows the scenarios it starts on, not all of them. */
+.js .catalogue:not(.ready) .card:not([data-featured]) { display: none; }
+.catalogue .hero { padding-bottom: 8px; }
+.finder { display: grid; gap: 20px; padding: 20px; border: 1px solid var(--givre); border-radius: var(--radius); }
+.finder[hidden] { display: none; }
+.finder fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.finder legend, .finder .search, .finder .others > label { color: var(--brume); font-size: 14px; padding: 0; }
+.finder .trades legend { color: var(--neige); font-size: 16px; margin-bottom: 10px; }
+.finder input[type="search"], .finder select { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 16px;
+  color: var(--neige); background: var(--glace); border: 1px solid var(--givre); border-radius: 8px; padding: 9px 12px; }
+.finder ::placeholder { color: var(--brume); opacity: 1; }
+.trades button, .show-all, .clear { font: inherit; font-size: 15px; color: var(--neige); background: none; cursor: pointer;
+  border: 1px solid var(--givre); border-radius: 999px; padding: 6px 14px; }
+.trades button { margin: 0 8px 8px 0; }
+.trades .n { color: var(--brume); font-size: 13px; margin-left: 4px; }
+.trades button:hover, .show-all:hover, .clear:hover { border-color: var(--lumiere); }
+.trades button[aria-pressed="true"] { background: var(--lumiere); border-color: var(--lumiere); color: var(--nuit); }
+.trades button[aria-pressed="true"] .n { color: var(--nuit); }
+.trades button:disabled { opacity: 0.45; cursor: default; border-color: var(--givre); }
+.others { display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px 20px; }
+.editions label { display: inline-flex; align-items: center; gap: 6px; margin: 14px 14px 0 0; }
+.editions input { accent-color: var(--lumiere); }
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 28px 0 14px; min-height: 40px; }
+.results-title { font: 500 24px/1.2 var(--serif); margin: 0; }
+.none { color: var(--brume); }
+.show-all { display: block; margin: 20px 0 0; border-color: var(--lumiere); color: var(--lumiere); }
+.show-all[hidden], .clear[hidden] { display: none; }
+@media (max-width: 720px) {
+  .finder { padding: 14px; gap: 16px; }
+  .trades button { font-size: 14px; padding: 5px 10px; margin: 0 5px 7px 0; }
+  .trades .n { display: none; }
+  .others { grid-template-columns: 1fr; }
+  .results-title { scroll-margin-top: 16px; }
+}
 
 /* The closing block of a scenario page: where to try what the page showed. */
 .try { margin: -24px 0 64px; max-width: 760px; padding: 20px 24px; border: 1px solid rgba(255, 210, 74, 0.4);
