@@ -1757,8 +1757,11 @@ h1 + .lede { margin-top: 22px; }
 
 
 /* Security architecture */
-.security-page h1 { max-width: 20ch; }
-.security-page .lede { max-width: 60ch; }
+.security-page h1 {
+  max-width: none;
+  font-size: clamp(2.15rem, 5vw, 4rem);
+}
+.security-page .lede { max-width: none; }
 .security-diagram {
   margin: clamp(2rem, 5vw, 4rem) 0;
   background: #101725;
@@ -1783,4 +1786,3 @@ h1 + .lede { margin-top: 22px; }
 }
 .security-diagram figcaption span { flex: 1 1 36ch; }
 .security-diagram figcaption a { color: #ffe192; text-decoration: underline; }
-.security-page .security-checks { margin-bottom: 1.25rem; }
